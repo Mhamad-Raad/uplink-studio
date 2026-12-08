@@ -26,8 +26,8 @@ Work them in order. Tick items as their pull requests merge. Each iteration ends
 - [x] Vitest, Playwright, size-limit, Lighthouse CI (advisory); GitHub Actions `ci.yml` running all of them
 - [x] Branch protection on `main` (PR + green checks) via `gh api`
 - [ ] Cloudflare Pages project connected to the repo; preview per pull request (owner connects the account)
-- [ ] `.env.example` with variable names only
-- [ ] README: run, build, add a project, add a translation
+- [x] `.env.example` with variable names only
+- [x] README: run, build, add a project, add a translation
 - [ ] **Owner tasks, started now:** buy the domain (`.com` / `.iq` / `.krd`), move DNS to Cloudflare, add Search Console, start Google Business Profile verification
 
 **Spike (1.5–2 days, on a throwaway branch `spike/i0-risks`).** Prove each of these and write the results into a short `docs/SPIKE.md`:
