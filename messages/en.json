@@ -5,7 +5,7 @@
   },
   "Nav": {
     "label": "Main",
-    "home": "Uplink Studio, home",
+    "home": "home",
     "solutions": "Solutions",
     "process": "Process",
     "work": "Work",
@@ -75,7 +75,7 @@
     "title": "Or fill in the form",
     "name": "Name",
     "phone": "Phone / WhatsApp",
-    "phoneHint": "e.g. 0750 123 4567",
+    "phoneHint": "0750 123 4567",
     "business": "Type of business",
     "choose": "Choose",
     "need": "What do you need?",

@@ -6,6 +6,9 @@ import { Solutions } from "@/components/sections/Solutions";
 import { Process } from "@/components/sections/Process";
 import { Work } from "@/components/sections/Work";
 import { Facts } from "@/components/sections/Facts";
+import { Services } from "@/components/sections/Services";
+import { BigWordmark } from "@/components/sections/BigWordmark";
+import { Contact } from "@/components/sections/Contact";
 
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const locale = (await params).locale as Locale;
@@ -18,6 +21,9 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       <Process locale={locale} />
       <Work locale={locale} />
       <Facts locale={locale} />
+      <Services locale={locale} />
+      <BigWordmark />
+      <Contact locale={locale} />
     </main>
   );
 }
