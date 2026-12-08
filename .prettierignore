@@ -1,0 +1,8 @@
+pnpm-lock.yaml
+docs/
+*.md
+out/
+.next/
+playwright-report/
+lighthouse-report/
+test-results/

@@ -21,10 +21,10 @@ Work them in order. Tick items as their pull requests merge. Each iteration ends
 - [x] Git setup: `git init`, first commit with `CLAUDE.md` + `docs/` + `README.md`, push to `github.com/Mhamad-Raad/uplink-studio`
 - [x] Next.js 16 + TypeScript strict + Tailwind + pnpm, static export (`output: 'export'`)
 - [x] next-intl with `ckb` (default), `ar`, `en`; `[locale]` routes; `ckb` as the dev default
-- [ ] ESLint rule (or stylelint/Tailwind plugin) that blocks physical `left`/`right` styles; Prettier
+- [x] ESLint rule (or stylelint/Tailwind plugin) that blocks physical `left`/`right` styles; Prettier
 - [ ] Brand tokens in `src/styles/tokens.css` (see `docs/DESIGN.md`); Vazirmatn for `ckb`/`ar`, Space Grotesk + JetBrains Mono for Latin, loaded per language
 - [x] Vitest, Playwright, size-limit, Lighthouse CI (advisory); GitHub Actions `ci.yml` running all of them
-- [ ] Branch protection on `main` (PR + green checks) via `gh api`
+- [x] Branch protection on `main` (PR + green checks) via `gh api`
 - [ ] Cloudflare Pages project connected to the repo; preview per pull request (owner connects the account)
 - [ ] `.env.example` with variable names only
 - [ ] README: run, build, add a project, add a translation

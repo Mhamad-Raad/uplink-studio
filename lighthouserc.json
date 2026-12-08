@@ -2,11 +2,7 @@
   "ci": {
     "collect": {
       "staticDistDir": "./out",
-      "url": [
-        "http://localhost/ckb.html",
-        "http://localhost/ar.html",
-        "http://localhost/en.html"
-      ],
+      "url": ["http://localhost/ckb.html", "http://localhost/ar.html", "http://localhost/en.html"],
       "numberOfRuns": 3
     },
     "assert": {
