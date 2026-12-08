@@ -1,7 +1,7 @@
 import type { Order } from "@/lib/schemas";
 
 /** Demo orders for the restaurant card and the live card. Not real data. */
-export const orders = [
+export const orders: Order[] = [
   {
     table: { ckb: "مێزی 4", ar: "طاولة 4", en: "Table 4" },
     items: { ckb: "2× کەباب، 1× دۆڵمە", ar: "2× كباب، 1× دولمة", en: "2× Kebab, 1× Dolma" },
@@ -26,4 +26,4 @@ export const orders = [
     table: { ckb: "گەیاندن", ar: "توصيل", en: "Delivery" },
     items: { ckb: "4× بەرگر، 4× کۆلا", ar: "4× برغر، 4× كولا", en: "4× Burger, 4× Cola" },
   },
-] satisfies Order[];
+];

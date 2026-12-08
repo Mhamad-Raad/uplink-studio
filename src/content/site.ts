@@ -1,6 +1,6 @@
 import type { Site } from "@/lib/schemas";
 
-export const site = {
+export const site: Site = {
   name: "Uplink Studio",
   // [PLACEHOLDER: real business phone number]
   phone: "+9647000000000",
@@ -19,4 +19,4 @@ export const site = {
     { label: { ckb: "کامێرا", ar: "كاميرات", en: "CCTV" }, color: "accent" },
     { label: { ckb: "بیرۆکەکەت", ar: "فكرتك", en: "Your idea" }, color: "text" },
   ],
-} satisfies Site;
+};

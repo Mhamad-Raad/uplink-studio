@@ -1,6 +1,6 @@
 import type { Service } from "@/lib/schemas";
 
-export const services = [
+export const services: Service[] = [
   {
     n: "01",
     group: "build",
@@ -71,4 +71,4 @@ export const services = [
       en: "We stay with you after launch. [PLACEHOLDER: owner to confirm the support offer]",
     },
   },
-] satisfies Service[];
+];

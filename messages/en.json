@@ -101,5 +101,18 @@
     "lead": "The link may be old. Go back home, or message us on WhatsApp directly.",
     "metaTitle": "Page not found",
     "whatsappMessage": "Hi, I couldn't find a page on your site."
+  },
+  "CaseStudy": {
+    "problem": "The problem",
+    "built": "What we built",
+    "result": "The result",
+    "cta": "Have a business like this?",
+    "ctaLead": "Tell us how you work. We'll build your system.",
+    "whatsappMessage": "Hi, I saw your work for {client} and want something similar.",
+    "back": "All work"
+  },
+  "Privacy": {
+    "title": "Privacy",
+    "metaDescription": "What we see and keep when you visit this site."
   }
 }

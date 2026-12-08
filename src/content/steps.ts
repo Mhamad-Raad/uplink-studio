@@ -1,6 +1,6 @@
 import type { Step } from "@/lib/schemas";
 
-export const steps = [
+export const steps: Step[] = [
   {
     n: "01",
     title: { ckb: "گوێ دەگرین", ar: "نستمع", en: "We listen" },
@@ -37,4 +37,4 @@ export const steps = [
       en: "We set up the network and devices, and train your team.",
     },
   },
-] satisfies Step[];
+];

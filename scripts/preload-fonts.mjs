@@ -37,7 +37,10 @@ for await (const file of files(OUT, ".html")) {
   const html = await readFile(file, "utf8");
   if (html.includes(`rel="preload" href="${href}"`)) continue;
   const link = `<link rel="preload" href="${href}" as="font" type="font/woff2" crossorigin=""/>`;
-  await writeFile(file, html.replace(/<meta charSet="utf-8"\/>/, (m) => m + link));
+  await writeFile(
+    file,
+    html.replace(/<meta charSet="utf-8"\/>/, (m) => m + link),
+  );
   n++;
 }
 console.log(`preload-fonts: ${n} pages (rtl ${fonts.rtl.split("/").pop()}, en ${fonts.en.split("/").pop()})`);
