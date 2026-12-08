@@ -53,3 +53,32 @@ test.describe("motion", () => {
     await expect(page.locator("html")).toHaveAttribute("data-intro", "off");
   });
 });
+
+test.describe("intro curtain", () => {
+  test("desktop first visit: shown, then gone within 1.5 s", async ({ page, isMobile }) => {
+    test.skip(!!isMobile, "desktop only");
+    await page.goto("/en");
+    const intro = page.locator(".intro");
+    await expect(intro).toBeVisible();
+    await expect(intro).toBeHidden({ timeout: 1500 });
+    await expect(page.locator("h1")).toBeVisible();
+  });
+
+  test("a key press skips it", async ({ page, isMobile }) => {
+    test.skip(!!isMobile, "desktop only");
+    await page.goto("/en");
+    await page.keyboard.press("Shift");
+    await expect(page.locator(".intro")).toBeHidden({ timeout: 300 });
+  });
+
+  test("never on phones", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "phones only");
+    await page.goto("/en");
+    await expect(page.locator(".intro")).toBeHidden();
+  });
+
+  test("never on case-study pages", async ({ page }) => {
+    await page.goto("/en/work/restaurant-order-system");
+    await expect(page.locator(".intro")).toHaveCount(0);
+  });
+});

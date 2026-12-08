@@ -9,21 +9,25 @@ import { Facts } from "@/components/sections/Facts";
 import { Services } from "@/components/sections/Services";
 import { BigWordmark } from "@/components/sections/BigWordmark";
 import { Contact } from "@/components/sections/Contact";
+import { Intro } from "@/components/motion/Intro";
 
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const locale = (await params).locale as Locale;
   return (
-    <main id="main">
-      <Hero locale={locale} />
-      <Tickers />
-      <KineticText />
-      <Solutions locale={locale} />
-      <Process locale={locale} />
-      <Work locale={locale} />
-      <Facts locale={locale} />
-      <Services locale={locale} />
-      <BigWordmark />
-      <Contact locale={locale} />
-    </main>
+    <>
+      <Intro />
+      <main id="main">
+        <Hero locale={locale} />
+        <Tickers />
+        <KineticText />
+        <Solutions locale={locale} />
+        <Process locale={locale} />
+        <Work locale={locale} />
+        <Facts locale={locale} />
+        <Services locale={locale} />
+        <BigWordmark />
+        <Contact locale={locale} />
+      </main>
+    </>
   );
 }
