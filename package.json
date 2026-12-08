@@ -22,7 +22,7 @@
   },
   "devDependencies": {
     "@lhci/cli": "^0.16.1",
-    "@playwright/test": "^1.65.2",
+    "@playwright/test": "1.65.2",
     "@size-limit/file": "^14.3.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^24.19.4",
