@@ -240,3 +240,67 @@ html[data-motion="paused"] *::after,
     animation: ulIntroIn 0.35s ease-out 0.4s both;
   }
 }
+
+/* ---------- Loops: tickers, stripes, blinking grid ---------- */
+@keyframes ulTicker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% * var(--dir)));
+  }
+}
+@keyframes ulTickerR {
+  from {
+    transform: translateX(calc(-50% * var(--dir)));
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes ulShift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 460px 0;
+  }
+}
+@keyframes ulRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(167, 139, 250, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 22px rgba(167, 139, 250, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ticker[data-dir="forward"] {
+    animation: ulTicker 40s linear infinite;
+  }
+  .ticker[data-dir="back"] {
+    animation: ulTickerR 46s linear infinite;
+  }
+  .wordmark {
+    animation: ulShift 6s linear infinite;
+  }
+  .seq-blink {
+    animation: ulBlink 3s infinite;
+  }
+  .glow-ring {
+    animation: ulRing 2s ease-out infinite var(--ring-d, 0s);
+  }
+}
+
+/* ---------- Hover: card tilt (pointer devices only) ---------- */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .work-card {
+    transition:
+      transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+      border-color 0.2s;
+  }
+  .work-card:hover {
+    transform: perspective(1000px) translateY(-8px) rotateX(2deg) rotateY(calc(-2deg * var(--dir)));
+  }
+}

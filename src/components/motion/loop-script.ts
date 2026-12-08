@@ -1,0 +1,2 @@
+/** Pauses decorative loops ([data-loop]) while they are off screen. Inline at the end of <body>. */
+export const loopScript = `(function(){if(!("IntersectionObserver"in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.toggleAttribute("data-offscreen",!e.isIntersecting)})});document.querySelectorAll("[data-loop]").forEach(function(el){io.observe(el)})})()`;

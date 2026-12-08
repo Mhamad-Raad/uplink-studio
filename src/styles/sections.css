@@ -149,7 +149,6 @@
 .ticker {
   display: flex;
   inline-size: max-content;
-  gap: 48px;
 }
 
 /* ---------- Kinetic text ---------- */
