@@ -108,3 +108,22 @@ test.describe("loops follow the reading direction", () => {
     await expect(tickers).toHaveAttribute("data-offscreen", "");
   });
 });
+
+test.describe("scroll-driven", () => {
+  test("kinetic line slides toward the reading direction as you scroll", async ({ page, browserName }) => {
+    test.skip(browserName !== "chromium", "scroll timelines: Chromium today, static elsewhere");
+    for (const [locale, sign] of [
+      ["en", -1],
+      ["ckb", 1],
+    ] as const) {
+      await page.goto(`/${locale}`);
+      await page.locator(".kinetic").scrollIntoViewIfNeeded();
+      await page.mouse.wheel(0, 300);
+      await page.waitForTimeout(300);
+      const x = await page
+        .locator(".kinetic")
+        .evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41);
+      expect(Math.sign(x)).toBe(sign);
+    }
+  });
+});

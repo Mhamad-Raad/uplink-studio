@@ -277,10 +277,10 @@ html[data-motion="paused"] *::after,
 
 @media (prefers-reduced-motion: no-preference) {
   .ticker[data-dir="forward"] {
-    animation: ulTicker 40s linear infinite;
+    animation: ulTicker 80s linear infinite;
   }
   .ticker[data-dir="back"] {
-    animation: ulTickerR 46s linear infinite;
+    animation: ulTickerR 92s linear infinite;
   }
   .wordmark {
     animation: ulShift 6s linear infinite;
@@ -302,5 +302,57 @@ html[data-motion="paused"] *::after,
   }
   .work-card:hover {
     transform: perspective(1000px) translateY(-8px) rotateX(2deg) rotateY(calc(-2deg * var(--dir)));
+  }
+}
+
+/* ---------- Scroll-driven (CSS only, where supported; static elsewhere) ---------- */
+@keyframes ulSlide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-38% * var(--dir)));
+  }
+}
+@keyframes ulGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.scroll-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress {
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 0;
+      display: block;
+      block-size: 2px;
+      background: linear-gradient(90deg, var(--purple), var(--accent));
+      transform-origin: 0 50%;
+      animation: ulGrow linear both;
+      animation-timeline: scroll(root);
+    }
+    [dir="rtl"] .scroll-progress {
+      transform-origin: 100% 50%;
+    }
+    .kinetic {
+      animation: ulSlide linear both;
+      animation-timeline: view();
+    }
+    .process-line {
+      transform-origin: 0 50%;
+      animation: ulGrow linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 45%;
+    }
+    [dir="rtl"] .process-line {
+      transform-origin: 100% 50%;
+    }
   }
 }
