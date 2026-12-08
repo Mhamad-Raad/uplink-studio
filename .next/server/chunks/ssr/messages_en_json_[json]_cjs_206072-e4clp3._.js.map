@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 0, "column": 22}, "map": {"version":3,"sources":["../../../../messages/en.json.%5Bjson%5D.cjs/turbopack%3A///messages/en.json"],"sourcesContent":["{\"Spike\":{\"title\":\"Hello Uplink\",\"projects\":\"{count, plural, one {# project} other {# projects}}\",\"letters\":\"The quick brown fox jumps over the lazy dog 0123456789\"},\"Picker\":{\"a\":\"Factory\",\"b\":\"Restaurant\",\"toggle\":\"Switch\"}}"],"names":[],"mappings":""}},
-    {"offset": {"line": 0, "column": 253}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
-}
