@@ -19,8 +19,8 @@ Work them in order. Tick items as their pull requests merge. Each iteration ends
 **Goal:** a wired project, a real domain, and the riskiest assumptions proven before anything is built on them.
 
 - [x] Git setup: `git init`, first commit with `CLAUDE.md` + `docs/` + `README.md`, push to `github.com/Mhamad-Raad/uplink-studio`
-- [ ] Next.js 16 + TypeScript strict + Tailwind + pnpm, static export (`output: 'export'`)
-- [ ] next-intl with `ckb` (default), `ar`, `en`; `[locale]` routes; `ckb` as the dev default
+- [x] Next.js 16 + TypeScript strict + Tailwind + pnpm, static export (`output: 'export'`)
+- [x] next-intl with `ckb` (default), `ar`, `en`; `[locale]` routes; `ckb` as the dev default
 - [ ] ESLint rule (or stylelint/Tailwind plugin) that blocks physical `left`/`right` styles; Prettier
 - [ ] Brand tokens in `src/styles/tokens.css` (see `docs/DESIGN.md`); Vazirmatn for `ckb`/`ar`, Space Grotesk + JetBrains Mono for Latin, loaded per language
 - [ ] Vitest, Playwright, size-limit, Lighthouse CI (advisory); GitHub Actions `ci.yml` running all of them
