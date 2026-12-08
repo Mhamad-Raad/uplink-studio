@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 0, "column": 22}, "map": {"version":3,"sources":["../../../../messages/ar.json.%5Bjson%5D.cjs/turbopack%3A///messages/ar.json"],"sourcesContent":["{\"Spike\":{\"title\":\"مرحبا أبلينك\",\"projects\":\"{count, plural, zero {لا مشاريع} one {مشروع واحد} two {مشروعان} few {# مشاريع} many {# مشروعًا} other {# مشروع}}\",\"letters\":\"أ ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي\"},\"Picker\":{\"a\":\"مصنع\",\"b\":\"مطعم\",\"toggle\":\"تبديل\"}}"],"names":[],"mappings":""}},
-    {"offset": {"line": 0, "column": 305}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
-}

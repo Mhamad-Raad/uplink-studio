@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 0, "column": 22}, "map": {"version":3,"sources":["../../../../messages/ckb.json.%5Bjson%5D.cjs/turbopack%3A///messages/ckb.json"],"sourcesContent":["{\"Spike\":{\"title\":\"سڵاو ئەپلینک\",\"projects\":\"{count, plural, one {# پڕۆژە} other {# پڕۆژە}}\",\"letters\":\"ڕ ڵ ە ۆ ێ ی ک گ چ ژ پ ڤ ق ع غ ح خ ه و ئ ا ب ت ج د ر ز س ش ف ل م ن\"},\"Picker\":{\"a\":\"کارگە\",\"b\":\"چێشتخانە\",\"toggle\":\"گۆڕین\"}}"],"names":[],"mappings":""}},
-    {"offset": {"line": 0, "column": 254}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
-}
