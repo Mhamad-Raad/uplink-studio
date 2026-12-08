@@ -9,7 +9,7 @@
       }
     },
     "assert": {
-      "aggregationMethod": "median-run",
+      "aggregationMethod": "median",
       "assertions": {
         "categories:accessibility": [
           "error",
