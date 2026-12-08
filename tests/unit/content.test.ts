@@ -1,0 +1,50 @@
+import { describe, expect, it } from "vitest";
+import { z } from "zod";
+import { Fact, Industry, IndustryId, Order, Project, Service, Site, Step } from "@/lib/schemas";
+import { site } from "@/content/site";
+import { industries } from "@/content/industries";
+import { projects } from "@/content/projects";
+import { steps } from "@/content/steps";
+import { services } from "@/content/services";
+import { facts } from "@/content/facts";
+import { orders } from "@/content/orders";
+
+describe("content", () => {
+  it("site", () => void Site.parse(site));
+  it("industries", () => void z.array(Industry).parse(industries));
+  it("projects", () => void z.array(Project).parse(projects));
+  it("steps", () => void z.array(Step).parse(steps));
+  it("services", () => void z.array(Service).parse(services));
+  it("facts", () => void z.array(Fact).parse(facts));
+  it("orders", () => void z.array(Order).parse(orders));
+
+  it("every industry appears once, in order", () => {
+    expect(industries.map((i) => i.id)).toEqual(IndustryId.options);
+  });
+
+  it("project slugs are unique and proof links point to real projects", () => {
+    const slugs = projects.map((p) => p.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    for (const i of industries) if (i.proofProject) expect(slugs).toContain(i.proofProject);
+  });
+
+  it("no Arabic-Indic or Persian digits in content (always 0–9)", () => {
+    const all = JSON.stringify({ site, industries, projects, steps, services, facts, orders });
+    expect(all).not.toMatch(/[٠-٩۰-۹]/);
+  });
+
+  it("Kurdish text uses Kurdish letters, not Arabic look-alikes (ك ي ة)", () => {
+    const ckb: string[] = [];
+    const walk = (v: unknown) => {
+      if (v && typeof v === "object") {
+        for (const [k, x] of Object.entries(v)) {
+          if (k === "ckb" && typeof x === "string") ckb.push(x);
+          else walk(x);
+        }
+      }
+    };
+    walk({ site, industries, projects, steps, services, facts, orders });
+    const bad = ckb.filter((s) => /[كيةى]/.test(s.replace(/\[PLACEHOLDER:[^\]]*\]/g, "")));
+    expect(bad).toEqual([]);
+  });
+});

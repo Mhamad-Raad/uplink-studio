@@ -22,3 +22,13 @@ describe("messages", () => {
     }
   });
 });
+
+describe("Kurdish messages", () => {
+  it("use Kurdish letters, not Arabic look-alikes (ك ي ة ى)", () => {
+    const text = JSON.stringify(ckb).replace(/\[PLACEHOLDER:[^\]]*\]/g, "");
+    expect(text.match(/\S*[كيةى]\S*/g) ?? []).toEqual([]);
+  });
+  it("no Arabic-Indic or Persian digits in any language", () => {
+    expect(JSON.stringify({ ckb, ar, en })).not.toMatch(/[٠-٩۰-۹]/);
+  });
+});
