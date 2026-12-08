@@ -170,3 +170,9 @@
   letter-spacing: -0.04em;
   text-transform: uppercase;
 }
+
+/* Arabic script has no true italic; browsers fake a slant. Keep the accent colour only. */
+:lang(ckb) em,
+:lang(ar) em {
+  font-style: normal;
+}
