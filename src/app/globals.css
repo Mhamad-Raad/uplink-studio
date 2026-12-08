@@ -35,28 +35,30 @@
   --container-content: var(--content-max);
 }
 
-html {
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-body);
-  line-height: var(--leading-body);
-  -webkit-font-smoothing: antialiased;
-}
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: var(--leading-body);
+    -webkit-font-smoothing: antialiased;
+  }
 
-::selection {
-  background: var(--accent);
-  color: var(--bg);
-}
+  ::selection {
+    background: var(--accent);
+    color: var(--bg);
+  }
 
-a {
-  color: inherit;
-}
+  a {
+    color: inherit;
+  }
 
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
 
-html {
-  scroll-padding-top: 110px;
+  html {
+    scroll-padding-top: 110px;
+  }
 }

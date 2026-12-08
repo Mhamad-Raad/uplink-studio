@@ -56,7 +56,7 @@
 .hero-glow {
   position: absolute;
   inset-inline-end: 8%;
-  inset-block-start: 18%;
+  inset-block-start: 150px;
   inline-size: 520px;
   block-size: 520px;
   max-inline-size: 100vw;
@@ -175,4 +175,25 @@
 :lang(ckb) em,
 :lang(ar) em {
   font-style: normal;
+}
+
+/* ---------- Big wordmark ---------- */
+.wordmark {
+  display: inline-block;
+  font-family: var(--font-grotesk), sans-serif;
+  font-size: clamp(80px, 24vw, 360px);
+  line-height: 0.85;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  background: repeating-linear-gradient(
+    115deg,
+    var(--purple) 0 70px,
+    var(--accent) 70px 140px,
+    var(--purple-dark) 140px 210px,
+    var(--text) 210px 230px
+  );
+  background-size: 460px 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
 }
