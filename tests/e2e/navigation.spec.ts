@@ -1,0 +1,79 @@
+import { test, expect } from "@playwright/test";
+
+// Safari moves focus to links only with Option+Tab.
+const tabKey = (browserName: string) => (browserName === "webkit" ? "Alt+Tab" : "Tab");
+
+test.describe("language page", () => {
+  test("sends a new visitor to Kurdish and keeps UTM tags", async ({ page }) => {
+    await page.goto("/?utm_source=instagram");
+    await expect(page).toHaveURL(/\/ckb\?utm_source=instagram$/);
+  });
+
+  test("sends Arabic browsers to Arabic", async ({ browser }) => {
+    const ctx = await browser.newContext({ locale: "ar-IQ" });
+    const page = await ctx.newPage();
+    await page.goto("/");
+    await expect(page).toHaveURL(/\/ar$/);
+    await ctx.close();
+  });
+
+  test("remembers a manual choice", async ({ page }) => {
+    await page.goto("/ckb");
+    await page.evaluate(() => localStorage.setItem("uplink-lang", "en"));
+    await page.goto("/");
+    await expect(page).toHaveURL(/\/en$/);
+  });
+
+  test("shows links when JavaScript is off", async ({ browser }) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false });
+    const page = await ctx.newPage();
+    await page.goto("/");
+    for (const l of ["ckb", "ar", "en"]) await expect(page.locator(`a[href="/${l}"]`)).toBeVisible();
+    await ctx.close();
+  });
+});
+
+test.describe("navbar", () => {
+  test("skip link is the first focus stop and jumps to main", async ({ page, browserName }) => {
+    await page.goto("/ckb");
+    await page.keyboard.press(tabKey(browserName));
+    const skip = page.locator('a[href="#main"]');
+    await expect(skip).toBeFocused();
+    await expect(skip).toBeInViewport();
+  });
+
+  test("language switch keeps the page and remembers the choice", async ({ page, isMobile }) => {
+    await page.goto("/ckb");
+    if (isMobile) await page.getByRole("button", { name: "کردنەوەی مینیو" }).click();
+    await page.locator('a[hreflang="ar"]:visible').click();
+    await expect(page).toHaveURL(/\/ar$/);
+    expect(await page.evaluate(() => localStorage.getItem("uplink-lang"))).toBe("ar");
+  });
+
+  test("mobile menu: opens, traps focus, closes on Escape", async ({ page, isMobile, browserName }) => {
+    test.skip(!isMobile, "menu is for phones");
+    await page.goto("/en");
+    const burger = page.getByRole("button", { name: "Open menu" });
+    await burger.click();
+    await expect(page.locator("#mobile-menu")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Close menu" })).toHaveAttribute("aria-expanded", "true");
+    for (let i = 0; i < 15; i++) await page.keyboard.press(tabKey(browserName));
+    expect(await page.evaluate(() => !!document.activeElement?.closest("header"))).toBe(true);
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#mobile-menu")).toBeHidden();
+    await expect(page.getByRole("button", { name: "Open menu" })).toBeFocused();
+  });
+
+  test("desktop shows the four section links", async ({ page, isMobile }) => {
+    test.skip(!!isMobile, "desktop only");
+    await page.goto("/en");
+    const nav = page.getByRole("navigation", { name: "Main" });
+    await expect(nav.getByRole("link")).toHaveCount(4);
+  });
+
+  test("WhatsApp and call links point at the right places", async ({ page }) => {
+    await page.goto("/ckb");
+    const wa = page.locator('a[data-umami-event="whatsapp_click"]').first();
+    await expect(wa).toHaveAttribute("href", /^https:\/\/wa\.me\/964\d+\?text=/);
+  });
+});

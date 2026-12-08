@@ -20,10 +20,3 @@ for (const { locale, dir } of locales) {
     expect(errors).toEqual([]);
   });
 }
-
-test("language page links to all three languages", async ({ page }) => {
-  await page.goto("/");
-  for (const { locale } of locales) {
-    await expect(page.locator(`a[href="/${locale}"]`)).toBeVisible();
-  }
-});
