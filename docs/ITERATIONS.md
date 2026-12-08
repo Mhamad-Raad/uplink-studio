@@ -69,14 +69,14 @@ Work them in order. Tick items as their pull requests merge. Each iteration ends
 
 **Goal:** the page feels alive like the design, without ever hiding content.
 
-- [ ] CSS hero reveal (transform only, text opaque)
-- [ ] Intro curtain: CSS, desktop and first visit only; head script switch; 1.5 s CSS safety timeout; skippable
-- [ ] CSS cube animation + orbiting squares + grid floor + glow; mouse tilt through one CSS variable
-- [ ] Tickers, UPLINK stripes, card tilt, button glow ring (CSS)
-- [ ] "TAILORED · NOT TEMPLATED" slide and navbar scroll progress: CSS scroll-driven behind `@supports`
-- [ ] Interactive animations in CSS, triggered by small React components: picker switch, in-view reveals (`IntersectionObserver`), live order card (desktop only)
-- [ ] MotionPause button that stops every moving part; full reduced-motion versions
-- [ ] RTL: moving text and arrows go the right way in `ckb`/`ar`
+- [x] CSS hero reveal (transform only, text opaque)
+- [x] Intro curtain: CSS, desktop and first visit only; head script switch; 1.5 s CSS safety timeout; skippable
+- [x] CSS cube animation + orbiting squares + grid floor + glow; mouse tilt through one CSS variable
+- [x] Tickers, UPLINK stripes, card tilt, button glow ring (CSS)
+- [x] "TAILORED · NOT TEMPLATED" slide and navbar scroll progress: CSS scroll-driven behind `@supports`
+- [x] Interactive animations in CSS, triggered by small React components: picker switch, in-view reveals (`IntersectionObserver`), live order card (desktop only)
+- [x] MotionPause button that stops every moving part; full reduced-motion versions
+- [x] RTL: moving text and arrows go the right way in `ckb`/`ar`
 
 **Done when:**
 - the hero is readable with JavaScript turned off
