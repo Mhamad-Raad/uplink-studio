@@ -6,6 +6,7 @@ import { pick } from "@/lib/l10n";
 import { WhatsAppButton } from "@/components/ui/ContactButtons";
 import { ArrowIcon } from "@/components/ui/icons";
 import { CssCube } from "./CssCube";
+import { LiveOrders } from "@/components/motion/LiveOrders";
 
 const tagColor = { live: "text-live", warn: "text-warn", accent: "text-accent", text: "text-text" } as const;
 const tagFloat = ["[--t:6.5s] [--o:-4s]", "[--t:7s] [--o:-2s]", "[--t:7.5s] [--o:-1s]", "[--t:6s] [--o:0s]"];
@@ -89,16 +90,11 @@ export async function Hero({ locale }: { locale: Locale }) {
               dir={locale === "en" ? "ltr" : "rtl"}
               className="live-card float flex [--t:6s] w-[210px] flex-col gap-1.5 rounded-[18px] border border-line-strong bg-[rgba(23,21,31,0.92)] p-3.5 font-mono text-xs shadow-[0_24px_60px_rgba(0,0,0,0.5)]"
             >
-              <div className="flex justify-between text-text-3">
-                <span>{live("title")}</span>
-                <span className="anim-pulse text-live">● 12</span>
-              </div>
-              {orders.slice(0, 3).map((o, i) => (
-                <div key={i} className="flex justify-between gap-2 rounded-lg bg-surface-2 px-2.5 py-1.5">
-                  <span>{pick(o.table, locale)}</span>
-                  <span className={statuses[i].color}>{statuses[i].label}</span>
-                </div>
-              ))}
+              <LiveOrders
+                title={live("title")}
+                statuses={statuses}
+                tables={orders.map((o) => pick(o.table, locale))}
+              />
             </div>
           </div>
         </div>

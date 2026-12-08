@@ -356,3 +356,46 @@ html[data-motion="paused"] *::after,
     }
   }
 }
+
+/* ---------- Interactive: reveals, picker switch, live orders ---------- */
+@keyframes ulSwap {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ulOrderIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* `translate`, not `transform`, so hover tilt on cards keeps working. */
+  html[data-reveal-ready] [data-reveal] {
+    transition:
+      opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+      translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--i, 0) * 0.1s);
+  }
+  html[data-reveal-ready] [data-reveal]:not([data-in]) {
+    opacity: 0;
+    translate: 0 70px;
+  }
+  .picker-panel[data-swapped] > * {
+    animation: ulSwap 0.5s ease both;
+  }
+  .picker-panel[data-swapped] > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .picker-panel[data-swapped] li {
+    animation: ulSwap 0.45s ease both calc(0.12s + var(--i, 0) * 0.05s);
+  }
+  .order-in {
+    animation: ulOrderIn 0.45s ease both;
+  }
+}

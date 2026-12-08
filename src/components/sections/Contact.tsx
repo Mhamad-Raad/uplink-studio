@@ -12,7 +12,7 @@ export async function Contact({ locale }: { locale: Locale }) {
   const t = await getTranslations("Contact");
   return (
     <section id="contact" className="mx-auto max-w-content px-(--gutter) pt-28 pb-25 text-center">
-      <h2 className="headline text-[clamp(48px,7vw,104px)]">
+      <h2 data-reveal="" className="headline text-[clamp(48px,7vw,104px)]">
         {t("title1")}
         <br />
         <em className="text-accent">{t("title2")}</em>

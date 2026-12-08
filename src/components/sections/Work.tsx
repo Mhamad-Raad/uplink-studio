@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { projects } from "@/content/projects";
@@ -20,7 +21,7 @@ export async function Work({ locale }: { locale: Locale }) {
   return (
     <section id="work" className="mx-auto max-w-content px-(--gutter) pt-35">
       <div className="flex flex-wrap items-end justify-between gap-6">
-        <h2 className="headline text-[clamp(40px,5.6vw,84px)]">
+        <h2 data-reveal="" className="headline text-[clamp(40px,5.6vw,84px)]">
           {t("title1")}
           <br />
           <em className="text-accent">{t("title2")}</em>
@@ -35,6 +36,8 @@ export async function Work({ locale }: { locale: Locale }) {
           return (
             <article
               key={p.slug}
+              data-reveal=""
+              style={{ "--i": i % 2 } as CSSProperties}
               className={`work-card flex flex-col gap-4.5 rounded-card border p-9 ${
                 deep ? "border-accent-deep bg-accent-deep text-[#f5f2ff]" : "border-line bg-surface"
               }`}

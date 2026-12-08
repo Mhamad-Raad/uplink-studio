@@ -11,10 +11,12 @@ export async function Services({ locale }: { locale: Locale }) {
   ] as const;
   return (
     <section id="services" className="mx-auto max-w-content px-(--gutter) pt-32">
-      <h2 className="headline text-[clamp(40px,5.6vw,84px)]">{t("title")}</h2>
+      <h2 data-reveal="" className="headline text-[clamp(40px,5.6vw,84px)]">
+        {t("title")}
+      </h2>
       <div className="mt-14 grid grid-cols-[repeat(auto-fit,minmax(min(100%,520px),1fr))] gap-14">
         {groups.map((g) => (
-          <div key={g.id}>
+          <div key={g.id} data-reveal="">
             <h3 className="label border-b-2 border-accent pb-4 text-base text-accent">{g.label}</h3>
             <ul>
               {services
