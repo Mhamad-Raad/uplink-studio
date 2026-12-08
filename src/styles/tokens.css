@@ -1,0 +1,39 @@
+/* Brand tokens from docs/DESIGN.md. Change values here only. */
+:root {
+  --bg: #0b0a10;
+  --surface: #17151f;
+  --surface-2: #221f2c;
+  --line: #2a2733;
+  --line-strong: #3a3646;
+  --text: #f2f0ea;
+  --text-2: #c9cad1;
+  --text-3: #a9abb3;
+  --text-4: #8e8a99;
+  --accent: #a78bfa;
+  --accent-deep: #5b21b6;
+  --purple: #6d28d9;
+  --purple-dark: #3b1a8f;
+  --purple-darker: #2a1660;
+  --live: #4ade80;
+  --warn: #fbbf24;
+  --ticker-bg: #120f1a;
+
+  --radius-chip: 14px;
+  --radius-card: 28px;
+  --radius-panel: 32px;
+
+  --content-max: 1280px;
+  --gutter: clamp(20px, 5vw, 64px);
+
+  --font-body: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-label: var(--font-jetbrains), ui-monospace, monospace;
+  --leading-body: 1.55;
+}
+
+/* Kurdish and Arabic: Vazirmatn, ~10% more line height (docs/PLAN.md §5). */
+:root:lang(ckb),
+:root:lang(ar) {
+  --font-body: var(--font-vazirmatn), ui-sans-serif, system-ui, sans-serif;
+  --font-label: var(--font-jetbrains), var(--font-vazirmatn), ui-monospace, monospace;
+  --leading-body: 1.7;
+}
