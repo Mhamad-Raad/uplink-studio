@@ -55,7 +55,7 @@ Work them in order. Tick items as their pull requests merge. Each iteration ends
 - [ ] Case-study page template using MDX + `projects.ts`; privacy page
 - [ ] Content model + Zod schemas; current placeholder content moved in (from `docs/DESIGN.md`), marked `[PLACEHOLDER: …]` where it's not final
 - [ ] `WhatsAppButton` + `CallButton` with `source` tags (placeholder numbers in `site.ts`)
-- [ ] `lib/format.ts` (`-u-nu-latn`) and `lib/phone.ts` (digit normalising) with unit tests
+- [x] `lib/format.ts` (`-u-nu-latn`) and `lib/phone.ts` (digit normalising) with unit tests
 - [ ] Responsive at 390, 768, 1024 and 1440 px in `ckb`, `ar` and `en`
 - [ ] Copy brief (`docs/COPY-BRIEF.md`): every text slot, word limits per headline, tone. Owner sends it to the Kurdish and Arabic writers
 
