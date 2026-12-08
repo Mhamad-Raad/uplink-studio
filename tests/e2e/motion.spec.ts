@@ -82,3 +82,29 @@ test.describe("intro curtain", () => {
     await expect(page.locator(".intro")).toHaveCount(0);
   });
 });
+
+test.describe("loops follow the reading direction", () => {
+  for (const [locale, sign] of [
+    ["ckb", 1],
+    ["ar", 1],
+    ["en", -1],
+  ] as const) {
+    test(`${locale}: first ticker row moves ${sign > 0 ? "right" : "left"}`, async ({ page }) => {
+      await page.goto(`/${locale}`);
+      const row = page.locator('.ticker[data-dir="forward"]');
+      await row.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(1200);
+      const x = await row.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41);
+      expect(Math.sign(x)).toBe(sign);
+    });
+  }
+
+  test("loops pause off screen", async ({ page }) => {
+    await page.goto("/en");
+    const tickers = page.locator("[data-loop]:has(.ticker)");
+    await tickers.scrollIntoViewIfNeeded();
+    await expect(tickers).not.toHaveAttribute("data-offscreen", "");
+    await page.locator("#contact").scrollIntoViewIfNeeded();
+    await expect(tickers).toHaveAttribute("data-offscreen", "");
+  });
+});

@@ -23,7 +23,7 @@ export async function Hero({ locale }: { locale: Locale }) {
 
   return (
     <section id="top" className="relative flex min-h-[820px] items-center">
-      <div aria-hidden="true" className="hero-floor">
+      <div aria-hidden="true" data-loop="" className="hero-floor">
         <div />
       </div>
       <div aria-hidden="true" className="hero-glow" />
@@ -48,7 +48,12 @@ export async function Hero({ locale }: { locale: Locale }) {
             {t.rich("lead", { b: (chunks) => <strong className="text-text">{chunks}</strong> })}
           </p>
           <div className="rise-soft mt-8.5 flex flex-wrap gap-3.5 [--d:0.45s]">
-            <WhatsAppButton source="hero" message={c("whatsappMessage")} icon={false}>
+            <WhatsAppButton
+              source="hero"
+              message={c("whatsappMessage")}
+              icon={false}
+              className="glow-ring [--ring-d:1.6s]"
+            >
               {t("cta")}
               <ArrowIcon />
             </WhatsAppButton>
@@ -62,7 +67,7 @@ export async function Hero({ locale }: { locale: Locale }) {
         </div>
 
         <div className="scene rise-soft [--d:0.3s]" aria-hidden="true" dir="ltr">
-          <div className="scene-3d">
+          <div className="scene-3d" data-loop="">
             <div className="orbit">
               <span className="-m-[11px] size-[22px] bg-text [--a:40deg] [--o:-1s] [--t:9s]" />
               <span className="-m-[7px] size-3.5 bg-accent [--a:160deg] [--o:-9s] [--t:17s]" />

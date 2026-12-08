@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 
-/** Two rows of services. Static now; they scroll in opposite directions from Iteration 2. Decorative. */
+/** Two rows of services scrolling in opposite directions, following the reading direction. Decorative. */
 export async function Tickers() {
   const t = await getTranslations("Tickers");
   const rows = [
@@ -10,12 +10,13 @@ export async function Tickers() {
   return (
     <div
       aria-hidden="true"
+      data-loop=""
       className="flex flex-col gap-3 overflow-hidden border-y border-[#24222c] bg-[#120f1a] py-4.5 font-mono text-lg whitespace-nowrap [:lang(en)_&]:uppercase"
     >
       {rows.map((r, i) => (
         <div key={i} className={`ticker ${r.color}`} data-dir={i === 0 ? "forward" : "back"}>
-          <span>{r.text}</span>
-          <span>{r.text}</span>
+          <span className="pe-12">{r.text}</span>
+          <span className="pe-12">{r.text}</span>
         </div>
       ))}
     </div>

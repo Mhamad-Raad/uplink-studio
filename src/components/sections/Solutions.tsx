@@ -24,7 +24,7 @@ export async function Solutions({ locale }: { locale: Locale }) {
         <h2 className="headline min-w-0 flex-[1_1_600px] text-[clamp(40px,5.6vw,84px)]">
           {t.rich("title", { em: (chunks) => <em className="text-accent">{chunks}</em> })}
         </h2>
-        <div aria-hidden="true" className="grid size-[180px] shrink-0 grid-cols-3 gap-2.5">
+        <div aria-hidden="true" data-loop="" className="grid size-[180px] shrink-0 grid-cols-3 gap-2.5">
           {Array.from({ length: 9 }, (_, i) => (
             <span key={i} className="seq-blink bg-purple-darker" style={{ animationDelay: `${i * 0.3}s` }} />
           ))}

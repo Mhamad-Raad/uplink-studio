@@ -19,7 +19,7 @@ export async function Contact({ locale }: { locale: Locale }) {
       </h2>
       <p className="mx-auto mt-6 max-w-[560px] text-xl text-text-2">{t("lead")}</p>
       <div className="mt-9 flex flex-wrap justify-center gap-3.5">
-        <WhatsAppButton source="contact" message={t("whatsappMessage")} size="xl">
+        <WhatsAppButton source="contact" message={t("whatsappMessage")} size="xl" className="glow-ring">
           {t("whatsapp")}
         </WhatsAppButton>
         <CallButton source="contact" size="xl">

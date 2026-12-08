@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { MotionPause } from "@/components/motion/MotionPause";
 import { motionHeadScript } from "@/components/motion/head-script";
+import { loopScript } from "@/components/motion/loop-script";
 import { fontVariables } from "../fonts";
 import "../globals.css";
 
@@ -51,6 +52,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         {children}
         <Footer locale={locale} />
         <MotionPause label={common("pauseMotion")} />
+        <script dangerouslySetInnerHTML={{ __html: loopScript }} />
       </body>
     </html>
   );
