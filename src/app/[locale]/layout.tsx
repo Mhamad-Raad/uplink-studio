@@ -4,6 +4,8 @@ import { routing, dirOf, type Locale } from "@/i18n/routing";
 import { Navbar, type NavLabels } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SkipLink } from "@/components/layout/SkipLink";
+import { MotionPause } from "@/components/motion/MotionPause";
+import { motionHeadScript } from "@/components/motion/head-script";
 import { fontVariables } from "../fonts";
 import "../globals.css";
 
@@ -21,6 +23,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const locale = (await params).locale as Locale;
   const t = await getTranslations("Nav");
   const c = await getTranslations("Contact");
+  const common = await getTranslations("Common");
   const labels: NavLabels = {
     label: t("label"),
     home: t("home"),
@@ -37,12 +40,17 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     language: t("language"),
   };
   return (
-    <html lang={locale} dir={dirOf(locale)} className={fontVariables}>
+    // The head script adds data-motion / data-intro before React hydrates.
+    <html lang={locale} dir={dirOf(locale)} className={fontVariables} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: motionHeadScript }} />
+      </head>
       <body className="overflow-x-clip">
         <SkipLink label={t("skip")} />
         <Navbar locale={locale} labels={labels} />
         {children}
         <Footer locale={locale} />
+        <MotionPause label={common("pauseMotion")} />
       </body>
     </html>
   );

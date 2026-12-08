@@ -30,7 +30,7 @@ export async function Hero({ locale }: { locale: Locale }) {
       <div className="relative mx-auto flex w-full max-w-content flex-wrap items-center justify-between gap-12 px-(--gutter) pt-15 pb-30">
         <div className="min-w-0 flex-[1_1_600px]">
           <p className="label flex items-center gap-3 text-sm text-accent">
-            <span aria-hidden="true" className="size-2.5 rounded-full bg-live" />
+            <span aria-hidden="true" className="anim-pulse size-2.5 rounded-full bg-live" />
             {t("eyebrow")}
           </p>
           <h1 className="headline headline-hero mt-6 text-[clamp(40px,6.6vw,100px)]">
