@@ -1,0 +1,9 @@
+{
+  "app": {
+    "[project]/src/app/(select)/page": [],
+    "[project]/src/app/[locale]/page": []
+  },
+  "appUsingSizeAdjust": true,
+  "pages": {},
+  "pagesUsingSizeAdjust": false
+}

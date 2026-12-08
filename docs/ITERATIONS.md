@@ -18,7 +18,7 @@ Work them in order. Tick items as their pull requests merge. Each iteration ends
 
 **Goal:** a wired project, a real domain, and the riskiest assumptions proven before anything is built on them.
 
-- [ ] Git setup: `git init`, first commit with `CLAUDE.md` + `docs/` + `README.md`, push to `github.com/Mhamad-Raad/uplink-studio`
+- [x] Git setup: `git init`, first commit with `CLAUDE.md` + `docs/` + `README.md`, push to `github.com/Mhamad-Raad/uplink-studio`
 - [ ] Next.js 16 + TypeScript strict + Tailwind + pnpm, static export (`output: 'export'`)
 - [ ] next-intl with `ckb` (default), `ar`, `en`; `[locale]` routes; `ckb` as the dev default
 - [ ] ESLint rule (or stylelint/Tailwind plugin) that blocks physical `left`/`right` styles; Prettier
@@ -34,7 +34,7 @@ Work them in order. Tick items as their pull requests merge. Each iteration ends
 
 1. `next build` with static export writes `/ckb`, `/ar`, `/en` pages with the right `lang` and `dir`
 2. `ckb` dates and plurals format correctly, with 0–9 digits via `-u-nu-latn`
-3. First-load JavaScript with next-intl (per-component messages) + Motion `LazyMotion` stays under 150 KB gzipped
+3. First-load JavaScript with next-intl (per-component messages) + Motion `LazyMotion` stays under 150 KB gzipped (failed with Motion; Motion dropped, owner OK 2026-12-08)
 4. A per-page CSP meta tag (script hashes from a post-build script) works with Turnstile and the page still runs
 5. Every Sorani letter (ڕ ڵ ە ۆ ێ and the rest) renders in Vazirmatn
 
@@ -74,7 +74,7 @@ Work them in order. Tick items as their pull requests merge. Each iteration ends
 - [ ] CSS cube animation + orbiting squares + grid floor + glow; mouse tilt through one CSS variable
 - [ ] Tickers, UPLINK stripes, card tilt, button glow ring (CSS)
 - [ ] "TAILORED · NOT TEMPLATED" slide and navbar scroll progress: CSS scroll-driven behind `@supports`
-- [ ] Motion (`LazyMotion` + `m`): picker switch (`AnimatePresence`), in-view reveals, live order card (desktop only)
+- [ ] Interactive animations in CSS, triggered by small React components: picker switch, in-view reveals (`IntersectionObserver`), live order card (desktop only)
 - [ ] MotionPause button that stops every moving part; full reduced-motion versions
 - [ ] RTL: moving text and arrows go the right way in `ckb`/`ar`
 

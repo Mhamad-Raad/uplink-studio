@@ -1,0 +1,9 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../src/app/%28select%29/layout.tsx"],"sourcesContent":["import \"../globals.css\";\n\nexport default function SelectLayout({ children }: { children: React.ReactNode }) {\n  return (\n    <html lang=\"ckb\" dir=\"rtl\">\n      <body>{children}</body>\n    </html>\n  );\n}\n"],"names":["SelectLayout","children","lang","dir"],"mappings":"kCAEe,SAASA,AAAa,UAAEC,CAAQ,CAAiC,EAC9E,MACE,CAAA,EAAA,EAAA,GAAA,EAAC,OAAA,CAAKC,KAAK,MAAMC,IAAI,eACnB,CAAA,EAAA,EAAA,GAAA,EAAC,OAAA,UAAMF,KAGb"}},
+    {"offset": {"line": 0, "column": 186}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 193}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 221}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

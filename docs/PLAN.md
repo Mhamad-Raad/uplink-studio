@@ -12,7 +12,7 @@ We build the site in **6 iterations (0 to 5) to launch**, then a 7th (6) for gro
 | Rendering | Static export: plain HTML files, no server |
 | Styling | Tailwind CSS with brand tokens |
 | Languages | next-intl: Kurdish Sorani (`ckb`, default), Arabic, English; right-to-left for Kurdish and Arabic |
-| Animation | CSS first (works before JavaScript loads); Motion only for interactive parts |
+| Animation | CSS only (works before JavaScript loads); a few lines of React for the interactive parts. No animation library |
 | 3D | CSS 3D cube from the design for everyone in v1; a WebGL desktop upgrade after launch |
 | Content | Typed data files + MDX, checked by Zod |
 | Contact | WhatsApp + phone call links, and a small form handled by a Cloudflare function |
@@ -44,7 +44,7 @@ We build the site in **6 iterations (0 to 5) to launch**, then a 7th (6) for gro
 | Language | TypeScript strict | Catches content and prop mistakes | Plain JS |
 | Styling | Tailwind + CSS variables | Fast; logical utilities flip for RTL | CSS Modules: slower for RTL and responsive work |
 | Translations | next-intl (`ckb`, `ar`, `en`) | App Router and static support; per-component messages | react-i18next: more setup |
-| Animation | CSS first; Motion (`LazyMotion`) for interactive parts | CSS starts at first paint; scroll-driven CSS works in Chrome and Safari 26+ behind `@supports` | Motion for everything: hides the hero until JavaScript loads |
+| Animation | CSS only; React state / `IntersectionObserver` trigger CSS for interactive parts | CSS starts at first paint; scroll-driven CSS works in Chrome and Safari 26+ behind `@supports`; keeps first-load JS at ~135 KB | Motion: the spike measured 152–164 KB first-load JS with it, over the 150 KB gate (see `docs/SPIKE.md`) |
 | 3D | CSS 3D cube in v1 | No download, works on every phone, same look as the design. WebGL would mostly serve desktops: browsers round reported memory down and Safari hides it | React Three Fiber in v1: 3–4 days and ~250 KB |
 | Content | TS + MDX + Zod | Owner is a developer; one file per change; build fails on missing fields | Headless CMS: extra server and cost |
 | Contact form | Cloudflare Pages Function → Resend + Telegram | Instant phone alert, free, no server | EmailJS: keys in the browser, easier to spam |
@@ -181,18 +181,18 @@ The hero must be readable at first paint, with no JavaScript.
    - An inline `<head>` script adds a class before first paint that turns it off on repeat visits, phones, Save-Data, reduced motion and case-study pages.
    - If that script fails, a CSS timeout removes the curtain after 1.5 s.
 3. The CSS cube, tickers and wordmark stripes run on CSS keyframes from first paint.
-4. After hydration, Motion adds the picker switch, in-view reveals and the live order card.
+4. After hydration, small client components add the picker switch, in-view reveals and the live order card. They only toggle classes or state; the animation itself is CSS.
 
 | Effect | Tool | Notes |
 | --- | --- | --- |
 | Intro curtain | CSS | Desktop, first visit only; skippable by click or key |
 | Headline slide-up | CSS | Transform only; 0.15 s stagger |
 | CSS 3D cube, orbiting squares, grid floor | CSS | Mouse tilt on desktop via one CSS variable set by a tiny script |
-| Section fade-ins | Motion `whileInView` | Content visible without JavaScript |
+| Section fade-ins | `Reveal` (`IntersectionObserver`) + CSS | Content visible without JavaScript |
 | "TAILORED · NOT TEMPLATED" slide | CSS scroll-driven, `@supports` | Static where unsupported; flips in RTL |
 | Scroll progress line | CSS scroll-driven, `@supports` | Hidden where unsupported |
 | Tickers | CSS keyframes | Paused off screen; pause button |
-| Picker switch | Motion `AnimatePresence` | |
+| Picker switch | React state + CSS keyframe on the new panel | Tested in the spike |
 | Card tilt, button glow | CSS | Hover effects desktop only |
 | Live order card | React state + timer | Desktop only; stops when hidden; pause button |
 | UPLINK stripes | CSS | Pause button |
@@ -353,7 +353,6 @@ The hero must be readable at first paint, with no JavaScript.
 
 - [Next.js static exports](https://nextjs.org/docs/app/guides/static-exports)
 - [next-intl routing](https://next-intl.dev/docs/routing/configuration)
-- [Motion for React](https://motion.dev/docs/react-migration)
 - [Vercel fair use (Hobby non-commercial)](https://vercel.com/docs/limits/fair-use-guidelines)
 - [Cloudflare Pages limits](https://developers.cloudflare.com/pages/platform/limits/)
 - [Cloudflare Pages headers](https://developers.cloudflare.com/pages/configuration/headers/)
