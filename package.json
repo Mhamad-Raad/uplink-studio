@@ -7,7 +7,11 @@
     "build": "next build && node scripts/csp.mjs",
     "start": "node scripts/serve.mjs",
     "lint": "eslint",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "size": "size-limit",
+    "lhci": "lhci autorun"
   },
   "dependencies": {
     "next": "16.5.1",
@@ -16,14 +20,19 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@lhci/cli": "^0.16.1",
+    "@playwright/test": "^1.65.2",
+    "@size-limit/file": "^14.3.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^24.19.4",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "size-limit": "^14.3.0",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@12.4.2",
   "engines": {

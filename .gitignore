@@ -22,3 +22,7 @@ next-env.d.ts
 *.log
 .vercel
 .wrangler
+
+# lighthouse
+/.lighthouseci/
+/lighthouse-report/
