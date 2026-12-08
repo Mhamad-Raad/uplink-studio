@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Uplink Studio, home page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0;background:#0B0A10}a{color:#F2F0EA}a:hover{color:#FFFFFF}
+@keyframes ulFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(2deg)}}@keyframes ulTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}@keyframes ulTickerR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes ulPulse{0%,100%{opacity:1}50%{opacity:.3}}@keyframes ulRise{from{transform:translateY(105%)}to{transform:translateY(0)}}@keyframes ulFade{from{opacity:0;transform:translateY(70px)}to{opacity:1;transform:none}}
+@keyframes ulSwapA{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}@keyframes ulSwapB{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes ulBlink{0%,100%{background:#2A1660}40%{background:#A78BFA}60%{background:#F2F0EA}}@keyframes ulShift{from{background-position:0 0}to{background-position:460px 0}}@keyframes ulGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes ulSpin{from{transform:rotateX(-24deg) rotateY(0deg)}to{transform:rotateX(-24deg) rotateY(360deg)}}
+@keyframes ulOrbit{from{transform:rotate(0deg) translateX(215px) rotate(0deg)}to{transform:rotate(360deg) translateX(215px) rotate(-360deg)}}
+@keyframes ulFloor{to{background-position:0 64px}}@keyframes ulPop{from{transform:scale(0) rotate(45deg);opacity:0}to{transform:none;opacity:1}}@keyframes ulIntroOut{to{transform:translateY(-100%);visibility:hidden}}@keyframes ulRing{0%{box-shadow:0 0 0 0 rgba(167,139,250,.55)}100%{box-shadow:0 0 0 22px rgba(167,139,250,0)}}@keyframes ulSlide{from{transform:translateX(0)}to{transform:translateX(-38%)}}
+.ul-reveal{animation:ulFade linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+.ul-grow{transform-origin:left;animation:ulGrow linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
+.ul-slide{animation:ulSlide linear both;animation-timeline:view()}
+.ul-progress{transform-origin:left;animation:ulGrow linear both;animation-timeline:scroll(root)}@supports not (animation-timeline:scroll()){.ul-progress{display:none}}
+.ul-card{transition:transform .4s ease,border-color .4s ease}.ul-card:hover{transform:perspective(900px) rotateX(4deg) translateY(-10px);border-color:#A78BFA}
+.ul-tab{transition:background .25s ease}.ul-tab:hover{background:#2A2733}.ul-nav{transition:background .25s ease}.ul-nav:hover{background:#2A2733}
+.ul-burger{display:none}.ul-menu{display:none}.ul-tags{display:none}@media (max-width:1080px){.ul-links,.ul-lang{display:none !important}.ul-burger{display:flex !important}.ul-menu{display:flex}.ul-livecard{display:none !important}.ul-tags{display:block}.ul-scene{height:460px !important;margin:0 auto}}
+@media (max-width:600px){.ul-sm-hide{display:none !important}.ul-scene{transform:scale(.82);transform-origin:top left;flex-basis:296px !important;width:296px !important;height:380px !important;margin:0 auto}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}.ul-intro{display:none}}
+</style>
+</helmet>
+<div style="position: relative; min-height: 100vh; background: #0B0A10; color: #F2F0EA; font-family: 'Space Grotesk', system-ui, sans-serif; overflow-x: clip">
+
+<div class="ul-intro" aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; height: 100vh; min-height: 720px; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; background: #0B0A10; pointer-events: none; animation: ulIntroOut .8s cubic-bezier(.7,0,.3,1) forwards 1.9s">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 96px; height: 96px">
+<sc-for list="{{introSq}}" as="q" hint-placeholder-count="9"><span style="background: {{q.c}}; animation: ulPop .4s cubic-bezier(.2,.9,.3,1.4) both {{q.d}}"></span></sc-for>
+</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 15px; letter-spacing: 8px; color: #C9CAD1; animation: ulSwapA .6s ease both 1s">UPLINK STUDIO</div>
+</div>
+
+<header style="position: sticky; top: 0; z-index: 20; padding: 14px clamp(12px, 3vw, 32px) 0">
+<div style="position: relative; max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 18px; border-radius: 28px; background: rgba(23,21,31,0.72); backdrop-filter: blur(16px) saturate(140%); border: 1px solid #2E2A3A; box-shadow: 0 12px 40px rgba(0,0,0,0.4); overflow: hidden">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none">
+<span aria-hidden="true" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; width: 28px; height: 28px">
+<span style="background: #6D28D9"></span><span style="background: #6D28D9"></span><span style="background: #F2F0EA"></span>
+<span style="background: #6D28D9"></span><span style="animation: ulBlink 3s infinite"></span><span style="background: #6D28D9"></span>
+<span style="background: #F2F0EA"></span><span style="background: #6D28D9"></span><span style="background: #6D28D9"></span>
+</span>
+<span style="font-size: 19px; font-weight: 700; letter-spacing: -0.5px">Uplink<span class="ul-sm-hide" style="margin-left: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 3px; color: #8E8A99">STUDIO</span></span>
+</a>
+<nav aria-label="Main" class="ul-links" style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px; font-size: 15px">
+<a href="#solutions" class="ul-nav" style="display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-radius: 999px; text-decoration: none"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: {{accent}}">01</span>Solutions</a>
+<a href="#process" class="ul-nav" style="display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-radius: 999px; text-decoration: none"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: {{accent}}">02</span>Process</a>
+<a href="#work" class="ul-nav" style="display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-radius: 999px; text-decoration: none"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: {{accent}}">03</span>Work</a>
+<a href="#services" class="ul-nav" style="display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-radius: 999px; text-decoration: none"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: {{accent}}">04</span>Services</a>
+</nav>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<div class="ul-lang" style="display: flex; padding: 4px; border-radius: 999px; background: #0B0A10; border: 1px solid #2E2A3A; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<a href="#ku" style="padding: 10px 12px; border-radius: 999px; text-decoration: none; color: #A9ABB3">کوردی</a>
+<a href="#ar" style="padding: 10px 12px; border-radius: 999px; text-decoration: none; color: #A9ABB3">عربي</a>
+<a href="#en" aria-current="true" style="padding: 10px 12px; border-radius: 999px; text-decoration: none; background: #2A2733; color: #F2F0EA">EN</a>
+</div>
+<a href="https://wa.me/" style="display: inline-flex; align-items: center; gap: 10px; padding: 6px 6px 6px 18px; border-radius: 999px; background: {{accent}}; color: #0B0A10; font-weight: 700; text-decoration: none">Let's talk
+<span style="display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #0B0A10"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2F0EA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"></path></svg></span></a>
+<button type="button" class="ul-burger" aria-label="{{menuLabel}}" aria-expanded="{{menuExpanded}}" onClick="{{toggleMenu}}" style="align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #3A3646; background: #0B0A10; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2F0EA" stroke-width="2" stroke-linecap="round"><path d="{{burgerPath}}"></path></svg>
+</button>
+</div>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<div class="ul-menu" style="flex: 1 1 100%; flex-direction: column; gap: 2px; padding: 10px 10px 14px 0; border-top: 1px solid #2E2A3A; animation: ulSwapA .35s ease both">
+<sc-for list="{{menuLinks}}" as="m" hint-placeholder-count="4">
+<a href="{{m.href}}" onClick="{{closeMenu}}" style="display: flex; align-items: baseline; gap: 14px; padding: 14px 6px; font-size: 26px; font-weight: 700; text-decoration: none; border-bottom: 1px solid #24222C"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; color: {{accent}}">{{m.n}}</span>{{m.label}}</a>
+</sc-for>
+<div style="display: flex; gap: 8px; margin-top: 12px; font-family: 'JetBrains Mono', monospace; font-size: 15px">
+<a href="#ku" style="padding: 12px 16px; border-radius: 999px; border: 1px solid #3A3646; text-decoration: none; color: #C9CAD1">کوردی</a>
+<a href="#ar" style="padding: 12px 16px; border-radius: 999px; border: 1px solid #3A3646; text-decoration: none; color: #C9CAD1">عربي</a>
+<a href="#en" aria-current="true" style="padding: 12px 16px; border-radius: 999px; background: #2A2733; text-decoration: none">EN</a>
+</div>
+</div>
+</sc-if>
+<div class="ul-progress" aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: {{accent}}"></div>
+</div>
+</header>
+
+<section id="top" onMouseMove="{{tiltMove}}" onMouseLeave="{{tiltReset}}" style="position: relative; min-height: 820px; display: flex; align-items: center">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 420px; perspective: 600px; overflow: hidden; -webkit-mask-image: linear-gradient(to top, #000 25%, transparent); mask-image: linear-gradient(to top, #000 25%, transparent)">
+<div style="position: absolute; left: -50%; top: 0; width: 200%; height: 220%; transform: rotateX(74deg); transform-origin: top center; background-image: linear-gradient(rgba(109,40,217,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(109,40,217,0.6) 1px, transparent 1px); background-size: 64px 64px; animation: ulFloor 2.4s linear infinite"></div>
+</div>
+<div aria-hidden="true" style="position: absolute; right: 8%; top: 18%; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(109,40,217,0.45), transparent 65%); filter: blur(20px)"></div>
+<div style="position: relative; width: 100%; max-width: 1280px; margin: 0 auto; padding: 60px clamp(20px, 5vw, 64px) 120px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 48px">
+<div style="flex: 1 1 600px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 3px; color: {{accent}}; animation: ulSwapA .8s ease both 2s">
+<span style="width: 10px; height: 10px; border-radius: 50%; background: #4ADE80; animation: ulPulse 1.6s infinite"></span>
+TAILORED SOFTWARE &amp; NETWORKS</div>
+<h1 style="margin: 24px 0 0; font-size: clamp(40px, 6.6vw, 100px); line-height: 0.95; font-weight: 700; letter-spacing: -0.04em">
+<span style="display: block; overflow: hidden"><span style="display: block; animation: ulRise 1s cubic-bezier(.2,.7,.2,1) both 2.1s">WE BUILD IT.</span></span>
+<span style="display: block; overflow: hidden"><span style="display: block; animation: ulRise 1s cubic-bezier(.2,.7,.2,1) both 2.3s">WE <span style="color: {{accent}}">CONNECT</span> IT.</span></span>
+</h1>
+<p style="margin: 32px 0 0; max-width: 600px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: #C9CAD1; animation: ulSwapA .9s ease both 2.6s">No templates. No copy-paste. We study how <strong style="color: #F2F0EA">your</strong> business works, then build the software, network and cameras around it.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; animation: ulSwapA .9s ease both 2.8s">
+<a href="https://wa.me/" style="display: inline-flex; align-items: center; gap: 10px; padding: 18px 30px; border-radius: 999px; background: {{accent}}; color: #0B0A10; font-size: 18px; font-weight: 700; text-decoration: none; animation: ulRing 2s ease-out infinite 3.5s">Tell us your problem →</a>
+<a href="#solutions" style="display: inline-flex; align-items: center; padding: 18px 30px; border-radius: 999px; border: 1px solid #4A4656; background: rgba(11,10,16,0.5); font-size: 18px; font-weight: 500; text-decoration: none">See what we can build</a>
+</div>
+</div>
+
+<div class="ul-scene" aria-hidden="true" style="position: relative; flex: 0 0 360px; width: 360px; height: 400px">
+<div style="position: absolute; inset: 0; perspective: 1100px; animation: ulSwapA 1.2s ease both 2.2s">
+<div style="position: absolute; left: 50%; top: 50%; width: 0; height: 0">
+<div style="position: absolute; width: 22px; height: 22px; margin: -11px; background: #F2F0EA; animation: ulOrbit 9s linear infinite"></div>
+<div style="position: absolute; width: 14px; height: 14px; margin: -7px; background: {{accent}}; animation: ulOrbit 13s linear infinite -4s"></div>
+<div style="position: absolute; width: 30px; height: 30px; margin: -15px; border: 2px solid {{accent}}; box-sizing: border-box; animation: ulOrbit 17s linear infinite -9s"></div>
+</div>
+<div style="position: absolute; left: 60px; top: 70px; width: 240px; height: 240px; transform-style: preserve-3d; transform: {{tilt}}; transition: transform .5s ease-out">
+<div style="position: relative; width: 240px; height: 240px; transform-style: preserve-3d; animation: ulSpin 22s linear infinite">
+<sc-for list="{{faces}}" as="f" hint-placeholder-count="6">
+<div style="position: absolute; inset: 0; transform: {{f.t}}; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 10px; box-sizing: border-box; background: rgba(15,12,24,0.85); border: 1px solid #6D28D9; box-shadow: inset 0 0 40px rgba(109,40,217,0.4)">
+<sc-for list="{{f.sq}}" as="q" hint-placeholder-count="9"><span style="background: {{q.c}}; animation: {{q.a}}"></span></sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+<div class="ul-tags" style="position: absolute; inset: 0; pointer-events: none; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<span style="position: absolute; left: -6px; top: -14px; padding: 9px 14px; border-radius: 999px; background: rgba(23,21,31,0.92); border: 1px solid #3A3646; animation: ulFloat 6s ease-in-out infinite"><span style="color: #4ADE80">●</span> Factory</span>
+<span style="position: absolute; right: -6px; top: 4px; padding: 9px 14px; border-radius: 999px; background: rgba(23,21,31,0.92); border: 1px solid #3A3646; animation: ulFloat 7s ease-in-out infinite -2s"><span style="color: #FBBF24">●</span> Restaurant</span>
+<span style="position: absolute; left: 6px; bottom: 14px; padding: 9px 14px; border-radius: 999px; background: rgba(23,21,31,0.92); border: 1px solid #3A3646; animation: ulFloat 6.5s ease-in-out infinite -4s"><span style="color: #A78BFA">●</span> CCTV</span>
+<span style="position: absolute; right: 0; bottom: -6px; padding: 9px 14px; border-radius: 999px; background: rgba(23,21,31,0.92); border: 1px solid #3A3646; animation: ulFloat 7.5s ease-in-out infinite -1s"><span style="color: #F2F0EA">●</span> Your idea</span>
+</div>
+<div class="ul-livecard" style="position: absolute; left: -40px; bottom: -10px; width: 210px; display: flex; flex-direction: column; gap: 6px; padding: 14px; box-sizing: border-box; border-radius: 18px; background: rgba(23,21,31,0.92); border: 1px solid #3A3646; font-family: 'JetBrains Mono', monospace; font-size: 12px; box-shadow: 0 24px 60px rgba(0,0,0,0.5); animation: ulFloat 6s ease-in-out infinite">
+<div style="display: flex; justify-content: space-between; color: #A9ABB3"><span>LIVE SYSTEM</span><span style="color: #4ADE80; animation: ulPulse 1.2s infinite">● {{orderCount}}</span></div>
+<sc-for list="{{miniOrders}}" as="o" hint-placeholder-count="3">
+<div style="display: flex; justify-content: space-between; gap: 8px; padding: 7px 9px; border-radius: 8px; background: #221F2C"><span>{{o.table}}</span><span style="color: {{o.color}}">{{o.status}}</span></div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<div aria-hidden="true" style="border-top: 1px solid #24222C; border-bottom: 1px solid #24222C; background: #120F1A; padding: 18px 0; display: flex; flex-direction: column; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 18px; white-space: nowrap; overflow: hidden">
+<div style="display: flex; width: max-content; gap: 48px; animation: ulTicker 40s linear infinite; color: #C9CAD1">
+<span>FACTORY SYSTEMS ✦ RESTAURANT SYSTEMS ✦ CLINIC SYSTEMS ✦ SHOP &amp; STOCK ✦ SCHOOL SYSTEMS ✦ MOBILE APPS ✦ WEBSITES ✦</span>
+<span>FACTORY SYSTEMS ✦ RESTAURANT SYSTEMS ✦ CLINIC SYSTEMS ✦ SHOP &amp; STOCK ✦ SCHOOL SYSTEMS ✦ MOBILE APPS ✦ WEBSITES ✦</span>
+</div>
+<div style="display: flex; width: max-content; gap: 48px; animation: ulTickerR 46s linear infinite; color: {{accent}}">
+<span>NETWORKING ✦ WI-FI ✦ CCTV ✦ 360° VIRTUAL TOURS ✦ DESKTOP APPS ✦ CUSTOM DASHBOARDS ✦ SUPPORT ✦</span>
+<span>NETWORKING ✦ WI-FI ✦ CCTV ✦ 360° VIRTUAL TOURS ✦ DESKTOP APPS ✦ CUSTOM DASHBOARDS ✦ SUPPORT ✦</span>
+</div>
+</div>
+
+<div aria-hidden="true" style="overflow: hidden; padding-top: 80px">
+<div class="ul-slide" style="white-space: nowrap; font-size: clamp(80px, 12vw, 180px); line-height: 1; font-weight: 700; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 2px #3A3646">TAILORED · <span style="color: {{accent}}; -webkit-text-stroke: 0">NOT TEMPLATED</span> · TAILORED · NOT TEMPLATED</div>
+</div>
+
+<section id="solutions" style="max-width: 1280px; margin: 0 auto; padding: 100px clamp(20px, 5vw, 64px) 0">
+<div class="ul-reveal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<h2 style="flex: 1 1 600px; margin: 0; font-size: clamp(40px, 5.6vw, 84px); line-height: 0.98; font-weight: 700; letter-spacing: -0.03em">Every business is different. <em style="color: {{accent}}">Your software should be too.</em></h2>
+<div aria-hidden="true" style="flex: 0 0 180px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 180px; height: 180px">
+<span style="animation: ulBlink 3s infinite 0s"></span><span style="animation: ulBlink 3s infinite .3s"></span><span style="animation: ulBlink 3s infinite .6s"></span>
+<span style="animation: ulBlink 3s infinite .9s"></span><span style="animation: ulBlink 3s infinite 1.2s"></span><span style="animation: ulBlink 3s infinite 1.5s"></span>
+<span style="animation: ulBlink 3s infinite 1.8s"></span><span style="animation: ulBlink 3s infinite 2.1s"></span><span style="animation: ulBlink 3s infinite 2.4s"></span>
+</div>
+</div>
+<p class="ul-reveal" style="margin: 28px 0 0; max-width: 680px; font-size: 20px; line-height: 1.5; color: #C9CAD1">Pick your type of business and see what we can build for you.</p>
+
+<div class="ul-reveal" style="margin-top: 40px; padding: clamp(20px, 3vw, 36px); border-radius: 32px; background: #17151F; border: 1px solid #2A2733">
+<div role="tablist" aria-label="Type of business" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{industries}}" as="it" hint-placeholder-count="7">
+<button type="button" role="tab" aria-selected="{{it.selected}}" class="ul-tab" onClick="{{it.pick}}" style="padding: 13px 20px; border-radius: 999px; border: 1px solid {{it.border}}; background: {{it.bg}}; color: {{it.color}}; font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 500; cursor: pointer">{{it.label}}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; margin-top: 32px; animation: {{swap}} .55s ease both">
+<div style="flex: 1 1 380px; min-width: 0">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 2px; color: #8E8A99">THE PROBLEM</div>
+<div style="margin-top: 12px; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.15; font-weight: 700">{{cur.problem}}</div>
+<div style="margin-top: 22px; display: inline-flex; padding: 10px 16px; border-radius: 999px; background: {{cur.proofBg}}; color: {{cur.proofColor}}; font-family: 'JetBrains Mono', monospace; font-size: 14px">{{cur.proof}}</div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 2px; color: {{accent}}">WHAT WE BUILD FOR YOU</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 10px; margin-top: 14px">
+<sc-for list="{{cur.build}}" as="b" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 14px; background: #221F2C; font-size: 17px; font-weight: 500"><span style="width: 10px; height: 10px; flex: 0 0 10px; background: {{accent}}"></span>{{b}}</div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="process" style="max-width: 1280px; margin: 0 auto; padding: 140px clamp(20px, 5vw, 64px) 0">
+<h2 class="ul-reveal" style="margin: 0; font-size: clamp(40px, 5.6vw, 84px); line-height: 0.98; font-weight: 700; letter-spacing: -0.03em">How we tailor it</h2>
+<div class="ul-grow" aria-hidden="true" style="height: 3px; margin-top: 48px; background: linear-gradient(90deg, #6D28D9, {{accent}}, #F2F0EA)"></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 28px; margin-top: 32px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+<div class="ul-reveal">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 48px; color: {{accent}}">{{s.n}}</div>
+<div style="margin-top: 14px; font-size: 26px; font-weight: 700">{{s.title}}</div>
+<div style="margin-top: 8px; font-size: 17px; line-height: 1.5; color: #A9ABB3">{{s.text}}</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="work" style="max-width: 1280px; margin: 0 auto; padding: 140px clamp(20px, 5vw, 64px) 0">
+<div class="ul-reveal" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<h2 style="margin: 0; font-size: clamp(40px, 5.6vw, 84px); line-height: 0.98; font-weight: 700; letter-spacing: -0.03em">Built for them.<br><em style="color: {{accent}}">Next, for you.</em></h2>
+<p style="margin: 0; max-width: 380px; font-size: 18px; line-height: 1.5; color: #A9ABB3">Each of these started as one business with one problem. Each got its own system.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 24px; margin-top: 56px">
+
+<article class="ul-card ul-reveal" style="display: flex; flex-direction: column; gap: 18px; padding: 36px; border-radius: 28px; background: #17151F; border: 1px solid #2A2733">
+<div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #A9ABB3"><span>01 / 04 · FACTORY</span><span>TAILORED</span></div>
+<div style="font-size: clamp(72px, 8vw, 112px); line-height: 1; font-weight: 700; color: {{accent}}; letter-spacing: -0.04em">×2</div>
+<h3 style="margin: 0; font-size: 32px; line-height: 1.15; font-weight: 700">Jiyan Water Factory</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #C9CAD1">Two systems built around how the factory runs every day: [WHAT THEY DO, e.g. stock, sales, delivery].</p>
+<div style="height: 190px; border-radius: 18px; border: 2px dashed #3A3646; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #8E8A99">[SCREENSHOT OF JIYAN SYSTEM]</div>
+</article>
+
+<article class="ul-card ul-reveal" style="display: flex; flex-direction: column; gap: 18px; padding: 36px; border-radius: 28px; background: {{accentDeep}}; border: 1px solid {{accentDeep}}; color: #F5F2FF">
+<div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #D6C8FF"><span>02 / 04 · RESTAURANTS</span><span>REAL-TIME</span></div>
+<div style="font-size: clamp(72px, 8vw, 112px); line-height: 1; font-weight: 700; letter-spacing: -0.04em">Live</div>
+<h3 style="margin: 0; font-size: 32px; line-height: 1.15; font-weight: 700">Restaurant order system</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #E9E2FF">Orders, kitchen and tables update the second anything changes. Running in two restaurants.</p>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 18px; background: rgba(11,10,16,0.35); font-family: 'JetBrains Mono', monospace; font-size: 15px">
+<sc-for list="{{orders}}" as="o" hint-placeholder-count="4">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 9px 14px; border-radius: 10px; background: rgba(245,242,255,0.08)"><span>{{o.table}}</span><span style="flex: 1; color: #D6C8FF">{{o.items}}</span><span style="color: {{o.color}}">{{o.status}}</span></div>
+</sc-for>
+</div>
+</article>
+
+<article class="ul-card ul-reveal" style="display: flex; flex-direction: column; gap: 16px; padding: 36px; border-radius: 28px; background: #17151F; border: 1px solid #2A2733">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #A9ABB3">03 / 04 · OUR OWN APPS</div>
+<h3 style="margin: 0; font-size: 32px; line-height: 1.15; font-weight: 700">[APP NAME]</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #C9CAD1">Apps we design, build and run ourselves. [ONE LINE ABOUT THE APP]</p>
+<div style="height: 150px; border-radius: 18px; border: 2px dashed #3A3646; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #8E8A99">[APP SCREENSHOT]</div>
+</article>
+
+<article class="ul-card ul-reveal" style="display: flex; flex-direction: column; gap: 16px; padding: 36px; border-radius: 28px; background: #17151F; border: 1px solid #2A2733">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #A9ABB3">04 / 04 · NETWORKS &amp; CAMERAS</div>
+<h3 style="margin: 0; font-size: 32px; line-height: 1.15; font-weight: 700">[CLIENT NAME]</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #C9CAD1">Wi-Fi, network and CCTV planned for the building and set up. [WHAT WE DID]</p>
+<div style="height: 150px; border-radius: 18px; border: 2px dashed #3A3646; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #8E8A99">[INSTALL PHOTO]</div>
+</article>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 120px clamp(20px, 5vw, 64px) 0">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px">
+<sc-for list="{{facts}}" as="f" hint-placeholder-count="3">
+<div class="ul-reveal" style="padding: 32px 0; border-top: 2px solid #2A2733">
+<div style="font-size: clamp(80px, 9vw, 130px); line-height: 1; font-weight: 700; letter-spacing: -0.05em; color: {{accent}}">{{f.n}}</div>
+<div style="margin-top: 10px; font-size: 24px; font-weight: 700">{{f.title}}</div>
+<div style="margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #A9ABB3">{{f.text}}</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="services" style="max-width: 1280px; margin: 0 auto; padding: 130px clamp(20px, 5vw, 64px) 0">
+<h2 class="ul-reveal" style="margin: 0; font-size: clamp(40px, 5.6vw, 84px); line-height: 0.98; font-weight: 700; letter-spacing: -0.03em">Everything, one team</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 56px; margin-top: 56px">
+<div class="ul-reveal">
+<div style="padding-bottom: 16px; border-bottom: 2px solid {{accent}}; font-family: 'JetBrains Mono', monospace; font-size: 16px; letter-spacing: 3px; color: {{accent}}">WE BUILD IT</div>
+<sc-for list="{{build}}" as="s" hint-placeholder-count="4">
+<div style="display: flex; gap: 20px; padding: 22px 0; border-bottom: 1px solid #2A2733">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 16px; color: #8E8A99; padding-top: 6px">{{s.n}}</span>
+<div><div style="font-size: 26px; font-weight: 700">{{s.title}}</div><div style="margin-top: 6px; font-size: 17px; line-height: 1.5; color: #A9ABB3">{{s.text}}</div></div>
+</div>
+</sc-for>
+</div>
+<div class="ul-reveal">
+<div style="padding-bottom: 16px; border-bottom: 2px solid {{accent}}; font-family: 'JetBrains Mono', monospace; font-size: 16px; letter-spacing: 3px; color: {{accent}}">WE CONNECT IT</div>
+<sc-for list="{{connect}}" as="s" hint-placeholder-count="3">
+<div style="display: flex; gap: 20px; padding: 22px 0; border-bottom: 1px solid #2A2733">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 16px; color: #8E8A99; padding-top: 6px">{{s.n}}</span>
+<div><div style="font-size: 26px; font-weight: 700">{{s.title}}</div><div style="margin-top: 6px; font-size: 17px; line-height: 1.5; color: #A9ABB3">{{s.text}}</div></div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<div aria-hidden="true" class="ul-reveal" style="padding: 120px 0 0; text-align: center; font-size: clamp(80px, 24vw, 360px); line-height: 0.85; font-weight: 700; letter-spacing: -0.05em">
+<span style="display: inline-block; background: repeating-linear-gradient(115deg, #6D28D9 0 70px, #A78BFA 70px 140px, #3B1A8F 140px 210px, #F2F0EA 210px 230px); background-size: 460px 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: ulShift 6s linear infinite">UPLINK</span></div>
+
+<section id="contact" style="max-width: 1280px; margin: 0 auto; padding: 110px clamp(20px, 5vw, 64px) 100px; text-align: center">
+<h2 class="ul-reveal" style="margin: 0; font-size: clamp(48px, 7vw, 104px); line-height: 0.95; font-weight: 700; letter-spacing: -0.04em">Got a problem?<br><em style="color: {{accent}}">We'll build the fix.</em></h2>
+<p style="margin: 24px auto 0; max-width: 560px; font-size: 20px; line-height: 1.5; color: #C9CAD1">Tell us how your business works today. We'll show you what it could look like.</p>
+<a href="https://wa.me/" style="display: inline-flex; align-items: center; gap: 12px; margin-top: 36px; padding: 22px 40px; border-radius: 999px; background: {{accent}}; color: #0B0A10; font-size: 22px; font-weight: 700; text-decoration: none; animation: ulRing 2s ease-out infinite">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B0A10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"></path></svg>
+Message us on WhatsApp</a>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; margin-top: 40px; font-family: 'JetBrains Mono', monospace; font-size: 16px; color: #A9ABB3">
+<span>[+964 000 000 0000]</span><span>[hello@yourcompany.com]</span><span>Slemani · Erbil</span>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #24222C">
+<div style="max-width: 1280px; margin: 0 auto; padding: 28px clamp(20px, 5vw, 64px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #8E8A99">
+<span>© 2026 Uplink Studio</span><span>We build it. We connect it.</span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#A78BFA","options":["#A78BFA","#8B5CF6","#C084FC","#F2F0EA"]},"accentDeep":{"editor":"color","default":"#5B21B6","options":["#5B21B6","#6D28D9","#4C1D95"]},"live":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":6450}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      if (this.props.live === false) return;
+      this.setState({ tick: ((this.state && this.state.tick) || 0) + 1 });
+    }, 2600);
+  }
+  componentWillUnmount() {
+    clearInterval(this.timer);
+    if (this._raf) cancelAnimationFrame(this._raf);
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#A78BFA';
+    const st = this.state || {};
+    const tick = st.tick || 0;
+    const menuOpen = !!st.menuOpen;
+    const all = [
+      { table: 'Table 4', items: '2× Kebab, 1× Dolma' },
+      { table: 'Table 7', items: '3× Tea, 1× Kunafa' },
+      { table: 'Takeaway', items: '1× Biryani, 2× Ayran' },
+      { table: 'Table 2', items: '1× Grill platter' },
+      { table: 'Table 9', items: '2× Shawarma, 2× Soup' },
+      { table: 'Delivery', items: '4× Burger, 4× Cola' }
+    ];
+    const states = [
+      { status: 'NEW', color: '#4ADE80' },
+      { status: 'COOKING', color: '#FBBF24' },
+      { status: 'COOKING', color: '#FBBF24' },
+      { status: 'READY', color: accent }
+    ];
+    const orders = [0, 1, 2, 3].map((i) => {
+      const o = all[(tick + 6 - i) % 6];
+      return { table: o.table, items: o.items, status: states[i].status, color: states[i].color };
+    });
+    const V = '#6D28D9', L = '#F2F0EA';
+    const base = [V, V, L, V, L, V, L, V, V];
+    const turns = ['rotateY(0deg) translateZ(120px)', 'rotateY(90deg) translateZ(120px)', 'rotateY(180deg) translateZ(120px)', 'rotateY(-90deg) translateZ(120px)', 'rotateX(90deg) translateZ(120px)', 'rotateX(-90deg) translateZ(120px)'];
+    const faces = turns.map((t, fi) => ({
+      t,
+      sq: base.map((c, i) => ({
+        c: i === (fi * 2) % 9 ? accent : c,
+        a: (i + fi) % 4 === 0 ? 'ulBlink 3s infinite ' + (i * 0.25 + fi * 0.4).toFixed(2) + 's' : 'none'
+      }))
+    }));
+    const introSq = base.map((c, i) => ({ c, d: (0.15 + i * 0.08).toFixed(2) + 's' }));
+    const mx = st.mx || 0, my = st.my || 0;
+    const tilt = 'rotateX(' + (-my * 24).toFixed(1) + 'deg) rotateY(' + (mx * 34).toFixed(1) + 'deg)';
+    const tiltMove = (e) => {
+      const r = e.currentTarget.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      if (this._raf) return;
+      this._raf = requestAnimationFrame(() => { this._raf = null; this.setState({ mx: nx, my: ny }); });
+    };
+    const tiltReset = () => this.setState({ mx: 0, my: 0 });
+    const list = [
+      { id: 'factory', label: 'Factory', problem: 'Stock, production and sales live on paper and in Excel.', build: ['Stock & warehouse', 'Production records', 'Sales & invoices', 'Delivery tracking'], proof: '✓ Built for Jiyan Water Factory' },
+      { id: 'restaurant', label: 'Restaurant & café', problem: 'Orders get lost between waiter, kitchen and cashier.', build: ['Live kitchen orders', 'Tables & bills', 'Menu & prices', 'Daily sales report'], proof: '✓ Running in 2 restaurants' },
+      { id: 'clinic', label: 'Clinic & pharmacy', problem: 'Appointments in notebooks. Patients waiting too long.', build: ['Online booking', 'Patient records', 'Pharmacy stock', 'WhatsApp reminders'], proof: '' },
+      { id: 'shop', label: 'Shop & market', problem: "You don't know what sells best or what's running out.", build: ['Point of sale', 'Low-stock alerts', 'Customer list', 'Online store'], proof: '' },
+      { id: 'school', label: 'School & center', problem: 'Students, fees and grades are spread everywhere.', build: ['Student records', 'Fees & payments', 'Grades & attendance', 'App for parents'], proof: '' },
+      { id: 'property', label: 'Real estate & hotel', problem: "Customers can't see the place before they visit.", build: ['360° virtual tours', 'Listings website', 'Booking system', 'Client follow-up'], proof: '' },
+      { id: 'other', label: 'Something else', problem: "Tell us how you work today. We'll build around it.", build: ['We visit you', 'We map your work', 'We build exactly that', 'We stay to support it'], proof: '' }
+    ];
+    const sel = st.ind || 'factory';
+    const flip = st.flip || false;
+    const industries = list.map((x) => {
+      const on = x.id === sel;
+      return {
+        label: x.label,
+        selected: on ? 'true' : 'false',
+        bg: on ? accent : 'transparent',
+        color: on ? '#0B0A10' : '#F2F0EA',
+        border: on ? accent : '#3A3646',
+        pick: () => this.setState({ ind: x.id, flip: !flip })
+      };
+    });
+    const c = list.find((x) => x.id === sel) || list[0];
+    const cur = {
+      problem: c.problem,
+      build: c.build,
+      proof: c.proof || 'Your business could be next →',
+      proofBg: c.proof ? 'rgba(74,222,128,0.12)' : '#221F2C',
+      proofColor: c.proof ? '#4ADE80' : '#C9CAD1'
+    };
+    return {
+      accent,
+      accentDeep: this.props.accentDeep ?? '#5B21B6',
+      menuOpen,
+      menuExpanded: menuOpen ? 'true' : 'false',
+      menuLabel: menuOpen ? 'Close menu' : 'Open menu',
+      burgerPath: menuOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16',
+      toggleMenu: () => this.setState({ menuOpen: !menuOpen }),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      menuLinks: [
+        { n: '01', label: 'Solutions', href: '#solutions' },
+        { n: '02', label: 'Process', href: '#process' },
+        { n: '03', label: 'Work', href: '#work' },
+        { n: '04', label: 'Services', href: '#services' }
+      ],
+      orders,
+      miniOrders: orders.slice(0, 3),
+      orderCount: 12 + (tick % 9),
+      faces,
+      introSq,
+      tilt,
+      tiltMove,
+      tiltReset,
+      industries,
+      cur,
+      swap: flip ? 'ulSwapB' : 'ulSwapA',
+      facts: [
+        { n: '3', title: 'Languages', text: 'Kurdish · Arabic · English' },
+        { n: '2', title: 'Cities', text: 'Slemani · Erbil' },
+        { n: '1', title: 'Team for everything', text: 'Software · Network · Cameras' }
+      ],
+      steps: [
+        { n: '01', title: 'We listen', text: 'We visit your business and see how you really work.' },
+        { n: '02', title: 'We design', text: 'We plan the screens with you, before any code.' },
+        { n: '03', title: 'We build', text: 'You see progress every week. No surprises.' },
+        { n: '04', title: 'We connect', text: 'We set up the network and devices, and train your team.' }
+      ],
+      build: [
+        { n: '01', title: 'Custom business systems', text: 'Made for how your business works: stock, sales, orders, staff.' },
+        { n: '02', title: 'Websites', text: 'Fast sites in Kurdish, Arabic and English.' },
+        { n: '03', title: 'Mobile & desktop apps', text: 'Apps for your customers or your team.' },
+        { n: '04', title: '360° virtual tours', text: 'Let customers walk through your place online.' }
+      ],
+      connect: [
+        { n: '05', title: 'Networking & Wi-Fi', text: 'Strong, safe internet across your building.' },
+        { n: '06', title: 'CCTV & security', text: 'Cameras you can watch from your phone.' },
+        { n: '07', title: 'Support', text: 'We stay with you after launch.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
