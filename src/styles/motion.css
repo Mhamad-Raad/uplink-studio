@@ -1,0 +1,60 @@
+/* Motion. Rules:
+   - Every animation is declared inside `@media (prefers-reduced-motion: no-preference)`,
+     so reduced motion gets a still page with all content visible.
+   - html[data-motion="paused"] (the pause button, WCAG 2.2.2) freezes every running animation.
+   - [data-offscreen] (set by MotionEffects) pauses loops that are out of view.
+   - Animations move with `transform`/`opacity` only; content is never hidden without JavaScript. */
+
+html[data-motion="paused"] *,
+html[data-motion="paused"] *::before,
+html[data-motion="paused"] *::after,
+[data-offscreen] *,
+[data-offscreen]::before,
+[data-offscreen]::after {
+  animation-play-state: paused !important;
+}
+
+/* Sliding things follow the reading direction. */
+:root {
+  --dir: 1;
+}
+[dir="rtl"] {
+  --dir: -1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-only {
+    display: none !important;
+  }
+}
+
+@keyframes ulPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+@keyframes ulBlink {
+  0%,
+  100% {
+    background: #2a1660;
+  }
+  40% {
+    background: #a78bfa;
+  }
+  60% {
+    background: #f2f0ea;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .anim-pulse {
+    animation: ulPulse 1.6s infinite;
+  }
+  .logo-blink {
+    animation: ulBlink 3s infinite;
+  }
+}

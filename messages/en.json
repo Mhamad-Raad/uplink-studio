@@ -94,7 +94,8 @@
   "Common": {
     "whatsapp": "WhatsApp",
     "call": "Call",
-    "back": "Back to home"
+    "back": "Back to home",
+    "pauseMotion": "Pause animations"
   },
   "NotFound": {
     "title": "This page doesn't exist",
