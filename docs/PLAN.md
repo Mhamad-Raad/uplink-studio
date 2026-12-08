@@ -249,7 +249,7 @@ The hero must be readable at first paint, with no JavaScript.
 | Measure | Target | Type |
 | --- | --- | --- |
 | First-load JavaScript per page | under 150 KB gzipped (size-limit) | Hard gate |
-| Total Blocking Time (lab) | under 200 ms | Hard gate |
+| Total Blocking Time (lab) | under 200 ms | Warning only (owner, 2026-12-08: React + Next.js alone use ~180 ms on the CI runner) |
 | Largest Contentful Paint (lab, median of 3) | under 2.5 s | Hard gate |
 | Cumulative Layout Shift | under 0.1 | Hard gate |
 | Each image | under 150 KB, AVIF/WebP | Hard gate |

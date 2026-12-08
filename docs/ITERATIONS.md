@@ -81,7 +81,7 @@ Work them in order. Tick items as their pull requests merge. Each iteration ends
 **Done when:**
 - the hero is readable with JavaScript turned off
 - every effect works in Chrome, iPhone Safari and the Facebook/Instagram in-app browsers
-- size-limit and Total Blocking Time gates pass
+- size-limit gate passes; Total Blocking Time warning stays under 200 ms where possible
 
 ---
 
