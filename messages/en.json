@@ -95,5 +95,11 @@
     "whatsapp": "WhatsApp",
     "call": "Call",
     "back": "Back to home"
+  },
+  "NotFound": {
+    "title": "This page doesn't exist",
+    "lead": "The link may be old. Go back home, or message us on WhatsApp directly.",
+    "metaTitle": "Page not found",
+    "whatsappMessage": "Hi, I couldn't find a page on your site."
   }
 }

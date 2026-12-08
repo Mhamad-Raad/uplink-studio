@@ -50,7 +50,7 @@ Work them in order. Tick items as their pull requests merge. Each iteration ends
 
 - [x] Layout: Navbar (desktop) + MobileMenu (under 1080 px), Footer, skip link
 - [x] Language page at `/` (three visible links + the redirect script from `docs/PLAN.md` §5) and LanguageSwitch that keeps the current page
-- [ ] A 404 page per language
+- [x] A 404 page per language
 - [ ] Sections: Hero (static CSS cube), Tickers (static), KineticText (static), SolutionsPicker (works, no animation), Process, Work, Facts, Services, BigWordmark, Contact (form UI only)
 - [ ] Case-study page template using MDX + `projects.ts`; privacy page
 - [x] Content model + Zod schemas; current placeholder content moved in (from `docs/DESIGN.md`), marked `[PLACEHOLDER: …]` where it's not final
