@@ -96,6 +96,7 @@ export function Navbar({ locale, labels }: { locale: Locale; labels: NavLabels }
         ref={pill}
         className="relative mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3 overflow-hidden rounded-[28px] border border-[#2e2a3a] bg-[rgba(23,21,31,0.72)] py-2 ps-[18px] pe-2 shadow-[0_12px_40px_rgba(0,0,0,0.4)] backdrop-blur-[16px] backdrop-saturate-[1.4]"
       >
+        <span aria-hidden="true" className="scroll-progress" />
         <a href={home} className="flex min-h-11 items-center gap-3 no-underline">
           <LogoMark />
           <span

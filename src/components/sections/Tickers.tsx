@@ -15,8 +15,12 @@ export async function Tickers() {
     >
       {rows.map((r, i) => (
         <div key={i} className={`ticker ${r.color}`} data-dir={i === 0 ? "forward" : "back"}>
-          <span className="pe-12">{r.text}</span>
-          <span className="pe-12">{r.text}</span>
+          {/* Four copies so half the strip is always wider than the screen; the loop shifts by 50%. */}
+          {[0, 1, 2, 3].map((k) => (
+            <span key={k} className="pe-5">
+              {r.text}
+            </span>
+          ))}
         </div>
       ))}
     </div>
