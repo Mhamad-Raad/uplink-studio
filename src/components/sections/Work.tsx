@@ -67,10 +67,12 @@ export async function Work({ locale }: { locale: Locale }) {
                   {orders.slice(0, 4).map((o, j) => (
                     <li
                       key={j}
-                      className="flex flex-wrap justify-between gap-x-3 gap-y-1 rounded-[10px] bg-[rgba(245,242,255,0.08)] px-3.5 py-2"
+                      className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-1 rounded-[10px] bg-[rgba(245,242,255,0.08)] px-3.5 py-2 phone:grid-cols-[auto_1fr_auto]"
                     >
                       <span>{pick(o.table, locale)}</span>
-                      <span className="flex-1 text-[#d6c8ff]">{pick(o.items, locale)}</span>
+                      <span className="order-last col-span-2 text-[#d6c8ff] phone:order-none phone:col-span-1">
+                        {pick(o.items, locale)}
+                      </span>
                       <span className={statuses[j].color}>{statuses[j].label}</span>
                     </li>
                   ))}
