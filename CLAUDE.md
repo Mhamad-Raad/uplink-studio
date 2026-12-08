@@ -73,7 +73,7 @@ This folder is not a git repository yet. The GitHub repository already exists an
 | Rendering | Static export (`output: 'export'`): plain files, no server |
 | Styling | Tailwind CSS + CSS variables from `docs/DESIGN.md` |
 | Languages | next-intl, locales `ckb` (default), `ar`, `en` |
-| Animation | CSS first; Motion (`motion/react`) through `LazyMotion` only for interactive parts |
+| Animation | CSS only (keyframes, transitions, scroll-driven), plus small React state or `IntersectionObserver` where needed. No animation library (spike: Motion pushed JS over 150 KB) |
 | 3D | CSS 3D cube only in v1. No WebGL, three.js or React Three Fiber until Iteration 6 |
 | Content | `src/content/*.ts` + MDX per language, validated with Zod |
 | Contact | WhatsApp + `tel:` links; form → Cloudflare Pages Function → Resend email + Telegram alert |
@@ -101,13 +101,15 @@ This folder is not a git repository yet. The GitHub repository already exists an
    - The intro curtain is CSS, desktop only, and first visit only. A head script switches it off on repeat visits, phones, Save-Data, reduced motion and case-study pages, and a CSS timeout removes it after 1.5 s no matter what.
 5. **Motion.**
    - CSS keyframes and CSS scroll-driven animations (behind `@supports`) for anything that can be CSS.
-   - Motion `LazyMotion` + `m` only for the picker switch, in-view reveals and the live order card.
+   - No animation library. The picker switch, in-view reveals and live order card use CSS animations driven by a few lines of React state or an `IntersectionObserver`.
+   - Inline scripts are plain `<script>` tags in server components, never `next/script` (the CSP hashes only what is in the HTML).
 6. **Pause and reduced motion.**
    - Every moving part respects `prefers-reduced-motion`.
    - Every moving part also stops with the visible global pause button (WCAG 2.2.2).
 7. **Client JavaScript is minimal.**
    - Server components by default.
-   - Client components get only their own translation messages; never pass the whole messages file to `NextIntlClientProvider`.
+   - Client components get translated strings as props from the server. No next-intl runtime in the browser (`NextIntlClientProvider` is not used).
+   - URLs use the route `locale` param, never `useLocale()` (it returns `ckb-u-nu-latn`).
 8. **Static export limits.**
    - No middleware or Proxy, no `next/image` resizing (use `scripts/images.mjs` + `ResponsiveImage`), no server redirects.
    - One 404 per language (`/ckb/404.html`, etc.).

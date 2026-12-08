@@ -184,7 +184,7 @@ Exact keyframes are in the design file (`ulFloat`, `ulTicker`, `ulPulse`, `ulRis
 
 What to use for each is in `docs/PLAN.md` §6:
 - CSS first.
-- Motion only for the picker, reveals and the live card.
+- No animation library: the picker, reveals and the live card are CSS animations triggered by small React components. Every effect in the design stays.
 - A pause button, and support for reduced motion.
 
 ## Copy note
