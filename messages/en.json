@@ -1,10 +1,99 @@
 {
   "Meta": {
-    "title": "Uplink Studio",
+    "title": "Uplink Studio · Software, networks and cameras",
     "description": "Tailored software, networks and cameras for businesses in Slemani and Erbil."
   },
-  "Home": {
-    "hello": "Hello Uplink",
-    "tagline": "We build it. We connect it."
+  "Nav": {
+    "label": "Main",
+    "home": "Uplink Studio, home",
+    "solutions": "Solutions",
+    "process": "Process",
+    "work": "Work",
+    "services": "Services",
+    "talk": "Let's talk",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "skip": "Skip to content",
+    "language": "Language"
+  },
+  "Hero": {
+    "eyebrow": "Tailored software & networks",
+    "line1": "We build it.",
+    "line2": "We <accent>connect</accent> it.",
+    "lead": "No templates. No copy-paste. We study how <b>your</b> business works, then build the software, network and cameras around it.",
+    "cta": "Tell us your problem",
+    "secondary": "See what we can build"
+  },
+  "Live": {
+    "title": "Live system",
+    "new": "New",
+    "cooking": "Cooking",
+    "ready": "Ready"
+  },
+  "Tickers": {
+    "row1": "Factory systems ✦ Restaurant systems ✦ Clinic systems ✦ Shop & stock ✦ School systems ✦ Mobile apps ✦ Websites ✦",
+    "row2": "Networking ✦ Wi-Fi ✦ CCTV ✦ 360° virtual tours ✦ Desktop apps ✦ Custom dashboards ✦ Support ✦"
+  },
+  "Kinetic": {
+    "tailored": "Tailored",
+    "notTemplated": "Not templated"
+  },
+  "Solutions": {
+    "title": "Every business is different. <em>Your software should be too.</em>",
+    "lead": "Pick your type of business and see what we can build for you.",
+    "tablist": "Type of business",
+    "problem": "The problem",
+    "build": "What we build for you",
+    "next": "Your business could be next",
+    "ask": "Ask on WhatsApp"
+  },
+  "Process": {
+    "title": "How we tailor it"
+  },
+  "Work": {
+    "title1": "Built for them.",
+    "title2": "Next, for you.",
+    "lead": "Each of these started as one business with one problem. Each got its own system.",
+    "screenshot": "[PLACEHOLDER: screenshot]",
+    "photo": "[PLACEHOLDER: install photo]",
+    "more": "Read more"
+  },
+  "Services": {
+    "title": "Everything, one team",
+    "build": "We build it",
+    "connect": "We connect it"
+  },
+  "Contact": {
+    "title1": "Got a problem?",
+    "title2": "We'll build the fix.",
+    "lead": "Tell us how your business works today. We'll show you what it could look like.",
+    "whatsapp": "Message us on WhatsApp",
+    "call": "Call us",
+    "whatsappMessage": "Hi, I'd like to talk about my business."
+  },
+  "Form": {
+    "title": "Or fill in the form",
+    "name": "Name",
+    "phone": "Phone / WhatsApp",
+    "phoneHint": "e.g. 0750 123 4567",
+    "business": "Type of business",
+    "choose": "Choose",
+    "need": "What do you need?",
+    "needHint": "Keep it short, up to 500 characters.",
+    "city": "City",
+    "optional": "optional",
+    "cityOther": "Other",
+    "submit": "Send",
+    "soon": "The form goes live soon. Until then, message us on WhatsApp."
+  },
+  "Footer": {
+    "rights": "© {year} Uplink Studio",
+    "tagline": "We build it. We connect it.",
+    "privacy": "Privacy"
+  },
+  "Common": {
+    "whatsapp": "WhatsApp",
+    "call": "Call",
+    "back": "Back to home"
   }
 }

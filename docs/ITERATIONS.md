@@ -53,7 +53,7 @@ Work them in order. Tick items as their pull requests merge. Each iteration ends
 - [ ] A 404 page per language
 - [ ] Sections: Hero (static CSS cube), Tickers (static), KineticText (static), SolutionsPicker (works, no animation), Process, Work, Facts, Services, BigWordmark, Contact (form UI only)
 - [ ] Case-study page template using MDX + `projects.ts`; privacy page
-- [ ] Content model + Zod schemas; current placeholder content moved in (from `docs/DESIGN.md`), marked `[PLACEHOLDER: …]` where it's not final
+- [x] Content model + Zod schemas; current placeholder content moved in (from `docs/DESIGN.md`), marked `[PLACEHOLDER: …]` where it's not final
 - [ ] `WhatsAppButton` + `CallButton` with `source` tags (placeholder numbers in `site.ts`)
 - [x] `lib/format.ts` (`-u-nu-latn`) and `lib/phone.ts` (digit normalising) with unit tests
 - [ ] Responsive at 390, 768, 1024 and 1440 px in `ckb`, `ar` and `en`
