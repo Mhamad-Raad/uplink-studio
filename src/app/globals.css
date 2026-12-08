@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
+@import "../styles/sections.css";
 
 @theme {
   --breakpoint-phone: 37.5rem; /* 600px: design's phone rules */

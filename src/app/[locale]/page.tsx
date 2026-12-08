@@ -1,11 +1,15 @@
-import { useTranslations } from "next-intl";
+import type { Locale } from "@/i18n/routing";
+import { Hero } from "@/components/sections/Hero";
+import { Tickers } from "@/components/sections/Tickers";
+import { KineticText } from "@/components/sections/KineticText";
 
-export default function Home() {
-  const t = useTranslations("Hero");
+export default async function Home({ params }: PageProps<"/[locale]">) {
+  const locale = (await params).locale as Locale;
   return (
-    <main id="main" className="mx-auto max-w-content px-(--gutter) py-24">
-      <p className="font-mono text-sm tracking-[3px] text-accent">{t("eyebrow")}</p>
-      <h1 className="mt-4 text-[clamp(40px,6.6vw,100px)] leading-[1.05] font-bold">{t("line1")}</h1>
+    <main id="main">
+      <Hero locale={locale} />
+      <Tickers />
+      <KineticText />
     </main>
   );
 }
