@@ -1,6 +1,6 @@
 import type { Project } from "@/lib/schemas";
 
-export const projects = [
+export const projects: Project[] = [
   {
     slug: "jiyan-water-factory",
     // [PLACEHOLDER: written permission from Jiyan Water Factory to be named; otherwise "anonymous"]
@@ -116,6 +116,6 @@ export const projects = [
     featured: true,
     order: 4,
   },
-] satisfies Project[];
+];
 
 export const projectBySlug = (slug: string) => projects.find((p) => p.slug === slug);

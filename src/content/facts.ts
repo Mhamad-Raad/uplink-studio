@@ -1,6 +1,6 @@
 import type { Fact } from "@/lib/schemas";
 
-export const facts = [
+export const facts: Fact[] = [
   {
     n: 3,
     title: { ckb: "زمان", ar: "لغات", en: "Languages" },
@@ -24,4 +24,4 @@ export const facts = [
       en: "Software · Network · Cameras",
     },
   },
-] satisfies Fact[];
+];

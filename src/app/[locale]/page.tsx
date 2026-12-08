@@ -1,11 +1,29 @@
-import { useTranslations } from "next-intl";
+import type { Locale } from "@/i18n/routing";
+import { Hero } from "@/components/sections/Hero";
+import { Tickers } from "@/components/sections/Tickers";
+import { KineticText } from "@/components/sections/KineticText";
+import { Solutions } from "@/components/sections/Solutions";
+import { Process } from "@/components/sections/Process";
+import { Work } from "@/components/sections/Work";
+import { Facts } from "@/components/sections/Facts";
+import { Services } from "@/components/sections/Services";
+import { BigWordmark } from "@/components/sections/BigWordmark";
+import { Contact } from "@/components/sections/Contact";
 
-export default function Home() {
-  const t = useTranslations("Hero");
+export default async function Home({ params }: PageProps<"/[locale]">) {
+  const locale = (await params).locale as Locale;
   return (
-    <main id="main" className="mx-auto max-w-content px-(--gutter) py-24">
-      <p className="font-mono text-sm tracking-[3px] text-accent">{t("eyebrow")}</p>
-      <h1 className="mt-4 text-[clamp(40px,6.6vw,100px)] leading-[1.05] font-bold">{t("line1")}</h1>
+    <main id="main">
+      <Hero locale={locale} />
+      <Tickers />
+      <KineticText />
+      <Solutions locale={locale} />
+      <Process locale={locale} />
+      <Work locale={locale} />
+      <Facts locale={locale} />
+      <Services locale={locale} />
+      <BigWordmark />
+      <Contact locale={locale} />
     </main>
   );
 }

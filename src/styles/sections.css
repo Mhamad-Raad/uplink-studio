@@ -1,0 +1,199 @@
+/* Section styles that are clearer as CSS than as utility classes. Logical properties only. */
+
+/* Latin headlines are tight and uppercase; Arabic script must never get negative letter-spacing
+   (it breaks letter joining) and needs more line height. */
+.headline {
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+.headline-hero {
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+:lang(ckb) .headline,
+:lang(ar) .headline {
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-transform: none;
+}
+.label {
+  font-family: var(--font-label);
+  letter-spacing: 3px;
+}
+:lang(en) .label {
+  text-transform: uppercase;
+}
+:lang(ckb) .label,
+:lang(ar) .label {
+  letter-spacing: 0;
+}
+
+/* ---------- Hero ---------- */
+.hero-floor {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 420px;
+  perspective: 600px;
+  overflow: hidden;
+  mask-image: linear-gradient(to top, #000 25%, transparent);
+}
+.hero-floor > div {
+  position: absolute;
+  inset-inline-start: -50%;
+  inset-block-start: 0;
+  inline-size: 200%;
+  block-size: 220%;
+  transform: rotateX(74deg);
+  transform-origin: top center;
+  background-image:
+    linear-gradient(rgba(109, 40, 217, 0.6) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(109, 40, 217, 0.6) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+.hero-glow {
+  position: absolute;
+  inset-inline-end: 8%;
+  inset-block-start: 150px;
+  inline-size: 520px;
+  block-size: 520px;
+  max-inline-size: 100vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(109, 40, 217, 0.45), transparent 65%);
+  filter: blur(20px);
+}
+
+.scene {
+  position: relative;
+  flex: 0 0 360px;
+  inline-size: 360px;
+  block-size: 400px;
+}
+.scene-3d {
+  position: absolute;
+  inset: 0;
+  perspective: 1100px;
+}
+.orbit {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+}
+.orbit > span {
+  position: absolute;
+  transform: rotate(var(--a)) translateX(215px) rotate(calc(var(--a) * -1));
+}
+.cube-tilt {
+  position: absolute;
+  inset-inline-start: 60px;
+  inset-block-start: 70px;
+  inline-size: 240px;
+  block-size: 240px;
+  transform-style: preserve-3d;
+  transform: var(--tilt, none);
+}
+.cube {
+  position: relative;
+  inline-size: 240px;
+  block-size: 240px;
+  transform-style: preserve-3d;
+  transform: rotateX(-24deg) rotateY(-32deg);
+}
+.cube-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px;
+  background: rgba(15, 12, 24, 0.85);
+  border: 1px solid var(--purple);
+  box-shadow: inset 0 0 40px rgba(109, 40, 217, 0.4);
+}
+.hero-tags {
+  display: none;
+}
+.live-card {
+  position: absolute;
+  inset-inline-start: -40px;
+  inset-block-end: -10px;
+}
+
+@media (max-width: 67.49rem) {
+  .scene {
+    block-size: 460px;
+    margin-inline: auto;
+  }
+  .live-card {
+    display: none;
+  }
+  .hero-tags {
+    display: block;
+  }
+}
+@media (max-width: 37.49rem) {
+  .scene {
+    flex-basis: 296px;
+    inline-size: 296px;
+    block-size: 380px;
+  }
+  .scene-3d {
+    transform: scale(0.82);
+    transform-origin: top center;
+  }
+}
+
+/* ---------- Tickers ---------- */
+.ticker {
+  display: flex;
+  inline-size: max-content;
+  gap: 48px;
+}
+
+/* ---------- Kinetic text ---------- */
+.kinetic {
+  white-space: nowrap;
+  font-size: clamp(80px, 12vw, 180px);
+  line-height: 1;
+  font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--line-strong);
+}
+.kinetic em {
+  font-style: normal;
+  color: var(--accent);
+  -webkit-text-stroke: 0;
+}
+:lang(en) .kinetic {
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+/* Arabic script has no true italic; browsers fake a slant. Keep the accent colour only. */
+:lang(ckb) em,
+:lang(ar) em {
+  font-style: normal;
+}
+
+/* ---------- Big wordmark ---------- */
+.wordmark {
+  display: inline-block;
+  font-family: var(--font-grotesk), sans-serif;
+  font-size: clamp(80px, 24vw, 360px);
+  line-height: 0.85;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  background: repeating-linear-gradient(
+    115deg,
+    var(--purple) 0 70px,
+    var(--accent) 70px 140px,
+    var(--purple-dark) 140px 210px,
+    var(--text) 210px 230px
+  );
+  background-size: 460px 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}

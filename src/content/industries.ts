@@ -1,6 +1,6 @@
 import type { Industry } from "@/lib/schemas";
 
-export const industries = [
+export const industries: Industry[] = [
   {
     id: "factory",
     label: { ckb: "کارگە", ar: "مصنع", en: "Factory" },
@@ -149,4 +149,4 @@ export const industries = [
       en: "Hi, I have a business and want to talk about it.",
     },
   },
-] satisfies Industry[];
+];

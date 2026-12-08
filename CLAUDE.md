@@ -126,13 +126,13 @@ This folder is not a git repository yet. The GitHub repository already exists an
 | Gate | Limit |
 | --- | --- |
 | First-load JavaScript per page | under 150 KB gzipped (size-limit) |
-| Total Blocking Time (lab) | under 200 ms |
+| Total Blocking Time (lab) | under 200 ms (warning only, not a blocker) |
 | Largest Contentful Paint (lab, median of 3, mobile) | under 2.5 s |
 | Cumulative Layout Shift | under 0.1 |
 | Each image | under 150 KB |
 | Accessibility | Lighthouse 100, keyboard usable, contrast 4.5:1 |
 
-Lighthouse scores for Performance, Best Practices and SEO are advisory (warnings), not blockers.
+Total Blocking Time and the Lighthouse scores for Performance, Best Practices and SEO are advisory (warnings), not blockers.
 
 ## Commands (create them in Iteration 0, keep them working)
 

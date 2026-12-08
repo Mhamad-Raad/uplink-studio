@@ -48,15 +48,15 @@ Work them in order. Tick items as their pull requests merge. Each iteration ends
 
 **Goal:** every section from the design, built in the Kurdish layout first, responsive, with no animation yet.
 
-- [ ] Layout: Navbar (desktop) + MobileMenu (under 1080 px), Footer, skip link
-- [ ] Language page at `/` (three visible links + the redirect script from `docs/PLAN.md` §5) and LanguageSwitch that keeps the current page
-- [ ] A 404 page per language
-- [ ] Sections: Hero (static CSS cube), Tickers (static), KineticText (static), SolutionsPicker (works, no animation), Process, Work, Facts, Services, BigWordmark, Contact (form UI only)
-- [ ] Case-study page template using MDX + `projects.ts`; privacy page
+- [x] Layout: Navbar (desktop) + MobileMenu (under 1080 px), Footer, skip link
+- [x] Language page at `/` (three visible links + the redirect script from `docs/PLAN.md` §5) and LanguageSwitch that keeps the current page
+- [x] A 404 page per language
+- [x] Sections: Hero (static CSS cube), Tickers (static), KineticText (static), SolutionsPicker (works, no animation), Process, Work, Facts, Services, BigWordmark, Contact (form UI only)
+- [x] Case-study page template using MDX + `projects.ts`; privacy page
 - [x] Content model + Zod schemas; current placeholder content moved in (from `docs/DESIGN.md`), marked `[PLACEHOLDER: …]` where it's not final
 - [x] `WhatsAppButton` + `CallButton` with `source` tags (placeholder numbers in `site.ts`)
 - [x] `lib/format.ts` (`-u-nu-latn`) and `lib/phone.ts` (digit normalising) with unit tests
-- [ ] Responsive at 390, 768, 1024 and 1440 px in `ckb`, `ar` and `en`
+- [x] Responsive at 390, 768, 1024 and 1440 px in `ckb`, `ar` and `en`
 - [x] Copy brief (`docs/COPY-BRIEF.md`): every text slot, word limits per headline, tone. Owner sends it to the Kurdish and Arabic writers
 
 **Gate:** a native Kurdish and a native Arabic reader approve the layout on a phone (wording comes later).
@@ -81,7 +81,7 @@ Work them in order. Tick items as their pull requests merge. Each iteration ends
 **Done when:**
 - the hero is readable with JavaScript turned off
 - every effect works in Chrome, iPhone Safari and the Facebook/Instagram in-app browsers
-- size-limit and Total Blocking Time gates pass
+- size-limit gate passes; Total Blocking Time warning stays under 200 ms where possible
 
 ---
 

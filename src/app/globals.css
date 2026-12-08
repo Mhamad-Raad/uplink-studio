@@ -1,5 +1,11 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
+@import "../styles/sections.css";
+
+@theme {
+  --breakpoint-phone: 37.5rem; /* 600px: design's phone rules */
+  --breakpoint-nav: 67.5rem; /* 1080px: full navbar from here up */
+}
 
 @theme inline {
   --color-bg: var(--bg);
@@ -15,6 +21,7 @@
   --color-accent-deep: var(--accent-deep);
   --color-purple: var(--purple);
   --color-purple-dark: var(--purple-dark);
+  --color-purple-darker: var(--purple-darker);
   --color-live: var(--live);
   --color-warn: var(--warn);
 
@@ -28,15 +35,30 @@
   --container-content: var(--content-max);
 }
 
-html {
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-body);
-  line-height: var(--leading-body);
-  -webkit-font-smoothing: antialiased;
-}
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: var(--leading-body);
+    -webkit-font-smoothing: antialiased;
+  }
 
-::selection {
-  background: var(--accent);
-  color: var(--bg);
+  ::selection {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  a {
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  html {
+    scroll-padding-top: 110px;
+  }
 }
