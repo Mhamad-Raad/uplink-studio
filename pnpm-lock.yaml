@@ -183,7 +183,7 @@ importers:
         specifier: ^0.16.1
         version: 0.16.1(@types/node@24.19.4)(supports-color@7.2.0)
       '@playwright/test':
-        specifier: ^1.65.2
+        specifier: 1.65.2
         version: 1.65.2
       '@size-limit/file':
         specifier: ^14.3.0
