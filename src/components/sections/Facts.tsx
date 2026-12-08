@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Locale } from "@/i18n/routing";
 import { facts } from "@/content/facts";
 import { pick } from "@/lib/l10n";
@@ -7,8 +8,13 @@ export function Facts({ locale }: { locale: Locale }) {
   return (
     <section className="mx-auto max-w-content px-(--gutter) pt-30">
       <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-6">
-        {facts.map((f) => (
-          <li key={f.n} className="border-t-2 border-line py-8">
+        {facts.map((f, i) => (
+          <li
+            key={f.n}
+            data-reveal=""
+            style={{ "--i": i } as CSSProperties}
+            className="border-t-2 border-line py-8"
+          >
             <p className="headline text-[clamp(80px,9vw,130px)] leading-none text-accent">
               {formatNumber(locale, f.n)}
             </p>

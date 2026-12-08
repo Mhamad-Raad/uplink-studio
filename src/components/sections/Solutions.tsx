@@ -21,7 +21,7 @@ export async function Solutions({ locale }: { locale: Locale }) {
   return (
     <section id="solutions" className="mx-auto max-w-content px-(--gutter) pt-25">
       <div className="flex flex-wrap items-center gap-12">
-        <h2 className="headline min-w-0 flex-[1_1_600px] text-[clamp(40px,5.6vw,84px)]">
+        <h2 data-reveal="" className="headline min-w-0 flex-[1_1_600px] text-[clamp(40px,5.6vw,84px)]">
           {t.rich("title", { em: (chunks) => <em className="text-accent">{chunks}</em> })}
         </h2>
         <div aria-hidden="true" data-loop="" className="grid size-[180px] shrink-0 grid-cols-3 gap-2.5">

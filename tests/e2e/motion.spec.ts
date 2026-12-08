@@ -127,3 +127,44 @@ test.describe("scroll-driven", () => {
     }
   });
 });
+
+test.describe("interactive motion", () => {
+  test("sections reveal as they scroll in, and are visible without JavaScript", async ({ page, browser }) => {
+    await page.goto("/en");
+    const facts = page.locator("li[data-reveal]").last();
+    await expect(page.locator("html")).toHaveAttribute("data-reveal-ready", "");
+    await expect(facts).not.toHaveAttribute("data-in", "");
+    await facts.scrollIntoViewIfNeeded();
+    await expect(facts).toHaveAttribute("data-in", "");
+    await expect(facts).toHaveCSS("opacity", "1");
+
+    const noJs = await browser.newContext({ javaScriptEnabled: false });
+    const p2 = await noJs.newPage();
+    await p2.goto("/en");
+    await expect(p2.locator("#process h2")).toHaveCSS("opacity", "1");
+    await expect(p2.locator("h1")).toBeVisible();
+    await noJs.close();
+  });
+
+  test("picker animates only after a tab change", async ({ page }) => {
+    await page.goto("/en");
+    const panel = page.locator("#picker-panel");
+    await expect(panel).not.toHaveAttribute("data-swapped", "");
+    await page.getByRole("tab").nth(1).click();
+    await expect(page.locator("#picker-panel")).toHaveAttribute("data-swapped", "");
+  });
+
+  test("live order card cycles on desktop and stops when paused", async ({ page, isMobile }) => {
+    test.skip(!!isMobile, "desktop only");
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/en");
+    const top = page.locator(".live-card .rounded-lg").first();
+    const first = await top.textContent();
+    await expect(top).not.toHaveText(first!, { timeout: 4000 });
+
+    await page.getByRole("button", { name: "Pause animations" }).click();
+    const paused = await top.textContent();
+    await page.waitForTimeout(3000);
+    await expect(top).toHaveText(paused!);
+  });
+});
