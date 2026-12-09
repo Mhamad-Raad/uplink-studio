@@ -33,3 +33,32 @@ test.describe("analytics events", () => {
     await expect(ar).toHaveAttribute("data-umami-event-to", "ar");
   });
 });
+
+test.describe("visit alert beacon", () => {
+  test("sends one beacon per day for a real browser, and none with ?me", async ({ page }) => {
+    await page.addInitScript(() => Object.defineProperty(navigator, "webdriver", { get: () => false }));
+    const bodies: string[] = [];
+    await page.route("**/api/visit", (r) => {
+      bodies.push(r.request().postData() ?? "");
+      return r.fulfill({ status: 204 });
+    });
+    await page.goto("/en?utm_source=qr-card");
+    await expect.poll(() => bodies.length, { timeout: 5000 }).toBe(1);
+    expect(JSON.parse(bodies[0])).toMatchObject({ path: "/en", source: "qr-card" });
+    await page.goto("/ckb");
+    await page.waitForTimeout(2500);
+    expect(bodies).toHaveLength(1);
+    await page.evaluate(() => localStorage.removeItem("uplink-visit"));
+    await page.goto("/en?me");
+    await page.waitForTimeout(2500);
+    expect(bodies).toHaveLength(1);
+  });
+
+  test("automated browsers send nothing", async ({ page }) => {
+    let hits = 0;
+    await page.route("**/api/visit", (r) => (hits++, r.fulfill({ status: 204 })));
+    await page.goto("/en");
+    await page.waitForTimeout(2500);
+    expect(hits).toBe(0);
+  });
+});
