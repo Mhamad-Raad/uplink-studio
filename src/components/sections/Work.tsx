@@ -5,6 +5,7 @@ import { projects } from "@/content/projects";
 import { orders } from "@/content/orders";
 import { pick } from "@/lib/l10n";
 import { ArrowIcon } from "@/components/ui/icons";
+import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
 
 export async function Work({ locale }: { locale: Locale }) {
   const t = await getTranslations("Work");
@@ -32,7 +33,6 @@ export async function Work({ locale }: { locale: Locale }) {
       <div className="mt-14 grid grid-cols-[repeat(auto-fit,minmax(min(100%,520px),1fr))] gap-6">
         {featured.map((p, i) => {
           const deep = p.slug === "restaurant-order-system";
-          const media = p.kind === "network" ? t("photo") : t("screenshot");
           return (
             <article
               key={p.slug}
@@ -80,11 +80,15 @@ export async function Work({ locale }: { locale: Locale }) {
                     </li>
                   ))}
                 </ul>
-              ) : (
-                <div className="flex h-[170px] items-center justify-center rounded-[18px] border-2 border-dashed border-line-strong p-4 text-center font-mono text-sm text-text-4">
-                  {media}
+              ) : p.images[0] ? (
+                <div className="overflow-hidden rounded-[18px] border border-line-strong">
+                  <ResponsiveImage
+                    src={p.images[0].src}
+                    alt={pick(p.images[0].alt, locale)}
+                    sizes="(min-width: 1180px) 560px, (min-width: 600px) 90vw, 100vw"
+                  />
                 </div>
-              )}
+              ) : null}
               <a
                 href={`/${locale}/work/${p.slug}`}
                 className={`mt-auto inline-flex min-h-11 items-center gap-2 self-start font-medium underline-offset-4 hover:underline ${deep ? "" : "text-accent"}`}
