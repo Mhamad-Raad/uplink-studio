@@ -8,6 +8,7 @@ import { MotionPause } from "@/components/motion/MotionPause";
 import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
 import { motionHeadScript } from "@/components/motion/head-script";
 import { loopScript } from "@/components/motion/loop-script";
+import { visitScript } from "@/components/motion/visit-script";
 import { fontVariables } from "../fonts";
 import "../globals.css";
 
@@ -62,6 +63,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <FloatingWhatsApp label={wa("label")} message={wa("float")} />
         <MotionPause label={common("pauseMotion")} />
         <script dangerouslySetInnerHTML={{ __html: loopScript }} />
+        <script dangerouslySetInnerHTML={{ __html: visitScript }} />
       </body>
     </html>
   );
