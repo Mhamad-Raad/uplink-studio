@@ -82,7 +82,15 @@
     "optional": "optional",
     "cityOther": "Other",
     "submit": "Send",
-    "soon": "The form goes live soon. Until then, message us on WhatsApp."
+    "sending": "Sending…",
+    "sentTitle": "Your message arrived.",
+    "sentLead": "We'll get back to you soon. If it's urgent, message us on WhatsApp.",
+    "failedTitle": "The message didn't go through.",
+    "failedLead": "Don't worry, your text is ready: send it on WhatsApp instead.",
+    "failedCta": "Send it on WhatsApp",
+    "fallbackMessage": "Hi, I'm {name}. {need}",
+    "phoneInvalid": "That number doesn't look right. Example: 0750 123 4567",
+    "honeypot": "Leave this field empty"
   },
   "Footer": {
     "rights": "© {year} Uplink Studio",

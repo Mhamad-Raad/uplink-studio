@@ -107,11 +107,11 @@ Work them in order. Tick items as their pull requests merge. Each iteration ends
 
 - [ ] Real WhatsApp and phone numbers; pre-written WhatsApp messages per source in three languages
 - [ ] Floating WhatsApp button on phones after the hero
-- [ ] `functions/api/contact.ts`: Zod validation after digit normalising, Turnstile `siteverify`, honeypot, reject `*.pages.dev` hosts, Resend email, Telegram alert, own security headers
-- [ ] Form failure path: "Message us on WhatsApp instead", with the visitor's text in the link
+- [x] `functions/api/contact.ts`: Zod validation after digit normalising, Turnstile `siteverify`, honeypot, reject `*.pages.dev` hosts, Resend email, Telegram alert, own security headers
+- [x] Form failure path: "Message us on WhatsApp instead", with the visitor's text in the link
 - [ ] Umami events from `docs/PLAN.md` §7 and a UTM naming list in `docs/UTM.md`; Cloudflare Web Analytics on
 - [ ] Free uptime monitor on `/` and `/api/contact`
-- [ ] Privacy page final, naming Cloudflare, Resend, Telegram and Umami
+- [x] Privacy page final, naming Cloudflare, Resend, Telegram and Umami
 
 **Done when:**
 - a test form sent from a phone arrives by email and Telegram within a minute
