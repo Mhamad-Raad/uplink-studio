@@ -93,6 +93,7 @@
   block-size: 240px;
   transform-style: preserve-3d;
   transform: var(--tilt, none);
+  touch-action: pan-y;
 }
 .cube {
   position: relative;
