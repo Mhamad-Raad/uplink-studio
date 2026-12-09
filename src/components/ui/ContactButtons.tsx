@@ -4,7 +4,16 @@ import { telLink, whatsappLink } from "@/lib/whatsapp";
 import { ChatIcon, PhoneIcon } from "./icons";
 
 /** Where a button sits, for analytics (`whatsapp_click` / `call_click` + source). */
-export type Source = "nav" | "menu" | "hero" | "contact" | "not-found" | "case-study" | `picker-${string}`;
+export type Source =
+  | "nav"
+  | "menu"
+  | "hero"
+  | "contact"
+  | "float"
+  | "not-found"
+  | "case-study"
+  | "form-fallback"
+  | `picker-${string}`;
 
 type Size = "md" | "lg" | "xl";
 

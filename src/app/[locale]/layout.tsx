@@ -5,6 +5,7 @@ import { Navbar, type NavLabels } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { MotionPause } from "@/components/motion/MotionPause";
+import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
 import { motionHeadScript } from "@/components/motion/head-script";
 import { loopScript } from "@/components/motion/loop-script";
 import { fontVariables } from "../fonts";
@@ -25,6 +26,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const t = await getTranslations("Nav");
   const c = await getTranslations("Contact");
   const common = await getTranslations("Common");
+  const wa = await getTranslations("WhatsApp");
   const labels: NavLabels = {
     label: t("label"),
     home: t("home"),
@@ -35,7 +37,9 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       { n: "04", id: "services", label: t("services") },
     ],
     talk: t("talk"),
-    talkMessage: c("whatsappMessage"),
+    talkMessage: wa("nav"),
+    whatsapp: c("whatsapp"),
+    call: c("call"),
     menuOpen: t("menuOpen"),
     menuClose: t("menuClose"),
     language: t("language"),
@@ -51,6 +55,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <Navbar locale={locale} labels={labels} />
         {children}
         <Footer locale={locale} />
+        <FloatingWhatsApp label={wa("label")} message={wa("float")} />
         <MotionPause label={common("pauseMotion")} />
         <script dangerouslySetInnerHTML={{ __html: loopScript }} />
       </body>

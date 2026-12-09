@@ -196,3 +196,27 @@
   -webkit-background-clip: text;
   color: transparent;
 }
+
+/* ---------- Floating WhatsApp (phones and tablets) ---------- */
+.wa-float {
+  display: none;
+}
+@media (max-width: 67.49rem) {
+  .wa-float {
+    display: grid;
+    translate: 0 120px;
+    visibility: hidden;
+    transition:
+      translate 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+      visibility 0.35s;
+  }
+  html[data-wa] .wa-float {
+    translate: 0 0;
+    visibility: visible;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa-float {
+    transition: none !important;
+  }
+}

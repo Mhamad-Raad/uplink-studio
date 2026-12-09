@@ -105,8 +105,8 @@ Work them in order. Tick items as their pull requests merge. Each iteration ends
 
 **Goal:** every visitor can reach the owner, and we can see what works.
 
-- [ ] Real WhatsApp and phone numbers; pre-written WhatsApp messages per source in three languages
-- [ ] Floating WhatsApp button on phones after the hero
+- [x] Real WhatsApp and phone numbers; pre-written WhatsApp messages per source in three languages
+- [x] Floating WhatsApp button on phones after the hero
 - [x] `functions/api/contact.ts`: Zod validation after digit normalising, Turnstile `siteverify`, honeypot, reject `*.pages.dev` hosts, Resend email, Telegram alert, own security headers
 - [x] Form failure path: "Message us on WhatsApp instead", with the visitor's text in the link
 - [ ] Umami events from `docs/PLAN.md` §7 and a UTM naming list in `docs/UTM.md`; Cloudflare Web Analytics on
