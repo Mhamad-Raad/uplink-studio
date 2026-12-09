@@ -27,7 +27,6 @@ export async function Contact({ locale }: { locale: Locale }) {
         </CallButton>
       </div>
       <ul className="mt-10 flex flex-wrap justify-center gap-x-8 gap-y-3 font-mono text-base text-text-3">
-        {/* [PLACEHOLDER: real phone and email live in site.ts] */}
         <li dir="ltr">{prettyPhone(site.phone)}</li>
         <li>{site.email}</li>
         <li>{site.cities.map((c) => pick(c, locale)).join(" · ")}</li>

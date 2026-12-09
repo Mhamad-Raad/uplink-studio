@@ -44,7 +44,7 @@ test.describe("navbar", () => {
 
   test("language switch keeps the page and remembers the choice", async ({ page, isMobile }) => {
     await page.goto("/ckb");
-    if (isMobile) await page.getByRole("button", { name: "کردنەوەی مینیو" }).click();
+    if (isMobile) await page.getByRole("button", { name: "کردنەوەی لیست" }).click();
     await page.locator('a[hreflang="ar"]:visible').click();
     await expect(page).toHaveURL(/\/ar$/);
     expect(await page.evaluate(() => localStorage.getItem("uplink-lang"))).toBe("ar");

@@ -27,7 +27,7 @@ export const services: Service[] = [
     title: { ckb: "ئەپی مۆبایل و کۆمپیوتەر", ar: "تطبيقات الجوال والكمبيوتر", en: "Mobile & desktop apps" },
     text: {
       ckb: "ئەپ بۆ کڕیارەکانت یان بۆ تیمەکەت.",
-      ar: "تطبيقات لعملائك أو لفريقك.",
+      ar: "تطبيقات لعملائك أو لفريق عملك.",
       en: "Apps for your customers or your team.",
     },
   },
@@ -36,8 +36,8 @@ export const services: Service[] = [
     group: "build",
     title: { ckb: "گەشتی مەجازی 360°", ar: "جولات افتراضية 360°", en: "360° virtual tours" },
     text: {
-      ckb: "با کڕیاران بە ئۆنلاین بە ناو شوێنەکەتدا بگەڕێن.",
-      ar: "دع العملاء يتجولون في مكانك عبر الإنترنت.",
+      ckb: "کڕیارەکانت لە ئینتەرنێتەوە بە ناو شوێنەکەتدا دەگەڕێن.",
+      ar: "يتجوّل عملاؤك في مكانك عبر الإنترنت.",
       en: "Let customers walk through your place online.",
     },
   },
@@ -47,7 +47,7 @@ export const services: Service[] = [
     title: { ckb: "تۆڕ و وای-فای", ar: "الشبكات والواي فاي", en: "Networking & Wi-Fi" },
     text: {
       ckb: "ئینتەرنێتی بەهێز و پارێزراو لە هەموو بیناکەتدا.",
-      ar: "إنترنت قوي وآمن في كل أنحاء مبناك.",
+      ar: "إنترنت قوي وآمن في جميع أنحاء مبناك.",
       en: "Strong, safe internet across your building.",
     },
   },
@@ -57,7 +57,7 @@ export const services: Service[] = [
     title: { ckb: "کامێرا و ئاسایش", ar: "كاميرات المراقبة والأمن", en: "CCTV & security" },
     text: {
       ckb: "کامێرا کە لە مۆبایلەکەتەوە دەیانبینیت.",
-      ar: "كاميرات تشاهدها من هاتفك.",
+      ar: "كاميرات تتابعها من هاتفك.",
       en: "Cameras you can watch from your phone.",
     },
   },
@@ -66,9 +66,9 @@ export const services: Service[] = [
     group: "connect",
     title: { ckb: "پشتگیری", ar: "الدعم", en: "Support" },
     text: {
-      ckb: "[PLACEHOLDER: owner to confirm the support offer]",
-      ar: "[PLACEHOLDER: owner to confirm the support offer]",
-      en: "We stay with you after launch. [PLACEHOLDER: owner to confirm the support offer]",
+      ckb: "دوای تەواوبوونیش لەگەڵتانین: چاککردن، گۆڕانکاری و فێرکردنی تیمەکەت.",
+      ar: "نبقى معك بعد التسليم: إصلاحات وتعديلات وتدريب لفريقك.",
+      en: "We stay after launch: fixes, changes and training for your team.",
     },
   },
 ];

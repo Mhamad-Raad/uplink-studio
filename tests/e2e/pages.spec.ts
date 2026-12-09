@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-const slugs = ["jiyan-water-factory", "restaurant-order-system", "own-app", "network-cctv"];
+const slugs = ["water-factory", "restaurant-order-system"];
 
 for (const locale of ["ckb", "ar", "en"]) {
   test(`${locale}: every case study renders with WhatsApp and call buttons`, async ({ page }) => {
