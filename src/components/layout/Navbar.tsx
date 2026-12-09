@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { Locale } from "@/i18n/routing";
 import { LANG_KEY, languages, switchPath } from "@/i18n/languages";
-import { WhatsAppButton } from "@/components/ui/ContactButtons";
+import { CallButton, WhatsAppButton } from "@/components/ui/ContactButtons";
 import { LogoMark } from "./Logo";
 
 export type NavLabels = {
@@ -13,6 +13,8 @@ export type NavLabels = {
   links: { n: string; id: string; label: string }[];
   talk: string;
   talkMessage: string;
+  whatsapp: string;
+  call: string;
   menuOpen: string;
   menuClose: string;
   language: string;
@@ -202,6 +204,12 @@ export function Navbar({ locale, labels }: { locale: Locale; labels: NavLabels }
             className="mt-3 flex flex-wrap gap-2 font-mono text-[15px]"
           >
             <LanguageSwitch locale={locale} variant="menu" />
+          </div>
+          <div className="mt-4 grid gap-2.5 phone:grid-cols-2">
+            <WhatsAppButton source="menu" message={labels.talkMessage}>
+              {labels.whatsapp}
+            </WhatsAppButton>
+            <CallButton source="menu">{labels.call}</CallButton>
           </div>
         </div>
       </div>

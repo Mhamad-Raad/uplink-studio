@@ -121,5 +121,11 @@
   "Privacy": {
     "title": "Privacy",
     "metaDescription": "What we see and keep when you visit this site."
+  },
+  "WhatsApp": {
+    "hero": "Hi, I saw your website and want to tell you about a problem in my business.",
+    "nav": "Hi, I'm on your website and would like to talk.",
+    "float": "Hi, I have a question about your services.",
+    "label": "Message us on WhatsApp"
   }
 }

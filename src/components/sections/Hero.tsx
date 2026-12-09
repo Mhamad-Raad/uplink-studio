@@ -15,7 +15,7 @@ const tagPos = ["-start-1.5 -top-3.5", "-end-1.5 top-1", "start-1.5 bottom-3.5",
 export async function Hero({ locale }: { locale: Locale }) {
   const t = await getTranslations("Hero");
   const live = await getTranslations("Live");
-  const c = await getTranslations("Contact");
+  const wa = await getTranslations("WhatsApp");
   const statuses = [
     { label: live("new"), color: "text-live" },
     { label: live("cooking"), color: "text-warn" },
@@ -51,7 +51,7 @@ export async function Hero({ locale }: { locale: Locale }) {
           <div className="rise-soft mt-8.5 flex flex-wrap gap-3.5 [--d:0.45s]">
             <WhatsAppButton
               source="hero"
-              message={c("whatsappMessage")}
+              message={wa("hero")}
               icon={false}
               className="glow-ring [--ring-d:1.6s]"
             >
