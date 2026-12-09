@@ -89,10 +89,10 @@ Work them in order. Tick items as their pull requests merge. Each iteration ends
 
 **Goal:** real proof replaces every placeholder.
 
-- [ ] Final Kurdish, Arabic and English copy in `messages/` and `src/content/`
-- [ ] Case studies: Jiyan Water Factory, the restaurant order system, and 1–3 more (the owner picks which GitHub projects were real client work)
-- [ ] Screenshots cleaned of private data; `scripts/images.mjs` makes three sizes; alt text in three languages
-- [ ] Picker: final wording per business type, linked to real projects where they exist
+- [x] Final Kurdish, Arabic and English copy in `messages/` and `src/content/`
+- [x] Case studies: Jiyan Water Factory, the restaurant order system, and 1–3 more (the owner picks which GitHub projects were real client work)
+- [x] Screenshots cleaned of private data; `scripts/images.mjs` makes three sizes; alt text in three languages
+- [x] Picker: final wording per business type, linked to real projects where they exist
 - [ ] CI check that fails on any `[PLACEHOLDER` text
 
 **Gate:** written permission from each named client (otherwise shown anonymously, e.g. "A water factory in Slemani"). The owner approves the Kurdish copy and a second native reader approves the Arabic.

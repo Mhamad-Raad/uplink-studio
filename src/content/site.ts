@@ -12,11 +12,10 @@ export const site: Site = {
     { ckb: "سلێمانی", ar: "السليمانية", en: "Slemani" },
     { ckb: "هەولێر", ar: "أربيل", en: "Erbil" },
   ],
-  // [PLACEHOLDER: better pill labels, ask the owner]
   heroTags: [
-    { label: { ckb: "کارگە", ar: "مصنع", en: "Factory" }, color: "live" },
-    { label: { ckb: "چێشتخانە", ar: "مطعم", en: "Restaurant" }, color: "warn" },
-    { label: { ckb: "کامێرا", ar: "كاميرات", en: "CCTV" }, color: "accent" },
-    { label: { ckb: "بیرۆکەکەت", ar: "فكرتك", en: "Your idea" }, color: "text" },
+    { label: { ckb: "سیستەمی کارگە", ar: "نظام المصنع", en: "Factory system" }, color: "live" },
+    { label: { ckb: "داواکاری ڕاستەوخۆ", ar: "طلبات مباشرة", en: "Live orders" }, color: "warn" },
+    { label: { ckb: "کامێرا لە مۆبایل", ar: "كاميرات بالهاتف", en: "CCTV on phone" }, color: "accent" },
+    { label: { ckb: "بیرۆکەی تۆ", ar: "فكرتك", en: "Your idea" }, color: "text" },
   ],
 };

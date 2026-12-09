@@ -1,7 +1,7 @@
 {
   "Meta": {
-    "title": "Uplink Studio · Software, networks and cameras",
-    "description": "Tailored software, networks and cameras for businesses in Slemani and Erbil."
+    "title": "Uplink Studio · Systems, networks and cameras for your business",
+    "description": "Tailored business systems, websites, networks and cameras for companies in Slemani and Erbil. In Kurdish, Arabic and English."
   },
   "Nav": {
     "label": "Main",
@@ -25,7 +25,7 @@
     "secondary": "See what we can build"
   },
   "Live": {
-    "title": "Live system",
+    "title": "Live orders",
     "new": "New",
     "cooking": "Cooking",
     "ready": "Ready"
@@ -107,7 +107,7 @@
     "result": "The result",
     "cta": "Have a business like this?",
     "ctaLead": "Tell us how you work. We'll build your system.",
-    "whatsappMessage": "Hi, I saw your work for {client} and want something similar.",
+    "whatsappMessage": "Hi, I saw your “{client}” project and want something similar.",
     "back": "All work"
   },
   "Privacy": {

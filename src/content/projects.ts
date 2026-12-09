@@ -1,39 +1,79 @@
 import type { Project } from "@/lib/schemas";
 
+/**
+ * Real client work. Clients stay anonymous until they give written permission
+ * (the permission itself is never stored here).
+ */
 export const projects: Project[] = [
   {
-    slug: "jiyan-water-factory",
-    // [PLACEHOLDER: written permission from Jiyan Water Factory to be named; otherwise "anonymous"]
-    permission: "named",
-    client: { ckb: "کارگەی ئاوی ژیان", ar: "مصنع مياه جيان", en: "Jiyan Water Factory" },
+    slug: "water-factory",
+    permission: "anonymous",
+    client: { ckb: "کارگەیەکی ئاو", ar: "مصنع مياه", en: "A water factory" },
     label: { ckb: "کارگە", ar: "مصنع", en: "Factory" },
     tag: { ckb: "تایبەت", ar: "مخصص", en: "Tailored" },
     industry: "factory",
     kind: "software",
     headlineNumber: { ckb: "×2", ar: "×2", en: "×2" },
     summary: {
-      ckb: "دوو سیستەم کە لە دەوری کاری ڕۆژانەی کارگەکە دروستکران: [PLACEHOLDER: what they do]",
-      ar: "نظامان بُنيا حول طريقة عمل المصنع اليومية: [PLACEHOLDER: what they do]",
-      en: "Two systems built around how the factory runs every day: [PLACEHOLDER: what they do]",
+      ckb: "دوو سیستەم بە پێی کاری ڕۆژانەی کارگەکە: یەکێکیان بۆ پالێتە بەقەرزدراوەکان و بارمتەکان، ئەوی تریان بۆ کۆگا، فرۆشتن و حیسابات.",
+      ar: "نظامان على مقاس العمل اليومي للمصنع: الأول للمنصات المُعارة والتأمينات، والثاني للمخزون والمبيعات والحسابات.",
+      en: "Two systems built around how the factory runs every day: one for lent pallets and deposits, one for stock, sales and accounts.",
     },
     problem: {
-      ckb: "[PLACEHOLDER: the factory's problem before]",
-      ar: "[PLACEHOLDER: the factory's problem before]",
-      en: "[PLACEHOLDER: the factory's problem before]",
+      ckb: "پالێتەکان دەچوونە لای کڕیاران و نەدەزانرا کێ چەندی لایە. فرۆشتن، قەرز و کۆگا لە دەفتەر و ئێکسڵی جیاوازدا بوون.",
+      ar: "كانت المنصات تخرج إلى العملاء دون معرفة ما لدى كل عميل منها، وكانت المبيعات والديون والمخزون موزعة بين الدفاتر وملفات إكسل.",
+      en: "Pallets went out to customers and nobody knew who held how many. Sales, debts and stock were spread across notebooks and Excel files.",
     },
     built: [
       {
-        ckb: "[PLACEHOLDER: system 1]",
-        ar: "[PLACEHOLDER: system 1]",
-        en: "[PLACEHOLDER: system 1]",
+        ckb: "قەرزدان و گەڕاندنەوەی پالێت و بارمتە",
+        ar: "إعارة المنصات وإرجاعها والتأمينات",
+        en: "Pallet lending, returns and deposits",
       },
       {
-        ckb: "[PLACEHOLDER: system 2]",
-        ar: "[PLACEHOLDER: system 2]",
-        en: "[PLACEHOLDER: system 2]",
+        ckb: "کۆگا و کەرەستە، بە نرخی کڕین",
+        ar: "المخزون والمواد بسعر الشراء",
+        en: "Stock and materials at cost",
+      },
+      {
+        ckb: "فرۆشتن و پارەدان بە دینار و دۆلار",
+        ar: "المبيعات والمدفوعات بالدينار والدولار",
+        en: "Sales and payments in dinars and dollars",
+      },
+      {
+        ckb: "قەرزی کۆمپانیاکان و ڕاپۆرت بە ئێکسڵ",
+        ar: "ديون الشركات وتقارير بصيغة إكسل",
+        en: "Company balances and Excel reports",
+      },
+      {
+        ckb: "مێژووی تەواوی هەموو گۆڕانکارییەک",
+        ar: "سجل كامل لكل تغيير",
+        en: "A full history of every change",
       },
     ],
-    images: [],
+    result: {
+      ckb: "ئێستا کارگەکە لە هەر ساتێکدا دەزانێت هەر کڕیارێک چەند پالێتی لایە و چەندی قەرزارە.",
+      ar: "يعرف المصنع الآن في أي لحظة عدد المنصات لدى كل عميل وكم يدين له.",
+      en: "The factory now knows, at any moment, how many pallets each customer holds and what they owe.",
+    },
+    images: [
+      {
+        src: "/img/work/water-factory/pallets",
+        alt: {
+          ckb: "داشبۆردی سیستەمی پالێت بە کوردی: پالێتی لای کڕیاران، کۆی قەرز، بارمتە و دوایین چالاکییەکان.",
+          ar: "لوحة نظام المنصات بالكردية: المنصات لدى العملاء، مجموع الديون، التأمينات وآخر العمليات.",
+          en: "The pallet system's dashboard in Kurdish: pallets out with customers, total debt, deposits and recent activity.",
+        },
+      },
+      {
+        src: "/img/work/water-factory/warehouse",
+        alt: {
+          ckb: "داشبۆردی سیستەمی کۆگا و فرۆشتن بە کوردی: فرۆشتنی ئەمڕۆ، چارتی فرۆشتن و کڕین، و قەرزی کۆمپانیاکان.",
+          ar: "لوحة نظام المخزون والمبيعات بالكردية: مبيعات اليوم، رسم بياني للمبيعات والمشتريات، وديون الشركات.",
+          en: "The stock and sales system's dashboard in Kurdish: today's sales, a sales and purchases chart, and company balances.",
+        },
+      },
+    ],
     featured: true,
     order: 1,
   },
@@ -48,73 +88,22 @@ export const projects: Project[] = [
     headlineNumber: { ckb: "ڕاستەوخۆ", ar: "مباشر", en: "Live" },
     summary: {
       ckb: "داواکاری، چێشتخانە و مێزەکان لە هەمان چرکەدا نوێ دەبنەوە. لە دوو چێشتخانەدا کار دەکات.",
-      ar: "الطلبات والمطبخ والطاولات تتحدث في نفس اللحظة. يعمل في مطعمين.",
+      ar: "تتحدّث الطلبات والمطبخ والطاولات في اللحظة نفسها. يعمل في مطعمين.",
       en: "Orders, kitchen and tables update the second anything changes. Running in two restaurants.",
     },
     problem: {
       ckb: "داواکارییەکان لە نێوان گارسۆن، چێشتخانە و کاشێردا ون دەبوون.",
-      ar: "كانت الطلبات تضيع بين النادل والمطبخ والكاشير.",
+      ar: "كانت الطلبات تضيع بين النادل والمطبخ والمحاسب.",
       en: "Orders got lost between waiter, kitchen and cashier.",
     },
     built: [
-      { ckb: "داواکاری ڕاستەوخۆ بۆ چێشتخانە", ar: "طلبات المطبخ المباشرة", en: "Live kitchen orders" },
+      { ckb: "داواکاری ڕاستەوخۆ بۆ چێشتخانە", ar: "طلبات مباشرة إلى المطبخ", en: "Live kitchen orders" },
       { ckb: "مێز و پسوولە", ar: "الطاولات والفواتير", en: "Tables & bills" },
+      { ckb: "مینیو و نرخ", ar: "القائمة والأسعار", en: "Menu & prices" },
     ],
     images: [],
     featured: true,
     order: 2,
-  },
-  {
-    slug: "own-app",
-    permission: "named",
-    client: {
-      ckb: "[PLACEHOLDER: app name]",
-      ar: "[PLACEHOLDER: app name]",
-      en: "[PLACEHOLDER: app name]",
-    },
-    label: { ckb: "ئەپەکانی خۆمان", ar: "تطبيقاتنا", en: "Our own apps" },
-    industry: "other",
-    kind: "app",
-    summary: {
-      ckb: "ئەپ کە خۆمان دیزاین، دروست و بەڕێوەی دەبەین. [PLACEHOLDER: one line about the app]",
-      ar: "تطبيقات نصممها ونبنيها وندير تشغيلها بأنفسنا. [PLACEHOLDER: one line about the app]",
-      en: "Apps we design, build and run ourselves. [PLACEHOLDER: one line about the app]",
-    },
-    problem: {
-      ckb: "[PLACEHOLDER: app problem]",
-      ar: "[PLACEHOLDER: app problem]",
-      en: "[PLACEHOLDER: app problem]",
-    },
-    built: [{ ckb: "[PLACEHOLDER: app]", ar: "[PLACEHOLDER: app]", en: "[PLACEHOLDER: app]" }],
-    images: [],
-    featured: true,
-    order: 3,
-  },
-  {
-    slug: "network-cctv",
-    permission: "anonymous",
-    client: {
-      ckb: "[PLACEHOLDER: client name]",
-      ar: "[PLACEHOLDER: client name]",
-      en: "[PLACEHOLDER: client name]",
-    },
-    label: { ckb: "تۆڕ و کامێرا", ar: "شبكات وكاميرات", en: "Networks & cameras" },
-    industry: "other",
-    kind: "network",
-    summary: {
-      ckb: "وای-فای، تۆڕ و کامێرا بۆ بیناکە پلان کران و دامەزران. [PLACEHOLDER: what we did]",
-      ar: "تم تخطيط الواي فاي والشبكة والكاميرات للمبنى وتركيبها. [PLACEHOLDER: what we did]",
-      en: "Wi-Fi, network and CCTV planned for the building and set up. [PLACEHOLDER: what we did]",
-    },
-    problem: {
-      ckb: "[PLACEHOLDER: client problem]",
-      ar: "[PLACEHOLDER: client problem]",
-      en: "[PLACEHOLDER: client problem]",
-    },
-    built: [{ ckb: "[PLACEHOLDER: setup]", ar: "[PLACEHOLDER: setup]", en: "[PLACEHOLDER: setup]" }],
-    images: [],
-    featured: true,
-    order: 4,
   },
 ];
 

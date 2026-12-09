@@ -6,24 +6,24 @@ export const industries: Industry[] = [
     label: { ckb: "کارگە", ar: "مصنع", en: "Factory" },
     problem: {
       ckb: "کۆگا، بەرهەمهێنان و فرۆشتن لەسەر کاغەز و لە ئێکسڵدان.",
-      ar: "المخزون والإنتاج والمبيعات على الورق وفي Excel.",
+      ar: "المخزون والإنتاج والمبيعات على الورق وفي ملفات إكسل.",
       en: "Stock, production and sales live on paper and in Excel.",
     },
     builds: [
-      { ckb: "کۆگا و ئەمبار", ar: "المخزون والمستودع", en: "Stock & warehouse" },
-      { ckb: "تۆماری بەرهەمهێنان", ar: "سجلات الإنتاج", en: "Production records" },
-      { ckb: "فرۆشتن و پسوولە", ar: "المبيعات والفواتير", en: "Sales & invoices" },
-      { ckb: "بەدواداچوونی گەیاندن", ar: "تتبع التوصيل", en: "Delivery tracking" },
+      { ckb: "کۆگا و کەرەستە", ar: "المخزون والمواد", en: "Stock & materials" },
+      { ckb: "فرۆشتن و پارەدان", ar: "المبيعات والمدفوعات", en: "Sales & payments" },
+      { ckb: "قەرز و حیسابی کڕیار", ar: "ديون العملاء وحساباتهم", en: "Customer balances" },
+      { ckb: "پالێت، شۆفێر و گەیاندن", ar: "المنصات والسائقون والتوصيل", en: "Pallets, drivers & delivery" },
     ],
     proof: {
-      ckb: "دروستکراوە بۆ کارگەی ئاوی ژیان",
-      ar: "بُني لمصنع مياه جيان",
-      en: "Built for Jiyan Water Factory",
+      ckb: "لە کارگەیەکی ئاودا کار دەکات",
+      ar: "يعمل في مصنع مياه",
+      en: "Running in a water factory",
     },
-    proofProject: "jiyan-water-factory",
+    proofProject: "water-factory",
     whatsappMessage: {
       ckb: "سڵاو، کارگەم هەیە و دەمەوێت بزانم چیم بۆ دروست دەکەن.",
-      ar: "مرحباً، لدي مصنع وأريد أن أعرف ما يمكنكم بناؤه لي.",
+      ar: "مرحباً، لديّ مصنع وأودّ أن أعرف ما يمكنكم بناؤه لنا.",
       en: "Hi, I run a factory and want to see what you could build for us.",
     },
   },
@@ -32,7 +32,7 @@ export const industries: Industry[] = [
     label: { ckb: "چێشتخانە و کافێ", ar: "مطعم ومقهى", en: "Restaurant & café" },
     problem: {
       ckb: "داواکارییەکان لە نێوان گارسۆن، چێشتخانە و کاشێردا ون دەبن.",
-      ar: "الطلبات تضيع بين النادل والمطبخ والكاشير.",
+      ar: "تضيع الطلبات بين النادل والمطبخ والمحاسب.",
       en: "Orders get lost between waiter, kitchen and cashier.",
     },
     builds: [
@@ -45,7 +45,7 @@ export const industries: Industry[] = [
     proofProject: "restaurant-order-system",
     whatsappMessage: {
       ckb: "سڵاو، چێشتخانە یان کافێم هەیە و دەمەوێت زیاتر بزانم.",
-      ar: "مرحباً، لدي مطعم أو مقهى وأريد أن أعرف المزيد.",
+      ar: "مرحباً، لديّ مطعم أو مقهى وأودّ معرفة المزيد.",
       en: "Hi, I run a restaurant or café and want to know more.",
     },
   },
@@ -54,7 +54,7 @@ export const industries: Industry[] = [
     label: { ckb: "کلینیک و دەرمانخانە", ar: "عيادة وصيدلية", en: "Clinic & pharmacy" },
     problem: {
       ckb: "نۆرەکان لە دەفتەردان. نەخۆشەکان زۆر چاوەڕێ دەکەن.",
-      ar: "المواعيد في دفاتر. والمرضى ينتظرون طويلاً.",
+      ar: "المواعيد مدوّنة في دفاتر، والمرضى ينتظرون طويلاً.",
       en: "Appointments in notebooks. Patients waiting too long.",
     },
     builds: [
@@ -65,7 +65,7 @@ export const industries: Industry[] = [
     ],
     whatsappMessage: {
       ckb: "سڵاو، کلینیک یان دەرمانخانەم هەیە و دەمەوێت زیاتر بزانم.",
-      ar: "مرحباً، لدي عيادة أو صيدلية وأريد أن أعرف المزيد.",
+      ar: "مرحباً، لديّ عيادة أو صيدلية وأودّ معرفة المزيد.",
       en: "Hi, I run a clinic or pharmacy and want to know more.",
     },
   },
@@ -74,7 +74,7 @@ export const industries: Industry[] = [
     label: { ckb: "دووکان و مارکێت", ar: "متجر وسوق", en: "Shop & market" },
     problem: {
       ckb: "نازانیت چی زیاتر دەفرۆشرێت یان چی خەریکە تەواو دەبێت.",
-      ar: "لا تعرف ما الأكثر مبيعاً أو ما الذي ينفد.",
+      ar: "لا تعرف ما الأكثر مبيعاً، ولا ما الذي أوشك على النفاد.",
       en: "You don't know what sells best or what's running out.",
     },
     builds: [
@@ -85,7 +85,7 @@ export const industries: Industry[] = [
     ],
     whatsappMessage: {
       ckb: "سڵاو، دووکان یان مارکێتم هەیە و دەمەوێت زیاتر بزانم.",
-      ar: "مرحباً، لدي متجر أو سوق وأريد أن أعرف المزيد.",
+      ar: "مرحباً، لديّ متجر أو سوق وأودّ معرفة المزيد.",
       en: "Hi, I run a shop or market and want to know more.",
     },
   },
@@ -93,8 +93,8 @@ export const industries: Industry[] = [
     id: "school",
     label: { ckb: "قوتابخانە و پەیمانگا", ar: "مدرسة ومعهد", en: "School & center" },
     problem: {
-      ckb: "قوتابی، کرێ و نمرەکان لە هەموو شوێنێک بڵاون.",
-      ar: "الطلاب والرسوم والدرجات متفرقة في كل مكان.",
+      ckb: "زانیاری قوتابیان، کرێ و نمرەکان لە چەند شوێنێکی جیاوازدا بڵاون.",
+      ar: "بيانات الطلاب والرسوم والدرجات متفرقة في أماكن كثيرة.",
       en: "Students, fees and grades are spread everywhere.",
     },
     builds: [
@@ -105,7 +105,7 @@ export const industries: Industry[] = [
     ],
     whatsappMessage: {
       ckb: "سڵاو، قوتابخانە یان پەیمانگام هەیە و دەمەوێت زیاتر بزانم.",
-      ar: "مرحباً، لدي مدرسة أو معهد وأريد أن أعرف المزيد.",
+      ar: "مرحباً، لديّ مدرسة أو معهد وأودّ معرفة المزيد.",
       en: "Hi, I run a school or training center and want to know more.",
     },
   },
@@ -114,7 +114,7 @@ export const industries: Industry[] = [
     label: { ckb: "خانووبەرە و هوتێل", ar: "عقارات وفنادق", en: "Real estate & hotel" },
     problem: {
       ckb: "کڕیاران ناتوانن شوێنەکە ببینن پێش ئەوەی سەردانی بکەن.",
-      ar: "العملاء لا يستطيعون رؤية المكان قبل زيارته.",
+      ar: "لا يستطيع العملاء رؤية المكان قبل زيارته.",
       en: "Customers can't see the place before they visit.",
     },
     builds: [
@@ -125,7 +125,7 @@ export const industries: Industry[] = [
     ],
     whatsappMessage: {
       ckb: "سڵاو، کاری خانووبەرە یان هوتێلم هەیە و دەمەوێت زیاتر بزانم.",
-      ar: "مرحباً، لدي عمل في العقارات أو الفنادق وأريد أن أعرف المزيد.",
+      ar: "مرحباً، أعمل في العقارات أو الفنادق وأودّ معرفة المزيد.",
       en: "Hi, I work in real estate or hotels and want to know more.",
     },
   },
@@ -133,19 +133,19 @@ export const industries: Industry[] = [
     id: "other",
     label: { ckb: "شتێکی تر", ar: "شيء آخر", en: "Something else" },
     problem: {
-      ckb: "پێمان بڵێ ئەمڕۆ چۆن کار دەکەیت. ئێمە لە دەوری ئەوە دروستی دەکەین.",
-      ar: "أخبرنا كيف تعمل اليوم. وسنبني حول ذلك.",
+      ckb: "پێمان بڵێ ئەمڕۆ چۆن کار دەکەیت. ئێمە سیستەمەکە بە پێی ئەوە دروست دەکەین.",
+      ar: "أخبرنا كيف تعمل اليوم، وسنبني النظام على هذا الأساس.",
       en: "Tell us how you work today. We'll build around it.",
     },
     builds: [
       { ckb: "سەردانت دەکەین", ar: "نزورك", en: "We visit you" },
-      { ckb: "کارەکەت نەخشە دەکەین", ar: "نرسم خريطة عملك", en: "We map your work" },
-      { ckb: "هەر ئەوە دروست دەکەین", ar: "نبني ذلك بالضبط", en: "We build exactly that" },
-      { ckb: "دەمێنینەوە بۆ پشتگیری", ar: "نبقى معك للدعم", en: "We stay to support it" },
+      { ckb: "شێوەی کارەکەت دەنووسینەوە", ar: "نوثّق طريقة عملك", en: "We map your work" },
+      { ckb: "ڕێک ئەوە دروست دەکەین", ar: "نبني ما تحتاجه بالضبط", en: "We build exactly that" },
+      { ckb: "دواتریش لەگەڵتان دەبین", ar: "نبقى معك بعد التسليم", en: "We stay to support it" },
     ],
     whatsappMessage: {
       ckb: "سڵاو، کارێکم هەیە و دەمەوێت باسی بکەم.",
-      ar: "مرحباً، لدي عمل وأريد أن أتحدث عنه.",
+      ar: "مرحباً، لديّ عمل وأودّ التحدث عنه.",
       en: "Hi, I have a business and want to talk about it.",
     },
   },
