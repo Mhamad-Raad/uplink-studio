@@ -2,12 +2,10 @@ import type { Site } from "@/lib/schemas";
 
 export const site: Site = {
   name: "Uplink Studio",
-  // [PLACEHOLDER: real business phone number]
-  phone: "+9647000000000",
-  // [PLACEHOLDER: real business WhatsApp number]
-  whatsapp: "+9647000000000",
-  // [PLACEHOLDER: real business email, hello@<domain>]
-  email: "hello@example.com",
+  phone: "+9647701844913",
+  whatsapp: "+9647701844913",
+  // Until the domain is bought; then hello@<domain>.
+  email: "hamaraad883@gmail.com",
   cities: [
     { ckb: "سلێمانی", ar: "السليمانية", en: "Slemani" },
     { ckb: "هەولێر", ar: "أربيل", en: "Erbil" },
