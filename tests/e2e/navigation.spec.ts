@@ -4,24 +4,24 @@ import { test, expect } from "@playwright/test";
 const tabKey = (browserName: string) => (browserName === "webkit" ? "Alt+Tab" : "Tab");
 
 test.describe("language page", () => {
-  test("sends a new visitor to Kurdish and keeps UTM tags", async ({ page }) => {
+  test("sends a new visitor to English and keeps UTM tags", async ({ page }) => {
     await page.goto("/?utm_source=instagram");
-    await expect(page).toHaveURL(/\/ckb\?utm_source=instagram$/);
+    await expect(page).toHaveURL(/\/en\?utm_source=instagram$/);
   });
 
-  test("sends Arabic browsers to Arabic", async ({ browser }) => {
+  test("sends Arabic browsers to English too", async ({ browser }) => {
     const ctx = await browser.newContext({ locale: "ar-IQ" });
     const page = await ctx.newPage();
     await page.goto("/");
-    await expect(page).toHaveURL(/\/ar$/);
+    await expect(page).toHaveURL(/\/en$/);
     await ctx.close();
   });
 
   test("remembers a manual choice", async ({ page }) => {
-    await page.goto("/ckb");
-    await page.evaluate(() => localStorage.setItem("uplink-lang", "en"));
+    await page.goto("/en");
+    await page.evaluate(() => localStorage.setItem("uplink-lang", "ckb"));
     await page.goto("/");
-    await expect(page).toHaveURL(/\/en$/);
+    await expect(page).toHaveURL(/\/ckb$/);
   });
 
   test("shows links when JavaScript is off", async ({ browser }) => {

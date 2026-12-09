@@ -16,8 +16,8 @@ for (const [locale, title] of [
   });
 }
 
-test("unknown root page shows the Kurdish 404", async ({ page }) => {
+test("unknown root page shows the English 404", async ({ page }) => {
   const res = await page.goto("/no-such-page");
   expect(res?.status()).toBe(404);
-  await expect(page.locator("html")).toHaveAttribute("lang", "ckb");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });

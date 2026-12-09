@@ -153,7 +153,7 @@ type Industry = {
 | Topic | Rule |
 | --- | --- |
 | Locale codes | `ckb`, `ar`, `en`, used for URLs, `<html lang>` and all formatting. Never `ku` (means Kurmanji, Latin script) |
-| First visit to `/` | A small page with three visible language links. A tiny script sends visitors to `/ckb`, or to `/ar` if the browser's first language is Arabic. English only by click. A manual choice is remembered in `localStorage` (no cookie) |
+| First visit to `/` | A small page with three visible language links. A tiny script sends visitors to `/en` (owner decision, 2026-12-09). Kurdish and Arabic by click. A manual choice is remembered in `localStorage` (no cookie) |
 | Direction | `lang="ckb" dir="rtl"`, `lang="ar" dir="rtl"`, `lang="en" dir="ltr"` |
 | Layout | Logical CSS only; lint rule against `left`/`right`; Kurdish is the development default |
 | Mirroring | Arrows, ticker direction, progress bar and card tilt flip in RTL. Logos, the cube, numbers, phone numbers and code do not |
