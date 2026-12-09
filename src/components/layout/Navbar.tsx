@@ -33,6 +33,8 @@ function LanguageSwitch({ locale, variant }: { locale: Locale; variant: "pill" |
             lang={l.locale}
             hrefLang={l.hrefLang}
             aria-current={current ? "true" : undefined}
+            data-umami-event={current ? undefined : "language_switch"}
+            data-umami-event-to={current ? undefined : l.locale}
             onClick={() => {
               try {
                 localStorage.setItem(LANG_KEY, l.locale);

@@ -96,6 +96,12 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/wor
         </div>
       )}
 
+      {/* Umami "case_study_view": waits for the deferred tracker (up to 10 s), then sends once. */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `(function(){var n=0,t=setInterval(function(){if(window.umami){clearInterval(t);umami.track("case_study_view",{slug:${JSON.stringify(slug)}})}else if(++n>40)clearInterval(t)},250)})()`,
+        }}
+      />
       <section className="mt-20 rounded-panel border border-line bg-surface p-[clamp(24px,4vw,48px)] text-center">
         <h2 className="headline text-[clamp(32px,4vw,52px)]">{t("cta")}</h2>
         <p className="mx-auto mt-4 max-w-xl text-lg text-text-2">{t("ctaLead")}</p>

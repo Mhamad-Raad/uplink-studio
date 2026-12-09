@@ -11,6 +11,9 @@ import { loopScript } from "@/components/motion/loop-script";
 import { fontVariables } from "../fonts";
 import "../globals.css";
 
+/** Umami Cloud (cookieless). Only loads when the website ID is set at build time. */
+const UMAMI_ID = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
@@ -49,6 +52,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     <html lang={locale} dir={dirOf(locale)} className={fontVariables} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: motionHeadScript }} />
+        {UMAMI_ID && <script defer src="https://cloud.umami.is/script.js" data-website-id={UMAMI_ID} />}
       </head>
       <body className="overflow-x-clip">
         <SkipLink label={t("skip")} />

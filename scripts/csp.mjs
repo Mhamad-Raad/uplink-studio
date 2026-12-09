@@ -4,9 +4,19 @@ import { readFile, writeFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 
 const OUT = "out";
+// Turnstile, Umami Cloud and Cloudflare Web Analytics (beacon injected by Pages when it's switched on).
 const HOSTS = {
-  script: ["https://challenges.cloudflare.com"],
-  connect: ["https://challenges.cloudflare.com"],
+  script: [
+    "https://challenges.cloudflare.com",
+    "https://cloud.umami.is",
+    "https://static.cloudflareinsights.com",
+  ],
+  connect: [
+    "https://challenges.cloudflare.com",
+    "https://cloud.umami.is",
+    "https://api-gateway.umami.dev",
+    "https://cloudflareinsights.com",
+  ],
   frame: ["https://challenges.cloudflare.com"],
 };
 

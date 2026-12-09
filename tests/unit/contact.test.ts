@@ -67,8 +67,17 @@ describe("POST /api/contact", () => {
   });
 
   it("rejects other methods", async () => {
-    const res = await handleContact(new Request("https://uplink.krd/api/contact"), env);
+    const res = await handleContact(new Request("https://uplink.krd/api/contact", { method: "PUT" }), env);
     expect(res.status).toBe(405);
+  });
+
+  it("GET is a health check: 200 when it can deliver, 503 when not", async () => {
+    const get = () => new Request("https://uplink.krd/api/contact");
+    expect((await handleContact(get(), env)).status).toBe(200);
+    expect((await handleContact(get(), { ...env, TURNSTILE_SECRET_KEY: "" })).status).toBe(503);
+    const noChannels = { ...env, RESEND_API_KEY: "", TELEGRAM_BOT_TOKEN: "" };
+    expect((await handleContact(get(), noChannels)).status).toBe(503);
+    expect(calls).toHaveLength(0);
   });
 
   it("rejects *.pages.dev and unknown hosts", async () => {

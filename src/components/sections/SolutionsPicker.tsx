@@ -25,6 +25,7 @@ export function SolutionsPicker({ items, labels }: { items: PickerItem[]; labels
 
   const select = (i: number) => {
     const n = (i + items.length) % items.length;
+    if (n !== index) window.umami?.track("picker_select", { industry: items[n].id });
     setIndex(n);
     setSwapped(true);
     tabs.current[n]?.focus();
