@@ -133,6 +133,13 @@ async function sendTelegram(lead: Lead, env: Env) {
 }
 
 export async function handleContact(request: Request, env: Env): Promise<Response> {
+  // Health check for the uptime monitor: 200 only when the form can actually deliver.
+  if (request.method === "GET" || request.method === "HEAD") {
+    const ready =
+      !!env.TURNSTILE_SECRET_KEY &&
+      (!!(env.RESEND_API_KEY && env.CONTACT_TO_EMAIL) || !!(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID));
+    return reply(ready ? 200 : 503, { ok: ready });
+  }
   if (request.method !== "POST") return reply(405, { ok: false, error: "method" });
 
   const host = allowedHost(request, env);
