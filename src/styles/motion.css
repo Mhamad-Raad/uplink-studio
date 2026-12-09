@@ -282,9 +282,6 @@ html[data-motion="paused"] *::after,
   .ticker[data-dir="back"] {
     animation: ulTickerR 92s linear infinite;
   }
-  .kinetic {
-    animation: ulTicker 40s linear infinite;
-  }
   .wordmark {
     animation: ulShift 6s linear infinite;
   }
