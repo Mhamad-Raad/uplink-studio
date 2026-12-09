@@ -34,6 +34,9 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
+      # Iteration 3: warns until the final copy is in, then becomes a blocker.
+      - run: pnpm check:placeholders
+        continue-on-error: true
       - run: pnpm build
       - run: pnpm size
       - run: pnpm e2e

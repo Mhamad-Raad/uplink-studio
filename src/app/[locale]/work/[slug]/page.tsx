@@ -7,6 +7,7 @@ import { caseStudyBodies } from "@/content/work";
 import { pick } from "@/lib/l10n";
 import { CallButton, WhatsAppButton } from "@/components/ui/ContactButtons";
 import { ArrowIcon } from "@/components/ui/icons";
+import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
 
 export const dynamicParams = false;
 
@@ -79,9 +80,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/wor
       {p.images.length > 0 && (
         <div className="mt-10 grid gap-6">
           {p.images.map((img) => (
-            // ResponsiveImage (scripts/images.mjs, 3 sizes) replaces this in Iteration 3.
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
+            <ResponsiveImage
               key={img.src}
               src={img.src}
               alt={pick(img.alt, locale)}

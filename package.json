@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/root-404.mjs && node scripts/preload-fonts.mjs && node scripts/csp.mjs",
+    "build": "node scripts/images.mjs && next build && node scripts/root-404.mjs && node scripts/preload-fonts.mjs && node scripts/csp.mjs",
     "start": "node scripts/serve.mjs",
     "lint": "eslint && prettier --check .",
     "typecheck": "next typegen && tsc --noEmit",
@@ -12,7 +12,9 @@
     "e2e": "playwright test",
     "size": "size-limit",
     "lhci": "lhci autorun",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "images": "node scripts/images.mjs",
+    "check:placeholders": "node scripts/check-placeholders.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",
@@ -35,6 +37,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "prettier": "^3.10.2",
+    "sharp": "0.35.6",
     "size-limit": "^14.3.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5",

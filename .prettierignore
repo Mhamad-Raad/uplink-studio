@@ -6,3 +6,4 @@ out/
 playwright-report/
 lighthouse-report/
 test-results/
+src/content/images.json
