@@ -104,5 +104,5 @@ export async function Hero({ locale }: { locale: Locale }) {
   );
 }
 
-/** Cube tilts toward the mouse: one CSS variable, desktop pointers only, off when paused or reduced. */
-const tiltScript = `(function(){var m=matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");var c=document.querySelector(".cube-tilt");if(!c)return;var f=0,x=0,y=0;addEventListener("pointermove",function(e){if(!m.matches||document.documentElement.dataset.motion==="paused")return;x=e.clientX/innerWidth-.5;y=e.clientY/innerHeight-.5;f||(f=requestAnimationFrame(function(){f=0;c.style.setProperty("--tilt","rotateX("+(-y*14).toFixed(2)+"deg) rotateY("+(x*18).toFixed(2)+"deg)")}))},{passive:true})})()`;
+/** Cube follows and turns toward the mouse: one CSS variable, desktop pointers only, off when paused or reduced. */
+const tiltScript = `(function(){var m=matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");var c=document.querySelector(".cube-tilt");if(!c)return;var f=0,x=0,y=0;addEventListener("pointermove",function(e){if(!m.matches||document.documentElement.dataset.motion==="paused")return;x=e.clientX/innerWidth-.5;y=e.clientY/innerHeight-.5;f||(f=requestAnimationFrame(function(){f=0;c.style.setProperty("--tilt","translate("+(x*60).toFixed(1)+"px,"+(y*40).toFixed(1)+"px) rotateX("+(-y*50).toFixed(2)+"deg) rotateY("+(x*70).toFixed(2)+"deg)")}))},{passive:true})})()`;

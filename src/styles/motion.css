@@ -282,6 +282,9 @@ html[data-motion="paused"] *::after,
   .ticker[data-dir="back"] {
     animation: ulTickerR 92s linear infinite;
   }
+  .kinetic {
+    animation: ulTicker 40s linear infinite;
+  }
   .wordmark {
     animation: ulShift 6s linear infinite;
   }
@@ -306,14 +309,6 @@ html[data-motion="paused"] *::after,
 }
 
 /* ---------- Scroll-driven (CSS only, where supported; static elsewhere) ---------- */
-@keyframes ulSlide {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(calc(-38% * var(--dir)));
-  }
-}
 @keyframes ulGrow {
   from {
     transform: scaleX(0);
@@ -340,10 +335,6 @@ html[data-motion="paused"] *::after,
     }
     [dir="rtl"] .scroll-progress {
       transform-origin: 100% 50%;
-    }
-    .kinetic {
-      animation: ulSlide linear both;
-      animation-timeline: view();
     }
     .process-line {
       transform-origin: 0 50%;
