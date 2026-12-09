@@ -152,15 +152,31 @@
 }
 
 /* ---------- Kinetic text ---------- */
+.kinetic-wrap {
+  container-type: inline-size;
+  padding-inline: var(--gutter);
+}
 .kinetic {
   display: flex;
-  inline-size: max-content;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.25em;
   white-space: nowrap;
-  font-size: clamp(80px, 12vw, 180px);
+  font-size: clamp(56px, 7.4cqi, 160px);
   line-height: 1;
   font-weight: 700;
   color: transparent;
   -webkit-text-stroke: 2px var(--text-4);
+}
+@container (max-width: 40rem) {
+  .kinetic {
+    flex-direction: column;
+    align-items: center;
+    font-size: 12cqi;
+  }
+  .kinetic-dot {
+    display: none;
+  }
 }
 .kinetic em {
   font-style: normal;
@@ -221,4 +237,10 @@
   .wa-float {
     transition: none !important;
   }
+}
+
+/* Kurdish and Arabic letters are taller; give stacked lines room. */
+:lang(ckb) .kinetic,
+:lang(ar) .kinetic {
+  line-height: 1.35;
 }

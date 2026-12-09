@@ -110,17 +110,20 @@ test.describe("loops follow the reading direction", () => {
 });
 
 test.describe("kinetic line", () => {
-  for (const [locale, sign] of [
-    ["en", -1],
-    ["ckb", 1],
-  ] as const) {
-    test(`${locale}: loops toward the reading direction`, async ({ page }) => {
+  for (const locale of ["en", "ckb", "ar"]) {
+    test(`${locale}: the whole phrase fits the screen`, async ({ page }) => {
       await page.goto(`/${locale}`);
       const line = page.locator(".kinetic");
       await line.scrollIntoViewIfNeeded();
-      await page.waitForTimeout(1200);
-      const x = await line.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41);
-      expect(Math.sign(x)).toBe(sign);
+      const vw = page.viewportSize()!.width;
+      for (const box of await line
+        .locator("> *:visible")
+        .evaluateAll((els) =>
+          els.map((e) => e.getBoundingClientRect()).map((r) => ({ l: r.left, r: r.right })),
+        )) {
+        expect(box.l).toBeGreaterThanOrEqual(0);
+        expect(box.r).toBeLessThanOrEqual(vw);
+      }
     });
   }
 });
