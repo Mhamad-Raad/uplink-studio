@@ -51,7 +51,7 @@ const headers = {
 export const reply = (status: number, body: Record<string, unknown>) =>
   new Response(JSON.stringify(body), { status, headers });
 
-function allowedHost(request: Request, env: Env): string | null {
+export function allowedHost(request: Request, env: Env): string | null {
   const host = new URL(request.url).hostname;
   const list = (env.ALLOWED_HOSTS ?? "")
     .split(",")
