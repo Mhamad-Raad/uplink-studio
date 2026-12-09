@@ -158,6 +158,9 @@ html[data-motion="paused"] *::after,
   .cube-tilt {
     transition: transform 0.4s ease-out;
   }
+  .cube-tilt[data-drag] {
+    transition: none;
+  }
 }
 
 /* While the desktop intro curtain is up, the hero waits for it. */

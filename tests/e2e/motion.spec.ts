@@ -168,3 +168,34 @@ test.describe("interactive motion", () => {
     await expect(top).toHaveText(paused!);
   });
 });
+
+test.describe("cube on touch screens", () => {
+  test("turns with scroll and spins when dragged", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "touch only");
+    await page.goto("/en");
+    const cube = page.locator(".cube-tilt");
+    const tilt = () => cube.evaluate((el) => el.style.getPropertyValue("--tilt"));
+    await page.evaluate(() => scrollTo(0, 200));
+    await expect.poll(tilt).toMatch(/rotateY\((?!0\.00)/);
+    const before = await tilt();
+    await cube.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const y = r.top + r.height / 2;
+      const ev = (type: string, x: number) =>
+        new PointerEvent(type, { pointerId: 7, pointerType: "touch", clientX: x, clientY: y, bubbles: true });
+      el.dispatchEvent(ev("pointerdown", r.left + 20));
+      el.dispatchEvent(ev("pointermove", r.left + 160));
+      el.dispatchEvent(ev("pointerup", r.left + 160));
+    });
+    await expect.poll(tilt).not.toBe(before);
+  });
+
+  test("stays still when motion is paused", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "touch only");
+    await page.goto("/en");
+    await page.evaluate(() => document.documentElement.setAttribute("data-motion", "paused"));
+    await page.evaluate(() => scrollTo(0, 200));
+    await page.waitForTimeout(400);
+    expect(await page.locator(".cube-tilt").evaluate((el) => el.style.getPropertyValue("--tilt"))).toBe("");
+  });
+});

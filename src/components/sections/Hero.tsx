@@ -104,5 +104,10 @@ export async function Hero({ locale }: { locale: Locale }) {
   );
 }
 
-/** Cube follows and turns toward the mouse: one CSS variable, desktop pointers only, off when paused or reduced. */
-const tiltScript = `(function(){var m=matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");var c=document.querySelector(".cube-tilt");if(!c)return;var f=0,x=0,y=0;addEventListener("pointermove",function(e){if(!m.matches||document.documentElement.dataset.motion==="paused")return;x=e.clientX/innerWidth-.5;y=e.clientY/innerHeight-.5;f||(f=requestAnimationFrame(function(){f=0;c.style.setProperty("--tilt","translate("+(x*60).toFixed(1)+"px,"+(y*40).toFixed(1)+"px) rotateX("+(-y*50).toFixed(2)+"deg) rotateY("+(x*70).toFixed(2)+"deg)")}))},{passive:true})})()`;
+/**
+ * Cube motion, one CSS variable (--tilt), off when paused or with reduced motion.
+ * - Mouse: follows and turns toward the pointer.
+ * - Touch: turns as the page scrolls, and spins when dragged sideways (vertical drags still scroll:
+ *   the cube has touch-action: pan-y).
+ */
+const tiltScript = `(function(){var d=document.documentElement,c=document.querySelector(".cube-tilt");if(!c)return;var rm=matchMedia("(prefers-reduced-motion: reduce)"),fine=matchMedia("(hover: hover) and (pointer: fine)"),off=function(){return rm.matches||d.dataset.motion==="paused"},f=0,set=function(v){f||(f=requestAnimationFrame(function(){f=0;c.style.setProperty("--tilt",v())}))};addEventListener("pointermove",function(e){if(off()||!fine.matches||e.pointerType!=="mouse")return;var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;set(function(){return"translate("+(x*60).toFixed(1)+"px,"+(y*40).toFixed(1)+"px) rotateX("+(-y*50).toFixed(2)+"deg) rotateY("+(x*70).toFixed(2)+"deg)"})},{passive:true});var dx=0,dy=0,sx=0,sy=0,bx=0,by=0,drag=false,t=function(){var s=scrollY;return"rotateX("+(-(s*.06+dy)).toFixed(2)+"deg) rotateY("+(s*.25+dx).toFixed(2)+"deg)"};addEventListener("scroll",function(){if(off()||fine.matches)return;set(t)},{passive:true});c.addEventListener("pointerdown",function(e){if(off()||e.pointerType==="mouse")return;drag=true;try{c.setPointerCapture(e.pointerId)}catch(_){}sx=e.clientX;sy=e.clientY;bx=dx;by=dy;c.setAttribute("data-drag","")});c.addEventListener("pointermove",function(e){if(!drag)return;dx=bx+(e.clientX-sx)*.7;dy=by+(e.clientY-sy)*.3;set(t)});var end=function(){drag=false;c.removeAttribute("data-drag")};c.addEventListener("pointerup",end);c.addEventListener("pointercancel",end)})()`;
