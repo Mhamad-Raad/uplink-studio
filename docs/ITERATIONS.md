@@ -124,9 +124,9 @@ Work them in order. Tick items as their pull requests merge. Each iteration ends
 
 **Goal:** a polished, findable, safe launch.
 
-- [ ] Metadata, Open Graph share images per language, `sitemap.xml`, `robots.txt`, canonical URLs, hreflang (`ku`, `ar`, `en`, `x-default`)
-- [ ] Structured data: `ProfessionalService` + `CreativeWork`
-- [ ] `scripts/csp.mjs` per-page CSP; `public/_headers`; secrets only in Cloudflare
+- [x] Metadata, Open Graph share images per language, `sitemap.xml`, `robots.txt`, canonical URLs, hreflang (`ku`, `ar`, `en`, `x-default`)
+- [x] Structured data: `ProfessionalService` + `CreativeWork`
+- [x] `scripts/csp.mjs` per-page CSP; `public/_headers`; secrets only in Cloudflare
 - [ ] `public/_redirects`: `www` and `*.pages.dev` → domain
 - [ ] Manual test: real Android, real iPhone, Facebook and Instagram in-app browsers; WhatsApp link preview in each language
 - [ ] Sitemap submitted to Google and Bing; Google Business Profile links to the site

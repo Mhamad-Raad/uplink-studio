@@ -7,6 +7,7 @@ import { SkipLink } from "@/components/layout/SkipLink";
 import { MotionPause } from "@/components/motion/MotionPause";
 import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
 import { motionHeadScript } from "@/components/motion/head-script";
+import { pageMetadata } from "@/lib/seo";
 import { loopScript } from "@/components/motion/loop-script";
 import { visitScript } from "@/components/motion/visit-script";
 import { fontVariables } from "../fonts";
@@ -20,9 +21,10 @@ export function generateStaticParams() {
 }
 export const dynamicParams = false;
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
+  const locale = (await params).locale as Locale;
   const t = await getTranslations("Meta");
-  return { title: t("title"), description: t("description") };
+  return pageMetadata(locale, "", t("title"), t("description"));
 }
 
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {

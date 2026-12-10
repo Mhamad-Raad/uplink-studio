@@ -6,7 +6,7 @@ import { ArrowIcon } from "@/components/ui/icons";
 // Emitted as /<locale>/404.html. Cloudflare Pages serves the nearest 404.html for unknown paths.
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("NotFound");
-  return { title: t("metaTitle"), robots: { index: false } };
+  return { title: t("metaTitle"), robots: { index: false }, alternates: null, openGraph: null };
 }
 
 export default async function NotFoundPage({ params }: PageProps<"/[locale]/404">) {
