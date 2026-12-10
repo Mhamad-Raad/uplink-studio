@@ -161,6 +161,13 @@ html[data-motion="paused"] *::after,
   .cube-tilt[data-drag] {
     transition: none;
   }
+  /* Touch: scroll and drag already update every frame; easing on top restarts and judders. */
+  @media (hover: none), (pointer: coarse) {
+    .cube-tilt {
+      transition: none;
+      will-change: transform;
+    }
+  }
 }
 
 /* While the desktop intro curtain is up, the hero waits for it. */
