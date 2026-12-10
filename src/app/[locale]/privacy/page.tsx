@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
+import { pageMetadata } from "@/lib/seo";
 
 const bodies = {
   ckb: () => import("@/content/privacy.ckb.mdx"),
@@ -8,9 +9,10 @@ const bodies = {
   en: () => import("@/content/privacy.en.mdx"),
 };
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[locale]/privacy">): Promise<Metadata> {
+  const locale = (await params).locale as Locale;
   const t = await getTranslations("Privacy");
-  return { title: `${t("title")} · Uplink Studio`, description: t("metaDescription") };
+  return pageMetadata(locale, "/privacy", `${t("title")} · Uplink Studio`, t("metaDescription"));
 }
 
 export default async function PrivacyPage({ params }: PageProps<"/[locale]/privacy">) {
