@@ -6,6 +6,7 @@ import { projectBySlug, projects } from "@/content/projects";
 import { caseStudyBodies } from "@/content/work";
 import { pick } from "@/lib/l10n";
 import { pageMetadata } from "@/lib/seo";
+import { caseStudyJsonLd, jsonLd } from "@/lib/structured-data";
 import { CallButton, WhatsAppButton } from "@/components/ui/ContactButtons";
 import { ArrowIcon } from "@/components/ui/icons";
 import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
@@ -41,6 +42,10 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/wor
 
   return (
     <main id="main" className="mx-auto max-w-[920px] px-(--gutter) pt-20 pb-25">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(caseStudyJsonLd(p, locale)) }}
+      />
       <a
         href={`/${locale}#work`}
         className="inline-flex min-h-11 items-center gap-2 font-mono text-sm text-text-3 no-underline hover:text-text"
