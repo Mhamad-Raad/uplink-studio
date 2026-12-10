@@ -245,3 +245,234 @@
 :lang(ar) .kinetic {
   line-height: 1.35;
 }
+
+/* ---------- Contact form ---------- */
+.contact-form {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--radius-panel);
+  background:
+    radial-gradient(120% 70% at 100% 0%, rgb(109 40 217 / 0.22), transparent 60%),
+    radial-gradient(80% 60% at 0% 100%, rgb(167 139 250 / 0.08), transparent 70%), var(--surface);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 40px 80px -40px rgb(91 33 182 / 0.45);
+}
+/* Gradient hairline border. */
+.contact-form::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    160deg,
+    rgb(167 139 250 / 0.55),
+    var(--line) 35%,
+    var(--line) 70%,
+    rgb(167 139 250 / 0.25)
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.form-field {
+  display: block;
+  min-inline-size: 0;
+}
+.form-label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  font-family: var(--font-label);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--text-2);
+  transition: color 0.2s;
+}
+.form-label-n {
+  font-size: 11px;
+  color: var(--accent);
+  opacity: 0.8;
+}
+.form-optional {
+  color: var(--text-4);
+}
+.form-field:focus-within .form-label {
+  color: var(--text);
+}
+.form-input {
+  display: block;
+  inline-size: 100%;
+  margin-block-start: 0.75rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: rgb(11 10 16 / 0.6);
+  color: var(--text);
+  font-size: 1.125rem;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    box-shadow 0.2s;
+}
+.form-input::placeholder {
+  color: var(--text-4);
+}
+.form-input:hover {
+  border-color: #4a4656;
+}
+.form-input:focus {
+  border-color: var(--accent);
+  background: rgb(11 10 16 / 0.9);
+  box-shadow:
+    0 0 0 4px rgb(167 139 250 / 0.18),
+    0 10px 30px -12px rgb(167 139 250 / 0.45);
+}
+/* A filled, valid field gets a quiet green edge. */
+.form-input:not(:placeholder-shown):valid:not(:focus) {
+  border-color: rgb(74 222 128 / 0.45);
+}
+textarea.form-input {
+  resize: none;
+  min-block-size: 9rem;
+  padding-block-end: 2.25rem;
+}
+.form-area {
+  position: relative;
+  display: block;
+}
+.form-count {
+  position: absolute;
+  inset-block-end: 0.8rem;
+  inset-inline-end: 1rem;
+  font-family: var(--font-label);
+  font-size: 12px;
+  color: var(--text-4);
+  direction: ltr;
+}
+.form-count[data-near] {
+  color: var(--warn);
+}
+
+/* Choice pills (radio inputs underneath). */
+.form-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-block-size: 2.875rem;
+  padding-inline: 1.1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgb(11 10 16 / 0.6);
+  color: var(--text-2);
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+.form-chip:hover {
+  border-color: #4a4656;
+  color: var(--text);
+}
+.form-chip:active {
+  transform: scale(0.97);
+}
+.form-chip-dot {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  border: 1.5px solid var(--text-4);
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.form-chip:has(:checked) {
+  border-color: var(--accent);
+  background: rgb(167 139 250 / 0.14);
+  color: var(--text);
+}
+.form-chip:has(:checked) .form-chip-dot {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+.form-chip:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Send button: pill with an arrow badge that slides on hover. */
+.form-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-block-size: 3.75rem;
+  min-inline-size: min(100%, 15rem);
+  padding-inline: 1.75rem 0.4rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 1.125rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 14px 34px -14px rgb(167 139 250 / 0.8);
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s;
+}
+.form-submit:hover {
+  background: var(--text);
+}
+.form-submit-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--accent);
+  transition: translate 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.form-submit:hover .form-submit-icon {
+  translate: calc(4px * var(--dir, 1)) 0;
+}
+.form-submit:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+@media (max-width: 37.49rem) {
+  .form-submit {
+    inline-size: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .form-input,
+  .form-chip,
+  .form-chip-dot,
+  .form-submit,
+  .form-submit-icon {
+    transition: none;
+  }
+  .form-chip:active {
+    transform: none;
+  }
+}
+/* The mono face spaces Kurdish/Arabic words too widely; use the body face there. */
+:lang(ckb) .form-label,
+:lang(ar) .form-label {
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: 0;
+}
