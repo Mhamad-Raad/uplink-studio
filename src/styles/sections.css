@@ -412,37 +412,32 @@ textarea.form-input {
   outline-offset: 3px;
 }
 
-/* Send button: pill with an arrow badge that slides on hover. */
+/* Send button: same shape as the site's other main buttons, arrow nudges on hover. */
 .form-submit {
   display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem;
+  justify-content: center;
+  gap: 0.625rem;
   min-block-size: 3.75rem;
-  min-inline-size: min(100%, 15rem);
-  padding-inline: 1.75rem 0.4rem;
+  padding-inline: 2.25rem;
   border-radius: 999px;
   background: var(--accent);
   color: var(--bg);
   font-size: 1.125rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 14px 34px -14px rgb(167 139 250 / 0.8);
-  transition:
-    background-color 0.2s,
-    box-shadow 0.2s;
+  box-shadow: 0 12px 30px -14px rgb(167 139 250 / 0.7);
+  transition: background-color 0.2s;
 }
 .form-submit:hover {
   background: var(--text);
 }
+.form-submit:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
 .form-submit-icon {
-  display: grid;
-  place-items: center;
-  inline-size: 3rem;
-  block-size: 3rem;
-  border-radius: 50%;
-  background: var(--bg);
-  color: var(--accent);
+  display: inline-flex;
   transition: translate 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .form-submit:hover .form-submit-icon {
