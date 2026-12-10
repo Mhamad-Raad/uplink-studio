@@ -15,7 +15,7 @@ async function fill(page: Page, phone = "٠٧٥٠ ١٢٣ ٤٥٦٧") {
   await form.scrollIntoViewIfNeeded();
   await form.locator("[name=name]").fill("Karwan");
   await form.locator("[name=phone]").fill(phone);
-  await form.locator("[name=business]").selectOption("factory");
+  await form.locator("label:has(input[name=business][value=factory])").click();
   await form.locator("[name=need]").fill("We need a stock system.");
   return form;
 }

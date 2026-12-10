@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import type { Locale } from "@/i18n/routing";
 import { normalizePhone } from "@/lib/phone";
 import { whatsappLink } from "@/lib/whatsapp";
-import { ChatIcon } from "@/components/ui/icons";
+import { ArrowIcon, ChatIcon } from "@/components/ui/icons";
+import { formatNumber } from "@/lib/format";
 
 export type FormLabels = Record<
   | "title"
@@ -47,8 +48,47 @@ declare global {
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA";
 const TURNSTILE_JS = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
-const field =
-  "mt-2 block w-full rounded-chip border border-line-strong bg-bg px-4 py-3.5 text-lg text-text placeholder:text-text-4 focus:border-accent";
+const MAX_NEED = 500;
+
+/** Small numbered mono label, like the nav. The number is decoration only. */
+function Label({ n, children }: { n: string; children: ReactNode }) {
+  return (
+    <span className="form-label">
+      <span aria-hidden="true" className="form-label-n">
+        {n}
+      </span>
+      {children}
+    </span>
+  );
+}
+
+/** One-tap choices instead of a dropdown: real radio inputs styled as pills. */
+function Chips({
+  name,
+  legend,
+  options,
+  required,
+}: {
+  name: string;
+  legend: ReactNode;
+  options: Option[];
+  required?: boolean;
+}) {
+  return (
+    <fieldset className="form-field">
+      <legend className="contents">{legend}</legend>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {options.map((o) => (
+          <label key={o.value} className="form-chip">
+            <input type="radio" name={name} value={o.value} required={required} className="sr-only" />
+            <span aria-hidden="true" className="form-chip-dot" />
+            {o.label}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
 
 type Status = "idle" | "sending" | "sent" | "failed";
 
@@ -69,6 +109,7 @@ export function ContactFormClient({
 }) {
   const [status, setStatus] = useState<Status>("idle");
   const [fallback, setFallback] = useState("");
+  const [needLen, setNeedLen] = useState(0);
   const form = useRef<HTMLFormElement>(null);
   const widget = useRef<HTMLDivElement>(null);
   const token = useRef<{ value: string; wait?: (v: string) => void }>({ value: "" });
@@ -161,9 +202,9 @@ export function ContactFormClient({
       ref={form}
       onSubmit={onSubmit}
       aria-labelledby="form-title"
-      className="mx-auto mt-16 grid max-w-[760px] gap-5 rounded-panel border border-line bg-surface p-[clamp(20px,3vw,36px)] text-start"
+      className="contact-form mx-auto mt-16 grid max-w-[820px] gap-7 p-[clamp(22px,3.4vw,44px)] text-start"
     >
-      <h3 id="form-title" className="text-2xl font-bold">
+      <h3 id="form-title" className="text-[clamp(24px,2.4vw,32px)] font-bold tracking-tight">
         {t.title}
       </h3>
       {/* Honeypot: hidden from people and screen readers; bots fill it. */}
@@ -171,13 +212,13 @@ export function ContactFormClient({
         {t.honeypot}
         <input name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
       </label>
-      <div className="grid gap-5 phone:grid-cols-2">
-        <label className="block">
-          <span className="font-medium">{t.name}</span>
-          <input name="name" required maxLength={80} autoComplete="name" className={field} />
+      <div className="grid gap-7 phone:grid-cols-2">
+        <label className="form-field">
+          <Label n="01">{t.name}</Label>
+          <input name="name" required maxLength={80} autoComplete="name" className="form-input" />
         </label>
-        <label className="block">
-          <span className="font-medium">{t.phone}</span>
+        <label className="form-field">
+          <Label n="02">{t.phone}</Label>
           <input
             name="phone"
             type="tel"
@@ -188,53 +229,41 @@ export function ContactFormClient({
             autoComplete="tel"
             placeholder={t.phoneHint}
             onInput={(e) => e.currentTarget.setCustomValidity("")}
-            className={`${field} text-start`}
+            className="form-input text-start"
           />
         </label>
       </div>
-      <div className="grid gap-5 phone:grid-cols-2">
-        <label className="block">
-          <span className="font-medium">{t.business}</span>
-          <select name="business" required defaultValue="" className={field}>
-            <option value="" disabled>
-              {t.choose}
-            </option>
-            {businesses.map((b) => (
-              <option key={b.value} value={b.value}>
-                {b.label}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="block">
-          <span className="font-medium">
-            {t.city} <span className="text-text-4">({t.optional})</span>
+      <Chips name="business" required legend={<Label n="03">{t.business}</Label>} options={businesses} />
+      <Chips
+        name="city"
+        legend={
+          <Label n="04">
+            {t.city} <span className="form-optional">({t.optional})</span>
+          </Label>
+        }
+        options={cities}
+      />
+      <label className="form-field">
+        <Label n="05">{t.need}</Label>
+        <span className="form-area">
+          <textarea
+            name="need"
+            required
+            maxLength={MAX_NEED}
+            rows={4}
+            aria-describedby="need-hint"
+            onInput={(e) => setNeedLen(e.currentTarget.value.length)}
+            className="form-input"
+          />
+          <span aria-hidden="true" className="form-count" data-near={needLen > MAX_NEED * 0.9 || undefined}>
+            {formatNumber(locale, needLen)}/{formatNumber(locale, MAX_NEED)}
           </span>
-          <select name="city" defaultValue="" className={field}>
-            <option value="">{t.choose}</option>
-            {cities.map((c) => (
-              <option key={c.value} value={c.value}>
-                {c.label}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-      <label className="block">
-        <span className="font-medium">{t.need}</span>
-        <textarea
-          name="need"
-          required
-          maxLength={500}
-          rows={4}
-          aria-describedby="need-hint"
-          className={field}
-        />
-        <span id="need-hint" className="mt-1.5 block text-sm text-text-3">
+        </span>
+        <span id="need-hint" className="mt-2 block text-sm text-text-3">
           {t.needHint}
         </span>
       </label>
-      <div ref={widget} />
+      <div ref={widget} className="empty:hidden" />
       {status === "failed" && (
         <div role="alert" className="rounded-card border border-warn/40 bg-bg p-5">
           <p className="text-lg font-bold">{t.failedTitle}</p>
@@ -252,13 +281,12 @@ export function ContactFormClient({
           </a>
         </div>
       )}
-      <div>
-        <button
-          type="submit"
-          disabled={status === "sending"}
-          className="min-h-14 rounded-full bg-accent px-8 text-lg font-bold text-bg hover:bg-text disabled:cursor-wait disabled:opacity-70"
-        >
-          {status === "sending" ? t.sending : t.submit}
+      <div className="border-t border-line pt-7">
+        <button type="submit" disabled={status === "sending"} className="form-submit">
+          <span>{status === "sending" ? t.sending : t.submit}</span>
+          <span aria-hidden="true" className="form-submit-icon">
+            <ArrowIcon size={20} />
+          </span>
         </button>
       </div>
     </form>
