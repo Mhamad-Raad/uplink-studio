@@ -5,6 +5,7 @@ import type { Locale } from "@/i18n/routing";
 import { projectBySlug, projects } from "@/content/projects";
 import { caseStudyBodies } from "@/content/work";
 import { pick } from "@/lib/l10n";
+import { pageMetadata } from "@/lib/seo";
 import { CallButton, WhatsAppButton } from "@/components/ui/ContactButtons";
 import { ArrowIcon } from "@/components/ui/icons";
 import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
@@ -19,10 +20,12 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/work/[sl
   const { locale, slug } = await params;
   const p = projectBySlug(slug);
   if (!p) return {};
-  return {
-    title: `${pick(p.client, locale as Locale)} · Uplink Studio`,
-    description: pick(p.summary, locale as Locale),
-  };
+  return pageMetadata(
+    locale as Locale,
+    `/work/${slug}`,
+    `${pick(p.client, locale as Locale)} · Uplink Studio`,
+    pick(p.summary, locale as Locale),
+  );
 }
 
 export default async function CaseStudyPage({ params }: PageProps<"/[locale]/work/[slug]">) {
