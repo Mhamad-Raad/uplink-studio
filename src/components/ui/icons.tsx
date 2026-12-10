@@ -57,3 +57,24 @@ export function ArrowIcon({ size = 18, className = "" }: IconProps) {
     </svg>
   );
 }
+
+/** Paper plane for "send". Mirrored in RTL so it flies forward. */
+export function SendIcon({ size = 18, className = "" }: IconProps) {
+  return (
+    <svg
+      aria-hidden="true"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={`rtl:-scale-x-100 ${className}`}
+    >
+      <path d="M21.5 2.5 10.6 13.4" />
+      <path d="M21.5 2.5 14.6 21a.5.5 0 0 1-.93.03L10.6 13.4 3 10.3a.5.5 0 0 1 .03-.93z" />
+    </svg>
+  );
+}

@@ -92,7 +92,8 @@ test.describe("loops follow the reading direction", () => {
     test(`${locale}: first ticker row moves ${sign > 0 ? "right" : "left"}`, async ({ page }) => {
       await page.goto(`/${locale}`);
       const row = page.locator('.ticker[data-dir="forward"]');
-      await row.scrollIntoViewIfNeeded();
+      // A moving row is never "stable", so scroll with a plain script instead of Playwright's helper.
+      await row.evaluate((el) => el.scrollIntoView({ block: "center" }));
       await page.waitForTimeout(1200);
       const x = await row.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41);
       expect(Math.sign(x)).toBe(sign);

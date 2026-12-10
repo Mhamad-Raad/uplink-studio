@@ -45,9 +45,29 @@ test.describe("navbar", () => {
   test("language switch keeps the page and remembers the choice", async ({ page, isMobile }) => {
     await page.goto("/ckb");
     if (isMobile) await page.getByRole("button", { name: "کردنەوەی لیست" }).click();
+    else {
+      const btn = page.locator("button[aria-controls=lang-list]");
+      await btn.click();
+      await expect(btn).toHaveAttribute("aria-expanded", "true");
+    }
     await page.locator('a[hreflang="ar"]:visible').click();
     await expect(page).toHaveURL(/\/ar$/);
     expect(await page.evaluate(() => localStorage.getItem("uplink-lang"))).toBe("ar");
+  });
+
+  test("language dropdown closes on Escape and outside click", async ({ page, isMobile }) => {
+    test.skip(isMobile, "dropdown is for desktop");
+    await page.goto("/en");
+    const btn = page.locator("button[aria-controls=lang-list]");
+    const list = page.locator("#lang-list");
+    await btn.click();
+    await expect(list).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(list).toBeHidden();
+    await expect(btn).toBeFocused();
+    await btn.click();
+    await page.mouse.click(10, 500);
+    await expect(list).toBeHidden();
   });
 
   test("mobile menu: opens, traps focus, closes on Escape", async ({ page, isMobile, browserName }) => {

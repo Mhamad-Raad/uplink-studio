@@ -20,7 +20,7 @@ export type NavLabels = {
   language: string;
 };
 
-function LanguageSwitch({ locale, variant }: { locale: Locale; variant: "pill" | "menu" }) {
+function LanguageSwitch({ locale, variant }: { locale: Locale; variant: "list" | "menu" }) {
   const pathname = usePathname() ?? `/${locale}`;
   return (
     <>
@@ -41,16 +41,104 @@ function LanguageSwitch({ locale, variant }: { locale: Locale; variant: "pill" |
               } catch {}
             }}
             className={
-              variant === "pill"
-                ? `inline-flex min-h-11 items-center rounded-full px-3 no-underline ${current ? "bg-line text-text" : "text-text-3 hover:text-text"}`
+              variant === "list"
+                ? "lang-item"
                 : `inline-flex min-h-12 items-center rounded-full border px-4 no-underline ${current ? "border-line bg-line text-text" : "border-line-strong text-text-2"}`
             }
           >
-            {variant === "pill" ? l.short : l.name}
+            {l.name}
+            {variant === "list" && current && (
+              <svg
+                aria-hidden="true"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg>
+            )}
           </a>
         );
       })}
     </>
+  );
+}
+
+/** Desktop: one button with the current language; the others open in a small list. */
+function LanguageMenu({ locale, label }: { locale: Locale; label: string }) {
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const current = languages.find((l) => l.locale === locale) ?? languages[0];
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => !root.current?.contains(e.target as Node) && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      button.current?.focus();
+    };
+    const onFocus = (e: FocusEvent) => !root.current?.contains(e.target as Node) && setOpen(false);
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("focusin", onFocus);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("focusin", onFocus);
+    };
+  }, [open]);
+
+  return (
+    <div ref={root} className="relative hidden nav:block">
+      <button
+        ref={button}
+        type="button"
+        aria-expanded={open}
+        aria-controls="lang-list"
+        onClick={() => setOpen(!open)}
+        className="lang-btn"
+      >
+        <svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        >
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
+        </svg>
+        <span lang={current.locale}>{current.name}</span>
+        <span className="sr-only">({label})</span>
+        <svg
+          aria-hidden="true"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="lang-chevron"
+        >
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </button>
+      <div id="lang-list" hidden={!open} className="lang-list">
+        <LanguageSwitch locale={locale} variant="list" />
+      </div>
+    </div>
   );
 }
 
@@ -98,9 +186,14 @@ export function Navbar({ locale, labels }: { locale: Locale; labels: NavLabels }
     <header className="sticky top-0 z-20 px-[clamp(12px,3vw,32px)] pt-3.5">
       <div
         ref={pill}
-        className="relative mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3 overflow-hidden rounded-[28px] border border-[#2e2a3a] bg-[rgba(23,21,31,0.72)] py-2 ps-[18px] pe-2 shadow-[0_12px_40px_rgba(0,0,0,0.4)] backdrop-blur-[16px] backdrop-saturate-[1.4]"
+        className="relative mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3 rounded-[28px] border border-[#2e2a3a] bg-[rgba(23,21,31,0.72)] py-2 ps-[18px] pe-2 shadow-[0_12px_40px_rgba(0,0,0,0.4)] backdrop-blur-[16px] backdrop-saturate-[1.4]"
       >
-        <span aria-hidden="true" className="scroll-progress" />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
+        >
+          <span className="scroll-progress" />
+        </span>
         <a href={home} className="flex min-h-11 items-center gap-3 no-underline">
           <LogoMark />
           <span
@@ -129,13 +222,7 @@ export function Navbar({ locale, labels }: { locale: Locale; labels: NavLabels }
         </nav>
 
         <div className="flex items-center gap-2">
-          <div
-            role="group"
-            aria-label={labels.language}
-            className="hidden rounded-full border border-[#2e2a3a] bg-bg p-1 font-mono text-[13px] nav:flex"
-          >
-            <LanguageSwitch locale={locale} variant="pill" />
-          </div>
+          <LanguageMenu locale={locale} label={labels.language} />
           <WhatsAppButton
             source="nav"
             message={labels.talkMessage}
