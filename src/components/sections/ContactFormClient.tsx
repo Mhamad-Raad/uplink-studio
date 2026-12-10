@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import type { Locale } from "@/i18n/routing";
 import { normalizePhone } from "@/lib/phone";
 import { whatsappLink } from "@/lib/whatsapp";
-import { ArrowIcon, ChatIcon } from "@/components/ui/icons";
+import { ChatIcon, SendIcon } from "@/components/ui/icons";
 import { formatNumber } from "@/lib/format";
 
 export type FormLabels = Record<
@@ -285,7 +285,7 @@ export function ContactFormClient({
         <button type="submit" disabled={status === "sending"} className="form-submit">
           <span>{status === "sending" ? t.sending : t.submit}</span>
           <span aria-hidden="true" className="form-submit-icon">
-            <ArrowIcon size={20} />
+            <SendIcon size={19} />
           </span>
         </button>
       </div>

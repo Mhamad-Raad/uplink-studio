@@ -32,6 +32,7 @@ test("work cards link to their case study", async ({ page }) => {
 test("language switch on a case study keeps the page", async ({ page, isMobile }) => {
   await page.goto("/en/work/restaurant-order-system");
   if (isMobile) await page.getByRole("button", { name: "Open menu" }).click();
+  else await page.locator("button[aria-controls=lang-list]").click();
   await page.locator('a[hreflang="ku"]:visible').click();
   await expect(page).toHaveURL(/\/ckb\/work\/restaurant-order-system$/);
 });
