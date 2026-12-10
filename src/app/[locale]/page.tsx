@@ -10,11 +10,16 @@ import { Services } from "@/components/sections/Services";
 import { BigWordmark } from "@/components/sections/BigWordmark";
 import { Contact } from "@/components/sections/Contact";
 import { Intro } from "@/components/motion/Intro";
+import { businessJsonLd, jsonLd } from "@/lib/structured-data";
 
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const locale = (await params).locale as Locale;
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(businessJsonLd(locale)) }}
+      />
       <Intro />
       <main id="main">
         <Hero locale={locale} />
