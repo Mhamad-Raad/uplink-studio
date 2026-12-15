@@ -505,7 +505,9 @@ textarea.form-input {
 .lang-list {
   position: absolute;
   inset-block-start: calc(100% + 10px);
-  inset-inline-end: 0;
+  /* Centred under the button, in both reading directions (--dir is 1 or -1). */
+  inset-inline-start: 50%;
+  translate: calc(-50% * var(--dir)) 0;
   z-index: 30;
   display: grid;
   gap: 2px;
@@ -547,7 +549,7 @@ textarea.form-input {
 @keyframes langIn {
   from {
     opacity: 0;
-    translate: 0 -6px;
+    translate: calc(-50% * var(--dir)) -6px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
