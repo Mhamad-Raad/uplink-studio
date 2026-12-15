@@ -66,6 +66,17 @@ export const Service = z.object({
 });
 export type Service = z.infer<typeof Service>;
 
+export const MoreProject = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  title: L10n,
+  summary: L10n,
+  features: z.array(L10n).min(1),
+  tech: z.array(z.string()).min(1),
+  /** Public demos with made-up data. */
+  demos: z.array(z.object({ label: L10n, url: z.string().url().startsWith("https://") })),
+});
+export type MoreProject = z.infer<typeof MoreProject>;
+
 export const ToolGroup = z.object({
   id: z.enum(["software", "servers", "ai"]),
   tools: z

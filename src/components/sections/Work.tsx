@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { projects } from "@/content/projects";
 import { orders } from "@/content/orders";
+import { moreWork } from "@/content/more-work";
 import { pick } from "@/lib/l10n";
 import { ArrowIcon } from "@/components/ui/icons";
 import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
@@ -100,6 +101,35 @@ export async function Work({ locale }: { locale: Locale }) {
             </article>
           );
         })}
+        <article
+          data-reveal=""
+          className="work-card col-span-full flex flex-col gap-6 rounded-card border border-line bg-surface p-9 nav:flex-row nav:items-center nav:gap-12"
+        >
+          <p className="headline shrink-0 text-[clamp(72px,8vw,112px)] leading-none text-accent">
+            <span dir="ltr">+{moreWork.length}</span>
+          </p>
+          <div className="flex min-w-0 flex-1 flex-col gap-4">
+            <p className="label font-mono text-sm text-text-3">{t("moreLabel")}</p>
+            <h3 className="text-[28px] leading-[1.2] font-bold">{t("moreTitle")}</h3>
+            <ul className="flex flex-wrap gap-2">
+              {moreWork.map((m) => (
+                <li
+                  key={m.id}
+                  className="rounded-full border border-line-strong px-3.5 py-1.5 text-[15px] text-text-2"
+                >
+                  {pick(m.title, locale)}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <a
+            href={`/${locale}/work/more`}
+            className="inline-flex min-h-11 shrink-0 items-center gap-2 self-start font-medium text-accent underline-offset-4 hover:underline nav:self-center"
+          >
+            {t("moreLink")}
+            <ArrowIcon size={16} />
+          </a>
+        </article>
       </div>
     </section>
   );

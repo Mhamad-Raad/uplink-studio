@@ -54,7 +54,10 @@
     "title1": "Built for them.",
     "title2": "Next, for you.",
     "lead": "Each of these started as one business with one problem. Each got its own system.",
-    "more": "Read more"
+    "more": "Read more",
+    "moreLabel": "More projects",
+    "moreTitle": "And more, built the same way.",
+    "moreLink": "See all projects"
   },
   "Services": {
     "title": "Everything, one team",
@@ -131,6 +134,15 @@
     "back": "All work",
     "demo": "Try the live demo",
     "demoNote": "Made-up data that resets every night. Sign in with this email and password:"
+  },
+  "MoreWork": {
+    "title": "More projects",
+    "metaDescription": "Smaller systems we built: a residential mall, a land-allocation office, a rent tracker, a vet clinic and a beauty store.",
+    "lead": "Smaller systems, each built for one business and the way it works.",
+    "features": "What it does",
+    "tech": "Built with",
+    "demo": "Try the demo",
+    "demoNote": "Demos use made-up data."
   },
   "Privacy": {
     "title": "Privacy",
