@@ -466,7 +466,11 @@ html:has(.mouse-glow[data-on]) {
     opacity: 0;
     transition: opacity 0.35s;
     background:
-      radial-gradient(circle 280px at var(--sx, 50%) var(--sy, 50%), rgb(var(--glow) / 0.22), transparent 70%),
+      radial-gradient(
+        circle 280px at var(--sx, 50%) var(--sy, 50%),
+        rgb(var(--glow) / 0.22),
+        transparent 70%
+      ),
       radial-gradient(circle, rgb(var(--glow) / 0.55) 1px, transparent 1.6px) 0 0 / 16px 16px;
     mask-image: radial-gradient(circle 240px at var(--sx, 50%) var(--sy, 50%), #000 10%, transparent 75%);
   }
