@@ -12,6 +12,7 @@ import {
   ToolGroup,
   MoreProject,
   FaqItem,
+  Quote,
 } from "@/lib/schemas";
 import { site } from "@/content/site";
 import { industries } from "@/content/industries";
@@ -23,6 +24,7 @@ import { orders } from "@/content/orders";
 import { toolGroups } from "@/content/tools";
 import { moreWork } from "@/content/more-work";
 import { faq } from "@/content/faq";
+import { quotes } from "@/content/quotes";
 import { brandIcons } from "@/content/brand-icons";
 
 describe("content", () => {
@@ -36,6 +38,7 @@ describe("content", () => {
   it("tools", () => void z.array(ToolGroup).parse(toolGroups));
   it("more work", () => void z.array(MoreProject).parse(moreWork));
   it("faq", () => void z.array(FaqItem).min(1).parse(faq));
+  it("quotes", () => void z.array(Quote).max(5).parse(quotes));
 
   it("every tool has a brand icon", () => {
     for (const g of toolGroups) for (const t of g.tools) expect(Object.keys(brandIcons)).toContain(t.icon);
@@ -76,7 +79,7 @@ describe("content", () => {
         }
       }
     };
-    walk({ site, industries, projects, steps, services, facts, orders, toolGroups, moreWork, faq });
+    walk({ site, industries, projects, steps, services, facts, orders, toolGroups, moreWork, faq, quotes });
     const bad = ckb.filter((s) => /[كيةى]/.test(s.replace(/\[PLACEHOLDER:[^\]]*\]/g, "")));
     expect(bad).toEqual([]);
   });
