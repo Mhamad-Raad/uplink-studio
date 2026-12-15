@@ -105,7 +105,7 @@ This folder is not a git repository yet. The GitHub repository already exists an
    - Inline scripts are plain `<script>` tags in server components, never `next/script` (the CSP hashes only what is in the HTML).
 6. **Pause and reduced motion.**
    - Every moving part respects `prefers-reduced-motion`.
-   - Every moving part also stops with the visible global pause button (WCAG 2.2.2).
+   - The visible pause button was removed at the owner's request (2026-12-16). Keep loops few, slow and paused off screen.
 7. **Client JavaScript is minimal.**
    - Server components by default.
    - Client components get translated strings as props from the server. No next-intl runtime in the browser (`NextIntlClientProvider` is not used).
@@ -151,7 +151,7 @@ pnpm lhci        # Lighthouse CI, median of 3
 
 - CI green.
 - Checked in `ckb`, `ar` and `en`, at 390 px and 1440 px.
-- Keyboard works; reduced motion works; nothing moves without the pause button stopping it.
+- Keyboard works; reduced motion works.
 - Screenshots in the pull request for any UI change.
 - Related checklist item ticked in `docs/ITERATIONS.md`.
 
