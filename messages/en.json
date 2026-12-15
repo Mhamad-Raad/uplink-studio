@@ -116,7 +116,9 @@
     "cta": "Have a business like this?",
     "ctaLead": "Tell us how you work. We'll build your system.",
     "whatsappMessage": "Hi, I saw your “{client}” project and want something similar.",
-    "back": "All work"
+    "back": "All work",
+    "demo": "Try the live demo",
+    "demoNote": "Made-up data that resets every night. Sign in with this email and password:"
   },
   "Privacy": {
     "title": "Privacy",

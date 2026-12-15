@@ -15,4 +15,14 @@ export const caseStudyBodies: Record<string, Record<Locale, Loader>> = {
     ar: () => import("./restaurant-order-system.ar.mdx"),
     en: () => import("./restaurant-order-system.en.mdx"),
   },
+  clinic: {
+    ckb: () => import("./clinic.ckb.mdx"),
+    ar: () => import("./clinic.ar.mdx"),
+    en: () => import("./clinic.en.mdx"),
+  },
+  "perfume-boutique": {
+    ckb: () => import("./perfume-boutique.ckb.mdx"),
+    ar: () => import("./perfume-boutique.ar.mdx"),
+    en: () => import("./perfume-boutique.en.mdx"),
+  },
 };

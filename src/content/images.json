@@ -1,4 +1,58 @@
 {
+  "/img/work/clinic/dashboard": {
+    "width": 1600,
+    "height": 1000,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "/img/work/clinic/portal": {
+    "width": 1600,
+    "height": 1000,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "/img/work/perfume-boutique/collection": {
+    "width": 1600,
+    "height": 1000,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "/img/work/perfume-boutique/dashboard": {
+    "width": 1600,
+    "height": 1000,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "/img/work/restaurant-order-system/floor": {
+    "width": 1600,
+    "height": 1000,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "/img/work/restaurant-order-system/pos": {
+    "width": 1600,
+    "height": 1000,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
   "/img/work/water-factory/pallets": {
     "width": 1600,
     "height": 1000,

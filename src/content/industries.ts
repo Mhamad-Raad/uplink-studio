@@ -63,6 +63,8 @@ export const industries: Industry[] = [
       { ckb: "کۆگای دەرمان", ar: "مخزون الصيدلية", en: "Pharmacy stock" },
       { ckb: "بیرخستنەوە بە واتسئاپ", ar: "تذكير عبر واتساب", en: "WhatsApp reminders" },
     ],
+    proof: { ckb: "بۆ کلینیکێک دروستکراوە", ar: "بُني لعيادة", en: "Built for a clinic" },
+    proofProject: "clinic",
     whatsappMessage: {
       ckb: "سڵاو، کلینیک یان دەرمانخانەم هەیە و دەمەوێت زیاتر بزانم.",
       ar: "مرحباً، لديّ عيادة أو صيدلية وأودّ معرفة المزيد.",
@@ -83,6 +85,8 @@ export const industries: Industry[] = [
       { ckb: "لیستی کڕیاران", ar: "قائمة العملاء", en: "Customer list" },
       { ckb: "فرۆشگای ئۆنلاین", ar: "متجر إلكتروني", en: "Online store" },
     ],
+    proof: { ckb: "بۆ دووکانێکی عەتر دروستکراوە", ar: "بُني لمتجر عطور", en: "Built for a perfume shop" },
+    proofProject: "perfume-boutique",
     whatsappMessage: {
       ckb: "سڵاو، دووکان یان مارکێتم هەیە و دەمەوێت زیاتر بزانم.",
       ar: "مرحباً، لديّ متجر أو سوق وأودّ معرفة المزيد.",

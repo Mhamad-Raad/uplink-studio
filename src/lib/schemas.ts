@@ -39,6 +39,15 @@ export const Project = z.object({
   built: z.array(L10n).min(1),
   result: L10n.optional(),
   images: z.array(z.object({ src: z.string().startsWith("/img/"), alt: L10n })),
+  /** Public demo with made-up data, linked from the case study. */
+  demo: z
+    .object({
+      url: z.string().url().startsWith("https://"),
+      /** A shared, low-rights demo login (the demo resets every night). */
+      email: z.string().email(),
+      password: z.string(),
+    })
+    .optional(),
   featured: z.boolean(),
   order: z.number().int(),
   /** Never store the permission message itself in the repo. */
