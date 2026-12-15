@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { toolGroups } from "@/content/tools";
@@ -72,7 +73,9 @@ export async function Tools({ locale }: { locale: Locale }) {
             {t("title1")} <em className="text-accent not-italic">{t("title2")}</em>
           </h2>
         </div>
-        <p className="max-w-[400px] text-lg text-text-3">{t("lead")}</p>
+        <p data-reveal="" style={{ "--i": 1 } as CSSProperties} className="max-w-[400px] text-lg text-text-3">
+          {t("lead")}
+        </p>
       </div>
 
       <div className="mt-14 grid gap-4 nav:grid-cols-[5fr_7fr] nav:gap-6">
@@ -80,6 +83,7 @@ export async function Tools({ locale }: { locale: Locale }) {
           {/* Cameras: framed like a camera view. The REC dot is the only thing that moves. */}
           <section
             data-loop=""
+            data-reveal=""
             className="relative flex min-h-[240px] nav:min-h-[340px] flex-col justify-between gap-6 overflow-hidden rounded-card border border-line bg-[#120f1a] p-[clamp(28px,3vw,40px)]"
           >
             {[
@@ -108,14 +112,14 @@ export async function Tools({ locale }: { locale: Locale }) {
             </div>
           </section>
 
-          <section className={`${card} nav:flex-1`}>
+          <section data-reveal="" style={{ "--i": 1 } as CSSProperties} className={`${card} nav:flex-1`}>
             <h3 className={h3}>{t("servers")}</h3>
             <Tiles group={group("servers")} locale={locale} cols="grid-cols-1 phone:grid-cols-3" />
           </section>
         </div>
 
         <div className="flex flex-col gap-4 nav:gap-6">
-          <section className={`${card} nav:flex-1`}>
+          <section data-reveal="" style={{ "--i": 2 } as CSSProperties} className={`${card} nav:flex-1`}>
             <h3 className={h3}>{t("software")}</h3>
             <Tiles
               group={group("software")}
@@ -125,7 +129,11 @@ export async function Tools({ locale }: { locale: Locale }) {
             />
           </section>
 
-          <section className={`${card} border-accent-deep bg-accent-deep nav:flex-1`}>
+          <section
+            data-reveal=""
+            style={{ "--i": 3 } as CSSProperties}
+            className={`${card} border-accent-deep bg-accent-deep nav:flex-1`}
+          >
             <div className="flex items-center justify-between gap-4">
               <h3 className="label text-[13px] text-[#e9e2ff]">{t("ai")}</h3>
               <span aria-hidden="true" dir="ltr" className="text-4xl leading-none font-bold text-[#d6c8ff]">
