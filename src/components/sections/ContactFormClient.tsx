@@ -202,6 +202,7 @@ export function ContactFormClient({
       ref={form}
       onSubmit={onSubmit}
       aria-labelledby="form-title"
+      data-reveal=""
       className="contact-form mx-auto mt-16 grid max-w-[820px] gap-7 p-[clamp(22px,3.4vw,44px)] text-start"
     >
       <h3 id="form-title" className="text-[clamp(24px,2.4vw,32px)] font-bold tracking-tight">
