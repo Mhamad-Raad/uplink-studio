@@ -8,7 +8,7 @@ export const dynamic = "force-static";
 
 /** Every page in every language, each listing its translations (hreflang). */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["", "/privacy", ...projects.map((p) => `/work/${p.slug}`)];
+  const paths = ["", "/privacy", ...projects.map((p) => `/work/${p.slug}`), "/work/more"];
   return paths.flatMap((path) =>
     routing.locales.map((locale) => ({
       url: SITE_URL + localeUrl(locale, path),
