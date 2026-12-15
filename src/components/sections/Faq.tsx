@@ -7,7 +7,7 @@ import { jsonLd } from "@/lib/structured-data";
 import { WhatsAppButton } from "@/components/ui/ContactButtons";
 import { ArrowIcon } from "@/components/ui/icons";
 
-/** Questions and answers. Native <details>, so it opens with keyboard and without JavaScript. */
+/** Questions and answers. Native <details> sharing one name, so only one is open at a time, with no JavaScript. */
 export async function Faq({ locale }: { locale: Locale }) {
   const t = await getTranslations("Faq");
   const c = await getTranslations("Common");
@@ -52,6 +52,7 @@ export async function Faq({ locale }: { locale: Locale }) {
           {faq.map((f, i) => (
             <details
               key={i}
+              name="faq"
               open={i === 0}
               data-reveal=""
               style={{ "--i": i % 3 } as CSSProperties}
