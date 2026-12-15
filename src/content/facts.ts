@@ -11,9 +11,9 @@ export const facts: Fact[] = [
     },
   },
   {
-    n: 2,
-    title: { ckb: "شار", ar: "مدن", en: "Cities" },
-    text: { ckb: "سلێمانی · هەولێر", ar: "السليمانية · أربيل", en: "Slemani · Erbil" },
+    n: 1,
+    title: { ckb: "شار", ar: "مدينة", en: "City" },
+    text: { ckb: "سلێمانی", ar: "السليمانية", en: "Slemani" },
   },
   {
     n: 1,
