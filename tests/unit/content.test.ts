@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { Fact, Industry, IndustryId, Order, Project, Service, Site, Step } from "@/lib/schemas";
+import { Fact, Industry, IndustryId, Order, Project, Service, Site, Step, ToolGroup } from "@/lib/schemas";
 import { site } from "@/content/site";
 import { industries } from "@/content/industries";
 import { projects } from "@/content/projects";
@@ -8,6 +8,8 @@ import { steps } from "@/content/steps";
 import { services } from "@/content/services";
 import { facts } from "@/content/facts";
 import { orders } from "@/content/orders";
+import { toolGroups } from "@/content/tools";
+import { brandIcons } from "@/content/brand-icons";
 
 describe("content", () => {
   it("site", () => void Site.parse(site));
@@ -17,6 +19,11 @@ describe("content", () => {
   it("services", () => void z.array(Service).parse(services));
   it("facts", () => void z.array(Fact).parse(facts));
   it("orders", () => void z.array(Order).parse(orders));
+  it("tools", () => void z.array(ToolGroup).parse(toolGroups));
+
+  it("every tool has a brand icon", () => {
+    for (const g of toolGroups) for (const t of g.tools) expect(Object.keys(brandIcons)).toContain(t.icon);
+  });
 
   it("every industry appears once, in order", () => {
     expect(industries.map((i) => i.id)).toEqual(IndustryId.options);
@@ -29,7 +36,7 @@ describe("content", () => {
   });
 
   it("no Arabic-Indic or Persian digits in content (always 0–9)", () => {
-    const all = JSON.stringify({ site, industries, projects, steps, services, facts, orders });
+    const all = JSON.stringify({ site, industries, projects, steps, services, facts, orders, toolGroups });
     expect(all).not.toMatch(/[٠-٩۰-۹]/);
   });
 
@@ -43,7 +50,7 @@ describe("content", () => {
         }
       }
     };
-    walk({ site, industries, projects, steps, services, facts, orders });
+    walk({ site, industries, projects, steps, services, facts, orders, toolGroups });
     const bad = ckb.filter((s) => /[كيةى]/.test(s.replace(/\[PLACEHOLDER:[^\]]*\]/g, "")));
     expect(bad).toEqual([]);
   });

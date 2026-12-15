@@ -286,6 +286,18 @@ html[data-motion="paused"] *::after,
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .rec-dot {
+    animation: ulPulse 1.4s steps(1) infinite;
+  }
+  .tool-tile {
+    transition:
+      transform 0.25s,
+      border-color 0.25s,
+      background-color 0.25s;
+  }
+  .tool-tile:hover {
+    transform: translateY(-3px);
+  }
   .ticker[data-dir="forward"] {
     animation: ulTicker 80s linear infinite;
   }

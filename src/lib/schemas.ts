@@ -66,6 +66,21 @@ export const Service = z.object({
 });
 export type Service = z.infer<typeof Service>;
 
+export const ToolGroup = z.object({
+  id: z.enum(["software", "servers", "ai"]),
+  tools: z
+    .array(
+      z.object({
+        name: z.string(),
+        icon: z.string(),
+        /** What we use it for, in a few words. */
+        use: L10n,
+      }),
+    )
+    .min(1),
+});
+export type ToolGroup = z.infer<typeof ToolGroup>;
+
 export const Fact = z.object({ n: z.number().int(), title: L10n, text: L10n });
 export type Fact = z.infer<typeof Fact>;
 
