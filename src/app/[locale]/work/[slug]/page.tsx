@@ -59,6 +59,27 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/wor
       </p>
       <h1 className="headline mt-4 text-[clamp(40px,6vw,84px)]">{client}</h1>
       <p className="mt-6 text-xl text-text-2">{pick(p.summary, locale)}</p>
+      {p.demo && (
+        <div className="mt-8 flex flex-col items-start gap-3">
+          <a
+            href={p.demo.url}
+            target="_blank"
+            rel="noopener"
+            data-umami-event="demo_click"
+            data-umami-event-slug={slug}
+            className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-accent px-6 font-bold text-bg no-underline transition-colors hover:bg-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          >
+            {t("demo")}
+            <ArrowIcon size={16} />
+          </a>
+          <p className="text-sm text-text-3">
+            {t("demoNote")}{" "}
+            <span dir="ltr" className="font-mono whitespace-nowrap text-text-2">
+              {p.demo.email} · {p.demo.password}
+            </span>
+          </p>
+        </div>
+      )}
 
       <div className="mt-14 grid gap-6 md:grid-cols-2">
         <section className="rounded-card border border-line bg-surface p-8">
