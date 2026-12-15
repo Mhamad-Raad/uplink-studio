@@ -81,17 +81,19 @@ export async function Faq({ locale }: { locale: Locale }) {
                   </svg>
                 </span>
               </summary>
-              <div className="px-6 pb-6 phone:ps-[calc(1.5rem+2.4em+1.25rem)]">
-                <p className="text-[17px] leading-relaxed text-text-2">{pick(f.a, locale)}</p>
-                {f.link && (
-                  <a
-                    href={`/${locale}${f.link.path}`}
-                    className="mt-3 inline-flex min-h-11 items-center gap-2 font-medium text-accent underline-offset-4 hover:underline"
-                  >
-                    {pick(f.link.label, locale)}
-                    <ArrowIcon size={14} />
-                  </a>
-                )}
+              <div className="faq-answer">
+                <div className="px-6 pb-6 phone:ps-[calc(1.5rem+2.4em+1.25rem)]">
+                  <p className="text-[17px] leading-relaxed text-text-2">{pick(f.a, locale)}</p>
+                  {f.link && (
+                    <a
+                      href={`/${locale}${f.link.path}`}
+                      className="mt-3 inline-flex min-h-11 items-center gap-2 font-medium text-accent underline-offset-4 hover:underline"
+                    >
+                      {pick(f.link.label, locale)}
+                      <ArrowIcon size={14} />
+                    </a>
+                  )}
+                </div>
               </div>
             </details>
           ))}
