@@ -1,3 +1,4 @@
+import { MouseGlow } from "@/components/motion/MouseGlow";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { routing, dirOf, type Locale } from "@/i18n/routing";
@@ -58,6 +59,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         {UMAMI_ID && <script defer src="https://cloud.umami.is/script.js" data-website-id={UMAMI_ID} />}
       </head>
       <body className="overflow-x-clip">
+        <MouseGlow />
         <SkipLink label={t("skip")} />
         <Navbar locale={locale} labels={labels} />
         {children}

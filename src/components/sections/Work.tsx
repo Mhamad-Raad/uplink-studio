@@ -39,7 +39,7 @@ export async function Work({ locale }: { locale: Locale }) {
               key={p.slug}
               data-reveal=""
               style={{ "--i": i % 2 } as CSSProperties}
-              className={`work-card flex flex-col gap-4.5 rounded-card border p-9 ${
+              className={`work-card spot flex flex-col gap-4.5 rounded-card border p-9 ${
                 deep ? "border-accent-deep bg-accent-deep text-[#f5f2ff]" : "border-line bg-surface"
               }`}
             >
@@ -103,7 +103,7 @@ export async function Work({ locale }: { locale: Locale }) {
         })}
         <article
           data-reveal=""
-          className="work-card col-span-full flex flex-col gap-6 rounded-card border border-line bg-surface p-9 nav:flex-row nav:items-center nav:gap-12"
+          className="work-card spot col-span-full flex flex-col gap-6 rounded-card border border-line bg-surface p-9 nav:flex-row nav:items-center nav:gap-12"
         >
           <p className="headline shrink-0 text-[clamp(72px,8vw,112px)] leading-none text-accent">
             <span dir="ltr">+{moreWork.length}</span>

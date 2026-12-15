@@ -423,3 +423,64 @@ html[data-motion="paused"] *::after,
     animation: ulOrderIn 0.45s ease both;
   }
 }
+
+/* Experiment: mouse glow (MouseGlow.tsx). The page background takes a hint of the glow's colour. */
+:root {
+  --glow: 167 139 250;
+}
+html:has(.mouse-glow[data-on]) {
+  background: color-mix(in oklab, var(--bg) 90%, rgb(var(--glow)) 10%);
+  transition: background-color 0.6s;
+}
+.mouse-glow {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: -1;
+  width: 720px;
+  height: 720px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(var(--glow) / 0.2), rgb(var(--glow) / 0.08) 40%, transparent 70%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s;
+  will-change: transform;
+}
+.mouse-glow[data-on] {
+  opacity: 1;
+}
+
+/* Experiment: inside a box the light shows on the box itself, with a dot grid around the mouse. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .spot {
+    position: relative;
+    isolation: isolate;
+  }
+  .spot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s;
+    background:
+      radial-gradient(
+        circle 280px at var(--sx, 50%) var(--sy, 50%),
+        rgb(var(--glow) / 0.22),
+        transparent 70%
+      ),
+      radial-gradient(circle, rgb(var(--glow) / 0.55) 1px, transparent 1.6px) 0 0 / 16px 16px;
+    mask-image: radial-gradient(circle 240px at var(--sx, 50%) var(--sy, 50%), #000 10%, transparent 75%);
+  }
+  .spot:hover::after {
+    opacity: 1;
+  }
+  .spot:hover {
+    border-color: rgb(var(--glow) / 0.6);
+  }
+  html:has(.spot:hover) .mouse-glow {
+    opacity: 0;
+  }
+}
