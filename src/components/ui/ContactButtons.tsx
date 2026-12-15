@@ -12,6 +12,7 @@ export type Source =
   | "float"
   | "not-found"
   | "case-study"
+  | "faq"
   | "form-fallback"
   | `picker-${string}`;
 

@@ -2,6 +2,7 @@ import type { Locale } from "@/i18n/routing";
 import { Hero } from "@/components/sections/Hero";
 import { Tickers } from "@/components/sections/Tickers";
 import { Tools } from "@/components/sections/Tools";
+import { Faq } from "@/components/sections/Faq";
 import { KineticText } from "@/components/sections/KineticText";
 import { Solutions } from "@/components/sections/Solutions";
 import { Process } from "@/components/sections/Process";
@@ -32,6 +33,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         <Facts locale={locale} />
         <Services locale={locale} />
         <Tools locale={locale} />
+        <Faq locale={locale} />
         <BigWordmark />
         <Contact locale={locale} />
       </main>

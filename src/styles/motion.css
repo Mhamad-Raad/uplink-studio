@@ -484,3 +484,31 @@ html:has(.mouse-glow[data-on]) {
     opacity: 0;
   }
 }
+
+/* FAQ: the plus turns into a cross, and the answer slides open where the browser can animate height. */
+@media (prefers-reduced-motion: no-preference) {
+  .faq-plus {
+    transition:
+      transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+      background-color 0.3s,
+      color 0.3s;
+  }
+  .faq-item[open] .faq-plus {
+    transform: rotate(45deg);
+  }
+  @supports selector(::details-content) {
+    :root {
+      interpolate-size: allow-keywords;
+    }
+    .faq-item::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+        content-visibility 0.35s allow-discrete;
+    }
+    .faq-item[open]::details-content {
+      height: auto;
+    }
+  }
+}
