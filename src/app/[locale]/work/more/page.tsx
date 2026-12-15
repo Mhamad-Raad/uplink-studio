@@ -40,7 +40,7 @@ export default async function MoreWorkPage({ params }: PageProps<"/[locale]/work
           <li
             key={m.id}
             id={m.id}
-            className="rounded-card border border-line bg-surface p-[clamp(24px,4vw,40px)]"
+            className="spot rounded-card border border-line bg-surface p-[clamp(24px,4vw,40px)]"
           >
             <p className="font-mono text-sm text-text-4">
               <span dir="ltr">

@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 
 /* Experiment: a soft glow follows the mouse and tints the page background.
+   Over a box (.spot) the glow moves inside it: a light and a dot grid that follow the mouse.
    Its colour drifts from purple to blue to pink as the mouse moves across the screen.
    Mouse only (no touch), off with reduced motion, frozen by the pause button. */
 const STOPS = [
@@ -48,6 +49,13 @@ export function MouseGlow() {
       if (e.pointerType !== "mouse" || root.dataset.motion === "paused") return;
       tx = e.clientX;
       ty = e.clientY;
+      // Inside a box: the light moves into the box (CSS hides the outer glow there).
+      const box = (e.target as Element).closest?.(".spot") as HTMLElement | null;
+      if (box) {
+        const r = box.getBoundingClientRect();
+        box.style.setProperty("--sx", `${tx - r.left}px`);
+        box.style.setProperty("--sy", `${ty - r.top}px`);
+      }
       el.dataset.on = "";
       if (!frame) frame = requestAnimationFrame(tick);
     };

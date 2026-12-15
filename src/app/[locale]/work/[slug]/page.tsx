@@ -82,11 +82,11 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/wor
       )}
 
       <div className="mt-14 grid gap-6 md:grid-cols-2">
-        <section className="rounded-card border border-line bg-surface p-8">
+        <section className="spot rounded-card border border-line bg-surface p-8">
           <h2 className="label text-sm text-text-4">{t("problem")}</h2>
           <p className="mt-3 text-2xl leading-snug font-bold">{pick(p.problem, locale)}</p>
         </section>
-        <section className="rounded-card border border-line bg-surface p-8">
+        <section className="spot rounded-card border border-line bg-surface p-8">
           <h2 className="label text-sm text-accent">{t("built")}</h2>
           <ul className="mt-4 space-y-2.5">
             {p.built.map((b, i) => (

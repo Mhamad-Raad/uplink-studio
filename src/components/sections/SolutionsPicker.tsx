@@ -42,7 +42,7 @@ export function SolutionsPicker({ items, labels }: { items: PickerItem[]; labels
   };
 
   return (
-    <div className="mt-10 rounded-panel border border-line bg-surface p-[clamp(20px,3vw,36px)]">
+    <div className="spot mt-10 rounded-panel border border-line bg-surface p-[clamp(20px,3vw,36px)]">
       <div role="tablist" aria-label={labels.tablist} onKeyDown={onKey} className="flex flex-wrap gap-2">
         {items.map((it, i) => {
           const on = i === index;

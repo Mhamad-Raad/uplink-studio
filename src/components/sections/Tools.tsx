@@ -62,7 +62,8 @@ const group = (id: ToolGroup["id"]) => toolGroups.find((g) => g.id === id)!;
 
 export async function Tools({ locale }: { locale: Locale }) {
   const t = await getTranslations("Tools");
-  const card = "flex flex-col gap-5 rounded-card border border-line bg-surface p-[clamp(20px,2.5vw,32px)]";
+  const card =
+    "spot flex flex-col gap-5 rounded-card border border-line bg-surface p-[clamp(20px,2.5vw,32px)]";
   const h3 = "label text-[13px] text-text-3";
 
   return (
@@ -85,7 +86,7 @@ export async function Tools({ locale }: { locale: Locale }) {
           <section
             data-loop=""
             data-reveal=""
-            className="relative flex min-h-[240px] nav:min-h-[340px] flex-col justify-between gap-6 overflow-hidden rounded-card border border-line bg-[#120f1a] p-[clamp(28px,3vw,40px)]"
+            className="spot relative flex min-h-[240px] nav:min-h-[340px] flex-col justify-between gap-6 overflow-hidden rounded-card border border-line bg-[#120f1a] p-[clamp(28px,3vw,40px)]"
           >
             {[
               "top-4 start-4 border-s-2 border-t-2",
