@@ -198,7 +198,7 @@ The hero must be readable at first paint, with no JavaScript.
 | UPLINK stripes | CSS | Pause button |
 
 - **Reduced motion:** no intro, no sliding, no ticker movement, a still cube, instant reveals.
-- **Pause button:** visible, stops all moving parts (WCAG 2.2.2; touch screens have no hover).
+- **Pause button:** removed at the owner's request (2026-12-16). Reduced motion still stops everything, and loops pause off screen. Known trade-off: WCAG 2.2.2 (pause, stop, hide) is no longer met for the looping parts.
 - **After launch:** an optional WebGL cube for desktops only, in plain three.js, lazy-loaded behind the CSS cube.
 
 ## 7. Leads and contact
