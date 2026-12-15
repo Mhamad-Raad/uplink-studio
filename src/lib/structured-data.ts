@@ -20,7 +20,7 @@ export function businessJsonLd(locale: Locale) {
     telephone: site.phone,
     email: site.email,
     address: { "@type": "PostalAddress", addressLocality: "Sulaymaniyah", addressCountry: "IQ" },
-    areaServed: ["Sulaymaniyah", "Erbil"].map((name) => ({ "@type": "City", name })),
+    areaServed: ["Sulaymaniyah"].map((name) => ({ "@type": "City", name })),
     availableLanguage: ["ckb", "ar", "en"],
     inLanguage: inLanguage[locale],
     hasOfferCatalog: {

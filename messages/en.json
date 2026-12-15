@@ -1,7 +1,7 @@
 {
   "Meta": {
     "title": "Uplink Studio · Systems, networks and cameras for your business",
-    "description": "Tailored business systems, websites, networks and cameras for companies in Slemani and Erbil. In Kurdish, Arabic and English."
+    "description": "Tailored business systems, websites, networks and cameras for companies in Slemani. In Kurdish, Arabic and English."
   },
   "Nav": {
     "label": "Main",
@@ -124,8 +124,7 @@
   "Common": {
     "whatsapp": "WhatsApp",
     "call": "Call",
-    "back": "Back to home",
-    "pauseMotion": "Pause animations"
+    "back": "Back to home"
   },
   "NotFound": {
     "title": "This page doesn't exist",

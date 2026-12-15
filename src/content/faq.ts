@@ -85,9 +85,9 @@ export const faq: FaqItem[] = [
   {
     q: { ckb: "لە کوێ کار دەکەن؟", ar: "أين تعملون؟", en: "Where do you work?" },
     a: {
-      ckb: "لە سلێمانی و هەولێرین و لەگەڵ کارەکانی سەرانسەری هەرێمی کوردستان کار دەکەین.",
-      ar: "مقرّنا في السليمانية وأربيل، ونعمل مع الأعمال في أنحاء إقليم كوردستان.",
-      en: "We're based in Slemani and Erbil, and work with businesses across the Kurdistan Region.",
+      ckb: "لە سلێمانین و لەگەڵ کارەکانی سەرانسەری هەرێمی کوردستان کار دەکەین.",
+      ar: "مقرّنا في السليمانية، ونعمل مع الأعمال في أنحاء إقليم كوردستان.",
+      en: "We're based in Slemani, and work with businesses across the Kurdistan Region.",
     },
   },
 ];

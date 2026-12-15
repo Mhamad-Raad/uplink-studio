@@ -7,7 +7,7 @@ describe("structured data", () => {
     const b = businessJsonLd("ar");
     expect(b["@type"]).toBe("ProfessionalService");
     expect(b.telephone).toMatch(/^\+964/);
-    expect(b.areaServed.map((c) => c.name)).toEqual(["Sulaymaniyah", "Erbil"]);
+    expect(b.areaServed.map((c) => c.name)).toEqual(["Sulaymaniyah"]);
     expect(b.hasOfferCatalog.itemListElement.length).toBeGreaterThan(3);
     expect(b.inLanguage).toBe("ar");
   });
