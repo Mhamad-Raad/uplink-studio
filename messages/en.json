@@ -61,6 +61,18 @@
     "build": "We build it",
     "connect": "We connect it"
   },
+  "Tools": {
+    "label": "Tools",
+    "title1": "Tools we",
+    "title2": "work with.",
+    "lead": "From the camera on your wall to the software on your screen, we pick proven tools for each job.",
+    "cameras": "Cameras · CCTV",
+    "camText": "Ultra-sharp cameras that show the smallest detail.",
+    "rec": "REC",
+    "software": "Software",
+    "servers": "Servers & hosting",
+    "ai": "AI we build with"
+  },
   "Contact": {
     "title1": "Got a problem?",
     "title2": "We'll build the fix.",

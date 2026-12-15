@@ -559,3 +559,21 @@ textarea.form-input {
     animation: none;
   }
 }
+
+/* Tools: a tile lights up on hover (colour only here; the lift lives in motion.css). */
+.tool-tile {
+  transition:
+    border-color 0.25s,
+    background-color 0.25s;
+}
+.tool-tile:hover {
+  border-color: var(--accent);
+}
+.tool-tile:hover .tool-icon,
+.tool-tile:hover .tool-name {
+  color: var(--text);
+}
+.tool-icon,
+.tool-name {
+  transition: color 0.25s;
+}
