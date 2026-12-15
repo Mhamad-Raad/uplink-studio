@@ -13,7 +13,7 @@ function subscribe(cb: () => void) {
   return () => window.removeEventListener(EVENT, cb);
 }
 
-/** Visible pause button: stops every moving part (WCAG 2.2.2). Hidden with reduced motion, where nothing moves. */
+/** Pause button in the footer: stops every moving part (WCAG 2.2.2). Hidden with reduced motion, where nothing moves. */
 export function MotionPause({ label }: { label: string }) {
   const paused = useSyncExternalStore(subscribe, isMotionPaused, () => false);
 
@@ -33,19 +33,18 @@ export function MotionPause({ label }: { label: string }) {
       type="button"
       onClick={toggle}
       aria-pressed={paused}
-      aria-label={label}
-      title={label}
-      className="motion-only fixed end-4 bottom-4 z-30 grid size-11 place-items-center rounded-full border border-line-strong bg-[rgba(23,21,31,0.85)] text-text-2 backdrop-blur-md hover:text-text"
+      className="motion-only inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:text-text hover:underline"
     >
       {paused ? (
-        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+        <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true">
           <path d="M3 1.5v11l9-5.5z" fill="currentColor" />
         </svg>
       ) : (
-        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+        <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true">
           <path d="M3 1.5h3v11H3zM8 1.5h3v11H8z" fill="currentColor" />
         </svg>
       )}
+      {label}
     </button>
   );
 }
