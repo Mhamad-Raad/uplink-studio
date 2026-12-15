@@ -5,7 +5,6 @@ import { routing, dirOf, type Locale } from "@/i18n/routing";
 import { Navbar, type NavLabels } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SkipLink } from "@/components/layout/SkipLink";
-import { MotionPause } from "@/components/motion/MotionPause";
 import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
 import { motionHeadScript } from "@/components/motion/head-script";
 import { pageMetadata } from "@/lib/seo";
@@ -32,7 +31,6 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const locale = (await params).locale as Locale;
   const t = await getTranslations("Nav");
   const c = await getTranslations("Contact");
-  const common = await getTranslations("Common");
   const wa = await getTranslations("WhatsApp");
   const labels: NavLabels = {
     label: t("label"),
@@ -65,7 +63,6 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         {children}
         <Footer locale={locale} />
         <FloatingWhatsApp label={wa("label")} message={wa("float")} />
-        <MotionPause label={common("pauseMotion")} />
         <script dangerouslySetInnerHTML={{ __html: loopScript }} />
         <script dangerouslySetInnerHTML={{ __html: visitScript }} />
       </body>
