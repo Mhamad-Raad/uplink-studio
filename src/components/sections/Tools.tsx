@@ -23,9 +23,10 @@ function Tiles({
 }) {
   return (
     <ul className={`grid gap-3 ${cols}`}>
-      {group.tools.map((tool) => (
+      {group.tools.map((tool, i) => (
         <li
           key={tool.name}
+          style={{ "--t": i } as CSSProperties}
           className={`tool-tile flex gap-3 rounded-2xl border px-4 py-3.5 ${
             stacked ? "flex-col items-start" : "items-center phone:flex-col phone:items-start"
           } ${dark ? "border-[rgba(245,242,255,0.18)] bg-bg/35" : "border-line bg-bg"}`}
