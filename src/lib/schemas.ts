@@ -66,6 +66,14 @@ export const Service = z.object({
 });
 export type Service = z.infer<typeof Service>;
 
+export const FaqItem = z.object({
+  q: L10n,
+  a: L10n,
+  /** Optional link inside the site, e.g. "/work/more" (the locale is added). */
+  link: z.object({ label: L10n, path: z.string().startsWith("/") }).optional(),
+});
+export type FaqItem = z.infer<typeof FaqItem>;
+
 export const MoreProject = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   title: L10n,

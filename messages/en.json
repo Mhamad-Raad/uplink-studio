@@ -76,6 +76,15 @@
     "servers": "Servers & hosting",
     "ai": "AI we build with"
   },
+  "Faq": {
+    "label": "FAQ",
+    "title1": "Got questions?",
+    "title2": "Here are the answers.",
+    "lead": "The things people ask us most, before they message.",
+    "askTitle": "Didn't find your question?",
+    "askText": "Ask us on WhatsApp, in your language.",
+    "askMessage": "Hi, I have a question:"
+  },
   "Contact": {
     "title1": "Got a problem?",
     "title2": "We'll build the fix.",

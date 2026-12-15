@@ -577,3 +577,20 @@ textarea.form-input {
 .tool-name {
   transition: color 0.25s;
 }
+
+/* FAQ: native details, styled. */
+.faq-item > summary {
+  list-style: none;
+}
+.faq-item > summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item[open] {
+  border-color: rgb(167 139 250 / 0.45);
+  background: radial-gradient(90% 120% at 100% 0%, rgb(109 40 217 / 0.16), transparent 60%), var(--surface);
+}
+.faq-item[open] .faq-plus {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
