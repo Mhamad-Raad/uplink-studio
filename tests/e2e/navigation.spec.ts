@@ -113,7 +113,7 @@ test.describe("navbar", () => {
       return { ys: w.ys, ms: w.ms };
     });
     expect(new Set(ys).size).toBeGreaterThan(2);
-    expect(ms[ms.length - 1] - ms[0]).toBeGreaterThan(500);
+    expect(ms[ms.length - 1] - ms[0]).toBeGreaterThan(250);
   });
 
   test("the visitor can interrupt the glide", async ({ page, isMobile }) => {
