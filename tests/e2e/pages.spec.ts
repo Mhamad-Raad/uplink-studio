@@ -26,7 +26,7 @@ test("work cards link to their case study", async ({ page }) => {
   // No smooth scrolling here, so the card is not moving when it is clicked.
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/en");
-  await page.locator('a[href="/en/work/restaurant-order-system"]').click();
+  await page.locator('main a[href="/en/work/restaurant-order-system"]').click();
   await expect(page).toHaveURL(/\/en\/work\/restaurant-order-system$/);
   await expect(page.locator("main")).toContainText("How it works");
 });

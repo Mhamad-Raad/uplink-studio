@@ -121,7 +121,11 @@
   "Footer": {
     "rights": "© {year} Uplink Studio",
     "tagline": "سیستەمی خۆت، ئیشی ئاسانتر.",
-    "privacy": "پاراستنی زانیاری"
+    "privacy": "پاراستنی زانیاری",
+    "explore": "بەشەکان",
+    "projects": "پڕۆژەکان",
+    "contact": "پەیوەندی",
+    "top": "بۆ سەرەوە"
   },
   "Common": {
     "whatsapp": "واتسئاپ",

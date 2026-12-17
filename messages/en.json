@@ -121,7 +121,11 @@
   "Footer": {
     "rights": "© {year} Uplink Studio",
     "tagline": "We build it. We connect it.",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "explore": "Explore",
+    "projects": "Projects",
+    "contact": "Contact us",
+    "top": "Back to top"
   },
   "Common": {
     "whatsapp": "WhatsApp",

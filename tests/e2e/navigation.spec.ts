@@ -151,3 +151,29 @@ test.describe("navbar", () => {
     await expect(wa).toHaveAttribute("href", /^https:\/\/wa\.me\/964\d+\?text=/);
   });
 });
+
+test.describe("footer", () => {
+  test("links to every section, the projects and contact", async ({ page }) => {
+    await page.goto("/en/privacy");
+    const footer = page.locator("footer");
+    for (const id of ["solutions", "process", "work", "services", "faq", "contact"])
+      await expect(footer.locator(`a[href="/en#${id}"]`)).toBeVisible();
+    await expect(footer.locator('a[href^="/en/work/"]')).toHaveCount(5);
+    await footer.locator('a[href="/en#faq"]').click();
+    await expect(page).toHaveURL(/\/en#faq$/);
+    await expect(page.locator("#faq")).toBeInViewport();
+  });
+
+  test("floating WhatsApp button does not cover the last links", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "phones only");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const path of ["/ckb/privacy", "/en/privacy"]) {
+      await page.goto(path);
+      await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+      await page.waitForTimeout(300);
+      const float = (await page.locator('a[data-umami-event-source="float"]').boundingBox())!;
+      const top = (await page.locator('footer a[href="#top"]').boundingBox())!;
+      expect(top.y + top.height, path).toBeLessThanOrEqual(float.y);
+    }
+  });
+});

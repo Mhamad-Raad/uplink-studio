@@ -121,7 +121,11 @@
   "Footer": {
     "rights": "© {year} Uplink Studio",
     "tagline": "نبني لك نظامك، ونسهّل شغلك.",
-    "privacy": "الخصوصية"
+    "privacy": "الخصوصية",
+    "explore": "أقسام الموقع",
+    "projects": "المشاريع",
+    "contact": "تواصل معنا",
+    "top": "إلى الأعلى"
   },
   "Common": {
     "whatsapp": "واتساب",

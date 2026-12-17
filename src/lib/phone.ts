@@ -43,3 +43,6 @@ export function normalizePhone(input: string): string | null {
 export function waNumber(e164: string): string {
   return e164.replace(/\D/g, "");
 }
+
+/** Shows +9647501234567 as +964 750 123 4567. */
+export const prettyPhone = (e164: string) => e164.replace(/^\+964(\d{3})(\d{3})(\d{4})$/, "+964 $1 $2 $3");
