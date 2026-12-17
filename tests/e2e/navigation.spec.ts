@@ -91,29 +91,25 @@ test.describe("navbar", () => {
     await expect(nav.getByRole("link")).toHaveCount(4);
   });
 
-  test("section links scroll smoothly and land on the section", async ({ page, isMobile }) => {
+  test("section links start slow, speed up and land on the section", async ({ page, isMobile }) => {
+    // A controlled clock: slow CI machines draw too few frames to see the glide in real time.
+    await page.clock.install();
     await page.goto("/ckb");
     if (isMobile) await page.getByRole("button", { name: "کردنەوەی لیست" }).click();
-    await page.evaluate(() => {
-      const w = window as unknown as { ys: number[]; ms: number[] };
-      w.ys = [];
-      w.ms = [];
-      addEventListener("scroll", () => {
-        w.ys.push(Math.round(scrollY));
-        w.ms.push(performance.now());
-      });
-    });
+    await page.clock.pauseAt(Date.now() + 60_000);
+    const y = () => page.evaluate(() => scrollY);
+    const start = await y();
     await page.locator('header a[href="/ckb#process"]:visible').click();
-    // The address changes only once the glide has arrived.
-    await expect(page).toHaveURL(/#process$/, { timeout: 8000 });
+    await page.clock.runFor(200);
+    const early = await y();
+    await page.clock.runFor(200);
+    const middle = await y();
+    expect(early).toBeGreaterThan(start);
+    expect(middle - early).toBeGreaterThan(2 * (early - start));
+    await page.clock.runFor(600);
+    await expect(page).toHaveURL(/#process$/);
     const top = await page.locator("#process").evaluate((el) => Math.round(el.getBoundingClientRect().top));
     expect(Math.abs(top - 110)).toBeLessThanOrEqual(2);
-    const { ys, ms } = await page.evaluate(() => {
-      const w = window as unknown as { ys: number[]; ms: number[] };
-      return { ys: w.ys, ms: w.ms };
-    });
-    expect(new Set(ys).size).toBeGreaterThan(2);
-    expect(ms[ms.length - 1] - ms[0]).toBeGreaterThan(250);
   });
 
   test("the visitor can interrupt the glide", async ({ page, isMobile }) => {
