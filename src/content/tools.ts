@@ -5,37 +5,37 @@ export const toolGroups: ToolGroup[] = [
   {
     id: "software",
     tools: [
-      { name: "React", icon: "react", use: { ckb: "ماڵپەڕ", ar: "مواقع", en: "Websites" } },
+      { name: "React", icon: "react", use: "Websites" },
       {
         name: "Next.js",
         icon: "nextjs",
-        use: { ckb: "ماڵپەڕی خێرا", ar: "مواقع سريعة", en: "Fast websites" },
+        use: "Fast websites",
       },
       {
         name: "TypeScript",
         icon: "typescript",
-        use: { ckb: "کۆدی سەلامەتتر", ar: "كود أكثر أماناً", en: "Safer code" },
+        use: "Safer code",
       },
-      { name: "Node.js", icon: "nodejs", use: { ckb: "سێرڤەر", ar: "خوادم", en: "Servers" } },
+      { name: "Node.js", icon: "nodejs", use: "Servers" },
       {
         name: "NestJS",
         icon: "nestjs",
-        use: { ckb: "سیستەمی کار", ar: "أنظمة الأعمال", en: "Business systems" },
+        use: "Business systems",
       },
       {
         name: "PostgreSQL",
         icon: "postgresql",
-        use: { ckb: "داتابەیس", ar: "قواعد البيانات", en: "Databases" },
+        use: "Databases",
       },
       {
         name: "Flutter",
         icon: "flutter",
-        use: { ckb: "ئەپی مۆبایل", ar: "تطبيقات الهاتف", en: "Phone apps" },
+        use: "Phone apps",
       },
       {
         name: "Laravel",
         icon: "laravel",
-        use: { ckb: "فرۆشگای ئۆنلاین", ar: "متاجر إلكترونية", en: "Online shops" },
+        use: "Online shops",
       },
     ],
   },
@@ -45,25 +45,29 @@ export const toolGroups: ToolGroup[] = [
       {
         name: "Cloudflare",
         icon: "cloudflare",
-        use: { ckb: "خێرا و پارێزراو", ar: "سريع وآمن", en: "Fast and safe" },
+        use: "Fast and safe",
       },
-      { name: "Vercel", icon: "vercel", use: { ckb: "هۆستینگ", ar: "استضافة", en: "Hosting" } },
-      { name: "Linux", icon: "linux", use: { ckb: "سێرڤەر", ar: "خوادم", en: "Servers" } },
+      { name: "Vercel", icon: "vercel", use: "Hosting" },
+      { name: "Linux", icon: "linux", use: "Servers" },
     ],
   },
   {
     id: "ai",
     tools: [
-      { name: "Claude", icon: "claude", use: { ckb: "نووسینی کۆد", ar: "كتابة الكود", en: "Writing code" } },
+      {
+        name: "Claude",
+        icon: "claude",
+        use: "Writing code",
+      },
       {
         name: "ChatGPT",
         icon: "chatgpt",
-        use: { ckb: "بیرۆکە و دەق", ar: "أفكار ونصوص", en: "Ideas and text" },
+        use: "Ideas and text",
       },
       {
         name: "Gemini",
         icon: "gemini",
-        use: { ckb: "گەڕان و وێنە", ar: "بحث وصور", en: "Search and images" },
+        use: "Search and images",
       },
     ],
   },

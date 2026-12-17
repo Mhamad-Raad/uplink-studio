@@ -91,9 +91,85 @@ test.describe("navbar", () => {
     await expect(nav.getByRole("link")).toHaveCount(4);
   });
 
+  test("section links start slow, speed up and land on the section", async ({ page, isMobile }) => {
+    // A controlled clock: slow CI machines draw too few frames to see the glide in real time.
+    await page.clock.install();
+    await page.goto("/ckb");
+    if (isMobile) await page.getByRole("button", { name: "کردنەوەی لیست" }).click();
+    await page.clock.pauseAt(Date.now() + 60_000);
+    const y = () => page.evaluate(() => scrollY);
+    const start = await y();
+    await page.locator('header a[href="/ckb#process"]:visible').click();
+    await page.clock.runFor(200);
+    const early = await y();
+    await page.clock.runFor(200);
+    const middle = await y();
+    expect(early).toBeGreaterThan(start);
+    expect(middle - early).toBeGreaterThan(2 * (early - start));
+    await page.clock.runFor(600);
+    await expect(page).toHaveURL(/#process$/);
+    const top = await page.locator("#process").evaluate((el) => Math.round(el.getBoundingClientRect().top));
+    expect(Math.abs(top - 110)).toBeLessThanOrEqual(2);
+  });
+
+  test("the visitor can interrupt the glide", async ({ page, isMobile }) => {
+    test.skip(!!isMobile, "mouse wheel");
+    await page.goto("/en");
+    // Interrupt from inside the page, as soon as the glide is moving, so slow machines can't miss it.
+    await page.evaluate(
+      () =>
+        new Promise<void>((done) => {
+          const onScroll = () => {
+            if (scrollY < 50) return;
+            removeEventListener("scroll", onScroll);
+            dispatchEvent(new WheelEvent("wheel"));
+            done();
+          };
+          addEventListener("scroll", onScroll);
+          document.querySelector<HTMLAnchorElement>('header a[href="/en#services"]')!.click();
+        }),
+    );
+    await page.waitForTimeout(1500);
+    const top = await page.locator("#services").evaluate((el) => el.getBoundingClientRect().top);
+    expect(top).toBeGreaterThan(500);
+  });
+
+  test("with reduced motion, section links go straight there", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/en");
+    const behavior = await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior);
+    expect(behavior).toBe("auto");
+  });
+
   test("WhatsApp and call links point at the right places", async ({ page }) => {
     await page.goto("/ckb");
     const wa = page.locator('a[data-umami-event="whatsapp_click"]').first();
     await expect(wa).toHaveAttribute("href", /^https:\/\/wa\.me\/964\d+\?text=/);
+  });
+});
+
+test.describe("footer", () => {
+  test("links to every section, the projects and contact", async ({ page }) => {
+    await page.goto("/en/privacy");
+    const footer = page.locator("footer");
+    for (const id of ["solutions", "process", "work", "services", "faq", "contact"])
+      await expect(footer.locator(`a[href="/en#${id}"]`)).toBeVisible();
+    await expect(footer.locator('a[href^="/en/work/"]')).toHaveCount(5);
+    await footer.locator('a[href="/en#faq"]').click();
+    await expect(page).toHaveURL(/\/en#faq$/);
+    await expect(page.locator("#faq")).toBeInViewport();
+  });
+
+  test("floating WhatsApp button does not cover the last links", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "phones only");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const path of ["/ckb/privacy", "/en/privacy"]) {
+      await page.goto(path);
+      await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+      await page.waitForTimeout(300);
+      const float = (await page.locator('a[data-umami-event-source="float"]').boundingBox())!;
+      const top = (await page.locator('footer a[href="#top"]').boundingBox())!;
+      expect(top.y + top.height, path).toBeLessThanOrEqual(float.y);
+    }
   });
 });

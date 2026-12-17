@@ -34,7 +34,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         <Quotes locale={locale} />
         <Facts locale={locale} />
         <Services locale={locale} />
-        <Tools locale={locale} />
+        <Tools />
         <Faq locale={locale} />
         <BigWordmark />
         <Contact locale={locale} />

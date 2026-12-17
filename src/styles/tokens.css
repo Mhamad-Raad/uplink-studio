@@ -34,6 +34,7 @@
 :root:lang(ckb),
 :root:lang(ar) {
   --font-body: var(--font-vazirmatn), ui-sans-serif, system-ui, sans-serif;
-  --font-label: var(--font-jetbrains), var(--font-vazirmatn), ui-monospace, monospace;
+  /* Vazirmatn first: the mono font's built-in fallback would draw Arabic script in a system font. */
+  --font-label: var(--font-vazirmatn), ui-sans-serif, system-ui, sans-serif;
   --leading-body: 1.7;
 }

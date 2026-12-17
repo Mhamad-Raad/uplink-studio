@@ -79,10 +79,11 @@ export async function Hero({ locale }: { locale: Locale }) {
               {site.heroTags.map((tag, i) => (
                 <span
                   key={i}
-                  dir="auto"
                   className={`float absolute rounded-full border border-line-strong bg-[rgba(23,21,31,0.92)] px-3.5 py-2 ${tagPos[i]} ${tagFloat[i]}`}
                 >
-                  <span className={tagColor[tag.color]}>●</span> {pick(tag.label, locale)}
+                  <bdi>
+                    <span className={tagColor[tag.color]}>●</span> {pick(tag.label, locale)}
+                  </bdi>
                 </span>
               ))}
             </div>

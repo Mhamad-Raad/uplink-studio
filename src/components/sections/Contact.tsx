@@ -2,11 +2,9 @@ import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { site } from "@/content/site";
 import { pick } from "@/lib/l10n";
+import { prettyPhone } from "@/lib/phone";
 import { CallButton, WhatsAppButton } from "@/components/ui/ContactButtons";
 import { ContactForm } from "./ContactForm";
-
-/** Shows +9647501234567 as +964 750 123 4567. */
-const prettyPhone = (e164: string) => e164.replace(/^\+964(\d{3})(\d{3})(\d{4})$/, "+964 $1 $2 $3");
 
 export async function Contact({ locale }: { locale: Locale }) {
   const t = await getTranslations("Contact");

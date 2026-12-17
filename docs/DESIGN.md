@@ -176,7 +176,7 @@ Three large accent numbers:
   - the contact form (fields in `docs/PLAN.md` §7)
 
 ### Footer
-"© 2026 Uplink Studio" · "We build it. We connect it."
+Rounded panel (owner request, 2026-12-17): large logo, tagline and cities; links to every section, the projects and contact details; logo squares breaking apart in the top corner. Bottom row: "© 2026 Uplink Studio", privacy, back to top.
 
 ## Motion summary
 

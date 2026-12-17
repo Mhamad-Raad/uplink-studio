@@ -33,7 +33,9 @@ export async function Services({ locale }: { locale: Locale }) {
                       {s.n}
                     </span>
                     <div>
-                      <h4 className="text-[26px] leading-tight font-bold">{pick(s.title, locale)}</h4>
+                      <h4 className="text-[26px] leading-tight font-bold">
+                        <bdi lang="en">{pick(s.title, locale)}</bdi>
+                      </h4>
                       <p className="mt-1.5 text-[17px] text-text-3">{pick(s.text, locale)}</p>
                     </div>
                   </li>

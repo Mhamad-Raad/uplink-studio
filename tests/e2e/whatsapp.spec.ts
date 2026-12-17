@@ -11,7 +11,7 @@ test.describe("WhatsApp and call buttons", () => {
     expect(text(await contact.getAttribute("href"))).toContain("talk about my business");
     await page.goto("/ar");
     expect(text(await page.locator('a[data-umami-event-source="hero"]').getAttribute("href"))).toContain(
-      "اطّلعت على موقعكم",
+      "شفت موقعكم",
     );
   });
 

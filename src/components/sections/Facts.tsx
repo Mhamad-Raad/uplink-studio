@@ -10,7 +10,7 @@ export function Facts({ locale }: { locale: Locale }) {
       <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-6">
         {facts.map((f, i) => (
           <li
-            key={f.n}
+            key={f.title.en}
             data-reveal=""
             style={{ "--i": i } as CSSProperties}
             className="border-t-2 border-line py-8"

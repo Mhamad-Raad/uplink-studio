@@ -194,7 +194,7 @@ export function Navbar({ locale, labels }: { locale: Locale; labels: NavLabels }
         >
           <span className="scroll-progress" />
         </span>
-        <a href={home} className="flex min-h-11 items-center gap-3 no-underline">
+        <a href={`${home}#top`} className="flex min-h-11 items-center gap-3 no-underline">
           <LogoMark />
           <span
             dir="ltr"

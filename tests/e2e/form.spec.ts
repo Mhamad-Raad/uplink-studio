@@ -54,6 +54,24 @@ test.describe("contact form", () => {
     expect(decodeURIComponent(href!.split("text=")[1])).toBe("Hi, I'm Karwan. We need a stock system.");
   });
 
+  test("picking another city opens a box to type it", async ({ page }) => {
+    await stubTurnstile(page);
+    let body: Record<string, string> = {};
+    await page.route("**/api/contact", async (route) => {
+      body = route.request().postDataJSON();
+      await route.fulfill({ json: { ok: true } });
+    });
+    await page.goto("/ckb");
+    const form = await fill(page);
+    await expect(form.locator("[name=cityOther]")).toHaveCount(0);
+    await form.locator("label:has(input[name=city][value=other])").click();
+    await form.locator("[name=cityOther]").fill("دهۆک");
+    await form.locator("[name=email]").fill("karwan@example.com");
+    await form.getByRole("button", { name: "ناردن" }).click();
+    await expect(page.getByRole("status")).toBeVisible();
+    expect(body).toMatchObject({ city: "other", cityOther: "دهۆک", email: "karwan@example.com" });
+  });
+
   test("a wrong phone number is caught before sending", async ({ page }) => {
     await stubTurnstile(page);
     let posted = false;

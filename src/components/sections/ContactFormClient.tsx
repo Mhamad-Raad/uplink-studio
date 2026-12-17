@@ -12,6 +12,7 @@ export type FormLabels = Record<
   | "name"
   | "phone"
   | "phoneHint"
+  | "email"
   | "business"
   | "choose"
   | "need"
@@ -19,6 +20,7 @@ export type FormLabels = Record<
   | "city"
   | "optional"
   | "cityOther"
+  | "cityWhich"
   | "submit"
   | "sending"
   | "sentTitle"
@@ -68,11 +70,15 @@ function Chips({
   legend,
   options,
   required,
+  onPick,
+  children,
 }: {
   name: string;
   legend: ReactNode;
   options: Option[];
   required?: boolean;
+  onPick?: (value: string) => void;
+  children?: ReactNode;
 }) {
   return (
     <fieldset className="form-field">
@@ -80,12 +86,20 @@ function Chips({
       <div className="mt-3 flex flex-wrap gap-2">
         {options.map((o) => (
           <label key={o.value} className="form-chip">
-            <input type="radio" name={name} value={o.value} required={required} className="sr-only" />
+            <input
+              type="radio"
+              name={name}
+              value={o.value}
+              required={required}
+              onChange={onPick && (() => onPick(o.value))}
+              className="sr-only"
+            />
             <span aria-hidden="true" className="form-chip-dot" />
             {o.label}
           </label>
         ))}
       </div>
+      {children}
     </fieldset>
   );
 }
@@ -110,6 +124,7 @@ export function ContactFormClient({
   const [status, setStatus] = useState<Status>("idle");
   const [fallback, setFallback] = useState("");
   const [needLen, setNeedLen] = useState(0);
+  const [city, setCity] = useState("");
   const form = useRef<HTMLFormElement>(null);
   const widget = useRef<HTMLDivElement>(null);
   const token = useRef<{ value: string; wait?: (v: string) => void }>({ value: "" });
@@ -233,19 +248,46 @@ export function ContactFormClient({
             className="form-input text-start"
           />
         </label>
+        <label className="form-field phone:col-span-2">
+          <Label n="03">
+            {t.email} <span className="form-optional">({t.optional})</span>
+          </Label>
+          <input
+            name="email"
+            type="email"
+            inputMode="email"
+            dir="ltr"
+            maxLength={120}
+            autoComplete="email"
+            placeholder="name@example.com"
+            className="form-input text-start"
+          />
+        </label>
       </div>
-      <Chips name="business" required legend={<Label n="03">{t.business}</Label>} options={businesses} />
+      <Chips name="business" required legend={<Label n="04">{t.business}</Label>} options={businesses} />
       <Chips
         name="city"
         legend={
-          <Label n="04">
+          <Label n="05">
             {t.city} <span className="form-optional">({t.optional})</span>
           </Label>
         }
         options={cities}
-      />
+        onPick={setCity}
+      >
+        {city === "other" && (
+          <input
+            name="cityOther"
+            maxLength={60}
+            autoComplete="address-level2"
+            aria-label={t.cityWhich}
+            placeholder={t.cityWhich}
+            className="form-input"
+          />
+        )}
+      </Chips>
       <label className="form-field">
-        <Label n="05">{t.need}</Label>
+        <Label n="06">{t.need}</Label>
         <span className="form-area">
           <textarea
             name="need"

@@ -1,7 +1,7 @@
 {
   "Meta": {
     "title": "Uplink Studio · Systems, networks and cameras for your business",
-    "description": "Tailored business systems, websites, networks and cameras for companies in Slemani. In Kurdish, Arabic and English."
+    "description": "Tailored business systems, websites, networks and cameras for companies in Slemani, Erbil and Baghdad. In Kurdish, Arabic and English."
   },
   "Nav": {
     "label": "Main",
@@ -103,13 +103,15 @@
     "name": "Name",
     "phone": "Phone / WhatsApp",
     "phoneHint": "0750 123 4567",
+    "email": "Email",
     "business": "Type of business",
     "choose": "Choose",
     "need": "What do you need?",
     "needHint": "Keep it short, up to 500 characters.",
     "city": "City",
     "optional": "optional",
-    "cityOther": "Other",
+    "cityOther": "Another city",
+    "cityWhich": "Type your city",
     "submit": "Send",
     "sending": "Sending…",
     "sentTitle": "Your message arrived.",
@@ -124,7 +126,11 @@
   "Footer": {
     "rights": "© {year} Uplink Studio",
     "tagline": "We build it. We connect it.",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "explore": "Explore",
+    "projects": "Projects",
+    "contact": "Contact us",
+    "top": "Back to top"
   },
   "Common": {
     "whatsapp": "WhatsApp",
