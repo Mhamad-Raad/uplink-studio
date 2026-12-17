@@ -66,9 +66,10 @@ test.describe("contact form", () => {
     await expect(form.locator("[name=cityOther]")).toHaveCount(0);
     await form.locator("label:has(input[name=city][value=other])").click();
     await form.locator("[name=cityOther]").fill("دهۆک");
+    await form.locator("[name=email]").fill("karwan@example.com");
     await form.getByRole("button", { name: "ناردن" }).click();
     await expect(page.getByRole("status")).toBeVisible();
-    expect(body).toMatchObject({ city: "other", cityOther: "دهۆک" });
+    expect(body).toMatchObject({ city: "other", cityOther: "دهۆک", email: "karwan@example.com" });
   });
 
   test("a wrong phone number is caught before sending", async ({ page }) => {

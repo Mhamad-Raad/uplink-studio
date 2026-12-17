@@ -147,7 +147,7 @@ export const industries: Industry[] = [
   },
   {
     id: "other",
-    label: { ckb: "شتێکی تر", ar: "شيء آخر", en: "Something else" },
+    label: { ckb: "بزنسی تر", ar: "شيء آخر", en: "Something else" },
     problem: {
       ckb: "پێمان بڵێ ئێستا چۆن ئیش دەکەیت، ئێمە سیستەمەکە بەو شێوەیە دروست دەکەین.",
       ar: "قل لنا كيف تشتغل اليوم، ونبني النظام على طريقتك.",

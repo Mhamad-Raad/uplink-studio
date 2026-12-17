@@ -159,6 +159,22 @@ describe("POST /api/contact", () => {
     expect(JSON.parse(email.init!.body as string).text).toContain("City: Duhok");
   });
 
+  it("email is optional, and becomes the reply address only when valid", async () => {
+    const sent = async (email?: string) => {
+      calls = [];
+      expect((await handleContact(post({ ...good, email }), env)).status).toBe(200);
+      return JSON.parse(calls.find((c) => c.url.includes("resend"))!.init!.body as string);
+    };
+    const ok = await sent("karwan@example.com");
+    expect(ok.reply_to).toBe("karwan@example.com");
+    expect(ok.text).toContain("Email: karwan@example.com");
+    const typo = await sent("karwan@example");
+    expect(typo.reply_to).toBeUndefined();
+    expect(typo.text).toContain("Email: karwan@example");
+    expect((await sent("")).text).toContain("Email: -");
+    expect((await sent()).reply_to).toBeUndefined();
+  });
+
   it("accepts Baghdad", async () => {
     expect((await handleContact(post({ ...good, city: "baghdad" }), env)).status).toBe(200);
   });

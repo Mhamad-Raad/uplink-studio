@@ -87,7 +87,7 @@ export const projects: Project[] = [
     kind: "software",
     headlineNumber: { ckb: "Live", ar: "Live", en: "Live" },
     summary: {
-      ckb: "هەر شتێک بگۆڕێت، یەکسەر لای گارسۆن، مەتبەخ و کاشێر دیارە. ئێستا لە دوو ڕێستۆرانت کار دەکات.",
+      ckb: "هەر گۆڕانکارییەک بکرێت، یەکسەر لای گارسۆن، مەتبەخ و کاشێر دیارە. ئێستا لە دوو ڕێستۆرانت کار دەکات.",
       ar: "أي تغيير في الطلبات أو المطبخ أو الطاولات يظهر فوراً عند الجميع. يعمل الآن في مطعمين.",
       en: "Orders, kitchen and tables update the second anything changes. Running in two restaurants.",
     },

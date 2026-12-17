@@ -98,6 +98,7 @@
     "name": "Name",
     "phone": "Phone / WhatsApp",
     "phoneHint": "0750 123 4567",
+    "email": "Email",
     "business": "Type of business",
     "choose": "Choose",
     "need": "What do you need?",

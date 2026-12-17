@@ -31,6 +31,8 @@ const Lead = z.object({
     .transform(
       (v, ctx) => normalizePhone(v) ?? (ctx.addIssue({ code: "custom", message: "phone" }), z.NEVER),
     ),
+  /** Optional. Kept as typed even if it looks wrong: a typo must never lose the lead. */
+  email: z.string().trim().max(120).optional().default(""),
   business: IndustryId,
   need: z.string().trim().min(1).max(500),
   city: z.enum(["slemani", "erbil", "baghdad", "other", ""]).optional().default(""),
@@ -97,6 +99,7 @@ export function leadText(lead: Lead): string {
     `Name: ${lead.name}`,
     `Phone: ${lead.phone}`,
     `WhatsApp: https://wa.me/${lead.phone.slice(1)}`,
+    `Email: ${lead.email || "-"}`,
     `Business: ${businessLabel[lead.business]}`,
     `City: ${(lead.city === "other" && lead.cityOther) || lead.city || "-"}`,
     ``,
@@ -112,6 +115,8 @@ async function sendEmail(lead: Lead, env: Env) {
     body: JSON.stringify({
       from: env.CONTACT_FROM_EMAIL || "Uplink Studio <onboarding@resend.dev>",
       to: [env.CONTACT_TO_EMAIL],
+      // "Reply" in the inbox answers the visitor. Only with a valid address, or Resend rejects the email.
+      ...(z.email().safeParse(lead.email).success ? { reply_to: lead.email } : {}),
       subject: `New lead: ${lead.name} (${businessLabel[lead.business]})`,
       text: leadText(lead),
     }),

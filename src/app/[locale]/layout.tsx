@@ -9,6 +9,7 @@ import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
 import { motionHeadScript } from "@/components/motion/head-script";
 import { pageMetadata } from "@/lib/seo";
 import { loopScript } from "@/components/motion/loop-script";
+import { scrollScript } from "@/components/motion/scroll-script";
 import { visitScript } from "@/components/motion/visit-script";
 import { fontVariables } from "../fonts";
 import "../globals.css";
@@ -64,6 +65,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <Footer locale={locale} />
         <FloatingWhatsApp label={wa("label")} message={wa("float")} />
         <script dangerouslySetInnerHTML={{ __html: loopScript }} />
+        <script dangerouslySetInnerHTML={{ __html: scrollScript }} />
         <script dangerouslySetInnerHTML={{ __html: visitScript }} />
       </body>
     </html>

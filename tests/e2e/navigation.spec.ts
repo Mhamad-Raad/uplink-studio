@@ -95,17 +95,36 @@ test.describe("navbar", () => {
     await page.goto("/ckb");
     if (isMobile) await page.getByRole("button", { name: "کردنەوەی لیست" }).click();
     await page.evaluate(() => {
-      const w = window as unknown as { ys: number[] };
+      const w = window as unknown as { ys: number[]; ms: number[] };
       w.ys = [];
-      addEventListener("scroll", () => w.ys.push(Math.round(scrollY)));
+      w.ms = [];
+      addEventListener("scroll", () => {
+        w.ys.push(Math.round(scrollY));
+        w.ms.push(performance.now());
+      });
     });
     await page.locator('header a[href="/ckb#process"]:visible').click();
-    const top = () => page.locator("#process").evaluate((el) => Math.round(el.getBoundingClientRect().top));
-    await expect.poll(top, { timeout: 8000 }).toBeLessThan(140);
-    expect(await top()).toBeGreaterThan(60);
-    // A jump lands on one position; a glide passes through several (slow machines see fewer).
-    const ys = await page.evaluate(() => (window as unknown as { ys: number[] }).ys);
+    // The address changes only once the glide has arrived.
+    await expect(page).toHaveURL(/#process$/, { timeout: 8000 });
+    const top = await page.locator("#process").evaluate((el) => Math.round(el.getBoundingClientRect().top));
+    expect(Math.abs(top - 110)).toBeLessThanOrEqual(2);
+    const { ys, ms } = await page.evaluate(() => {
+      const w = window as unknown as { ys: number[]; ms: number[] };
+      return { ys: w.ys, ms: w.ms };
+    });
     expect(new Set(ys).size).toBeGreaterThan(2);
+    expect(ms[ms.length - 1] - ms[0]).toBeGreaterThan(900);
+  });
+
+  test("the visitor can interrupt the glide", async ({ page, isMobile }) => {
+    test.skip(!!isMobile, "mouse wheel");
+    await page.goto("/en");
+    await page.locator('header a[href="/en#services"]:visible').click();
+    await page.waitForTimeout(400);
+    await page.mouse.wheel(0, -50);
+    await page.waitForTimeout(2500);
+    const top = await page.locator("#services").evaluate((el) => el.getBoundingClientRect().top);
+    expect(top).toBeGreaterThan(500);
   });
 
   test("with reduced motion, section links go straight there", async ({ page }) => {

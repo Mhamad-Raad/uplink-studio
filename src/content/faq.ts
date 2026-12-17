@@ -5,7 +5,7 @@ export const faq: FaqItem[] = [
   {
     q: { ckb: "بە چەند دەبێت؟", ar: "كم يكلف؟", en: "How much does it cost?" },
     a: {
-      ckb: "بەپێی ئەوەیە چیت پێویستە. سەرەتا لە ئیشەکەت تێدەگەین، ئینجا پێش ئەوەی دەست پێ بکەین یەک نرخی ڕوونت پێ دەڵێین. بۆ ئەوەی دواتر شتێکی لەناکاو نەبێت.",
+      ckb: "بەپێی ئەوەیە چیت پێویستە. سەرەتا لە ئیشەکەت تێدەگەین، ئینجا پێش ئەوەی دەست پێ بکەین یەک نرخی ڕوونت پێ دەڵێین. دواتر هیچی شاراوە نابێت.",
       ar: "حسب ما يحتاجه شغلك. نفهم أولاً كيف تشتغل، وبعدها نعطيك سعراً واحداً واضحاً قبل أن نبدأ. بلا مفاجآت بعدين.",
       en: "It depends on what your business needs. We first listen to how you work, then give you one clear price before anything starts. No surprises later.",
     },

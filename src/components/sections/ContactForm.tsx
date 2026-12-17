@@ -13,6 +13,7 @@ export async function ContactForm({ locale }: { locale: Locale }) {
     "name",
     "phone",
     "phoneHint",
+    "email",
     "business",
     "choose",
     "need",

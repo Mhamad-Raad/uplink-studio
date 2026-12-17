@@ -219,6 +219,7 @@ The hero must be readable at first paint, with no JavaScript.
 | --- | --- | --- |
 | Name | Yes | |
 | Phone / WhatsApp | Yes | `dir="ltr"`, `inputmode="tel"`; converts ٠–٩/۰–۹, spaces, dashes; accepts 07xx and +964 |
+| Email | No | `dir="ltr"`; becomes the reply address when valid; a typo never blocks the lead |
 | Business type | Yes | Same list as the picker |
 | What do you need? | Yes | Max 500 characters |
 | City | No | Slemani, Erbil, Baghdad, Another city (opens a text box) |

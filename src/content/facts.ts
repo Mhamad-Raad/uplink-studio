@@ -21,7 +21,7 @@ export const facts: Fact[] = [
   },
   {
     n: 1,
-    title: { ckb: "تیم بۆ هەموو شتێک", ar: "فريق لكل شيء", en: "Team for everything" },
+    title: { ckb: "تیم بۆ هەموو کارێک", ar: "فريق لكل شيء", en: "Team for everything" },
     text: {
       ckb: "Software · Network · Marketing",
       ar: "Software · Network · Marketing",

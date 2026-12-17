@@ -12,6 +12,7 @@ export type FormLabels = Record<
   | "name"
   | "phone"
   | "phoneHint"
+  | "email"
   | "business"
   | "choose"
   | "need"
@@ -247,12 +248,27 @@ export function ContactFormClient({
             className="form-input text-start"
           />
         </label>
+        <label className="form-field phone:col-span-2">
+          <Label n="03">
+            {t.email} <span className="form-optional">({t.optional})</span>
+          </Label>
+          <input
+            name="email"
+            type="email"
+            inputMode="email"
+            dir="ltr"
+            maxLength={120}
+            autoComplete="email"
+            placeholder="name@example.com"
+            className="form-input text-start"
+          />
+        </label>
       </div>
-      <Chips name="business" required legend={<Label n="03">{t.business}</Label>} options={businesses} />
+      <Chips name="business" required legend={<Label n="04">{t.business}</Label>} options={businesses} />
       <Chips
         name="city"
         legend={
-          <Label n="04">
+          <Label n="05">
             {t.city} <span className="form-optional">({t.optional})</span>
           </Label>
         }
@@ -271,7 +287,7 @@ export function ContactFormClient({
         )}
       </Chips>
       <label className="form-field">
-        <Label n="05">{t.need}</Label>
+        <Label n="06">{t.need}</Label>
         <span className="form-area">
           <textarea
             name="need"
