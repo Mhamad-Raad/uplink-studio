@@ -50,7 +50,7 @@ export async function Footer({ locale }: { locale: Locale }) {
   const featured = projects.filter((p) => p.featured).sort((a, b) => a.order - b.order);
 
   return (
-    <footer className="relative overflow-hidden rounded-t-panel border-t border-line bg-surface">
+    <footer className="spot relative overflow-hidden rounded-t-panel border-t border-line bg-surface">
       <div aria-hidden="true" className="absolute end-0 top-0 grid grid-cols-8 gap-1 phone:gap-1.5">
         {pixels.flat().map((p, i) => (
           <span key={i} className={`size-3.5 phone:size-6 ${pixelColor[p]}`} />
