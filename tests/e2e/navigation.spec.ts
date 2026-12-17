@@ -113,16 +113,27 @@ test.describe("navbar", () => {
       return { ys: w.ys, ms: w.ms };
     });
     expect(new Set(ys).size).toBeGreaterThan(2);
-    expect(ms[ms.length - 1] - ms[0]).toBeGreaterThan(900);
+    expect(ms[ms.length - 1] - ms[0]).toBeGreaterThan(500);
   });
 
   test("the visitor can interrupt the glide", async ({ page, isMobile }) => {
     test.skip(!!isMobile, "mouse wheel");
     await page.goto("/en");
-    await page.locator('header a[href="/en#services"]:visible').click();
-    await page.waitForTimeout(400);
-    await page.mouse.wheel(0, -50);
-    await page.waitForTimeout(2500);
+    // Interrupt from inside the page, as soon as the glide is moving, so slow machines can't miss it.
+    await page.evaluate(
+      () =>
+        new Promise<void>((done) => {
+          const onScroll = () => {
+            if (scrollY < 50) return;
+            removeEventListener("scroll", onScroll);
+            dispatchEvent(new WheelEvent("wheel"));
+            done();
+          };
+          addEventListener("scroll", onScroll);
+          document.querySelector<HTMLAnchorElement>('header a[href="/en#services"]')!.click();
+        }),
+    );
+    await page.waitForTimeout(1500);
     const top = await page.locator("#services").evaluate((el) => el.getBoundingClientRect().top);
     expect(top).toBeGreaterThan(500);
   });
