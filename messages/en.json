@@ -59,6 +59,11 @@
     "moreTitle": "And more, built the same way.",
     "moreLink": "See all projects"
   },
+  "Quotes": {
+    "label": "What clients say",
+    "title1": "In their",
+    "title2": "own words."
+  },
   "Services": {
     "title": "Everything, one team",
     "build": "We build it",

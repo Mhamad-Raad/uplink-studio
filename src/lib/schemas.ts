@@ -74,6 +74,10 @@ export const FaqItem = z.object({
 });
 export type FaqItem = z.infer<typeof FaqItem>;
 
+/** What a client told us, kept true to their words. No names until they give written permission. */
+export const Quote = z.object({ text: L10n, who: L10n });
+export type Quote = z.infer<typeof Quote>;
+
 export const MoreProject = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   title: L10n,
