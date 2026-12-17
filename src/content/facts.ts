@@ -11,16 +11,20 @@ export const facts: Fact[] = [
     },
   },
   {
-    n: 1,
-    title: { ckb: "شار", ar: "مدينة", en: "City" },
-    text: { ckb: "سلێمانی", ar: "السليمانية", en: "Slemani" },
+    n: 3,
+    title: { ckb: "شار", ar: "مدن", en: "Cities" },
+    text: {
+      ckb: "سلێمانی · هەولێر · بەغدا",
+      ar: "السليمانية · أربيل · بغداد",
+      en: "Slemani · Erbil · Baghdad",
+    },
   },
   {
     n: 1,
-    title: { ckb: "تیم بۆ هەموو شتێک", ar: "فريق واحد لكل شيء", en: "Team for everything" },
+    title: { ckb: "تیم بۆ هەموو شتێک", ar: "فريق لكل شيء", en: "Team for everything" },
     text: {
-      ckb: "سۆفتوێر · تۆڕ · مارکێتینگ",
-      ar: "برمجيات · شبكات · تسويق",
+      ckb: "Software · Network · Marketing",
+      ar: "Software · Network · Marketing",
       en: "Software · Network · Marketing",
     },
   },

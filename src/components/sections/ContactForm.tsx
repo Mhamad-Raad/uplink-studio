@@ -20,6 +20,7 @@ export async function ContactForm({ locale }: { locale: Locale }) {
     "city",
     "optional",
     "cityOther",
+    "cityWhich",
     "submit",
     "sending",
     "sentTitle",

@@ -57,9 +57,8 @@ export async function Work({ locale }: { locale: Locale }) {
               {p.headlineNumber && (
                 <p
                   className={`headline text-[clamp(72px,8vw,112px)] leading-none ${deep ? "" : "text-accent"}`}
-                  dir="auto"
                 >
-                  {pick(p.headlineNumber, locale)}
+                  <bdi>{pick(p.headlineNumber, locale)}</bdi>
                 </p>
               )}
               <h3 className="text-[32px] leading-[1.2] font-bold">{pick(p.client, locale)}</h3>

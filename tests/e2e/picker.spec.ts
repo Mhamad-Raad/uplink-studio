@@ -36,6 +36,6 @@ test("picker: first panel is in the HTML without JavaScript", async ({ browser }
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();
   await page.goto("/ckb");
-  await expect(page.getByRole("tabpanel")).toContainText("کۆگا");
+  await expect(page.getByRole("tabpanel")).toContainText("مەخزەن");
   await ctx.close();
 });

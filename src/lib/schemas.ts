@@ -92,8 +92,8 @@ export const ToolGroup = z.object({
       z.object({
         name: z.string(),
         icon: z.string(),
-        /** What we use it for, in a few words. */
-        use: L10n,
+        /** What we use it for, in a few words. English in every language (owner's choice). */
+        use: z.string().min(1),
       }),
     )
     .min(1),

@@ -62,4 +62,11 @@
   html {
     scroll-padding-top: 110px;
   }
+
+  /* Every in-page link glides to its section instead of jumping. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
 }

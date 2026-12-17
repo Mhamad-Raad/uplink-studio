@@ -91,6 +91,30 @@ test.describe("navbar", () => {
     await expect(nav.getByRole("link")).toHaveCount(4);
   });
 
+  test("section links scroll smoothly and land on the section", async ({ page, isMobile }) => {
+    await page.goto("/ckb");
+    if (isMobile) await page.getByRole("button", { name: "کردنەوەی لیست" }).click();
+    await page.evaluate(() => {
+      const w = window as unknown as { ys: number[] };
+      w.ys = [];
+      addEventListener("scroll", () => w.ys.push(Math.round(scrollY)));
+    });
+    await page.locator('header a[href="/ckb#process"]:visible').click();
+    const top = () => page.locator("#process").evaluate((el) => Math.round(el.getBoundingClientRect().top));
+    await expect.poll(top, { timeout: 8000 }).toBeLessThan(140);
+    expect(await top()).toBeGreaterThan(60);
+    // A jump lands on one position; a glide passes through several (slow machines see fewer).
+    const ys = await page.evaluate(() => (window as unknown as { ys: number[] }).ys);
+    expect(new Set(ys).size).toBeGreaterThan(2);
+  });
+
+  test("with reduced motion, section links go straight there", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/en");
+    const behavior = await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior);
+    expect(behavior).toBe("auto");
+  });
+
   test("WhatsApp and call links point at the right places", async ({ page }) => {
     await page.goto("/ckb");
     const wa = page.locator('a[data-umami-event="whatsapp_click"]').first();

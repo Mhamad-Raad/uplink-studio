@@ -6,7 +6,7 @@
 - **What we are:** a software and network engineering studio
 - **Tagline:** "We build it. We connect it."
 - **Founder:** Mhamad Raad, software engineer (web, mobile and desktop). GitHub: `Mhamad-Raad`.
-- **Where:** Sulaymaniyah (Slemani) and Erbil first, then the rest of Iraq.
+- **Where:** Sulaymaniyah (Slemani), Erbil and Baghdad, then the rest of Iraq.
 - **Languages:** Kurdish Sorani (first), Arabic, English.
 
 ## What we sell
@@ -27,7 +27,7 @@
 
 ## Who we sell to
 
-Small and medium businesses in Slemani and Erbil:
+Small and medium businesses in Slemani, Erbil and Baghdad:
 - factories and distributors
 - restaurants and cafés
 - clinics and pharmacies

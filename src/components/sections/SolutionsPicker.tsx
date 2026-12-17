@@ -105,7 +105,7 @@ export function SolutionsPicker({ items, labels }: { items: PickerItem[]; labels
                 className="flex items-center gap-3 rounded-chip bg-surface-2 p-4 text-[17px] font-medium"
               >
                 <span aria-hidden="true" className="size-2.5 shrink-0 bg-accent" />
-                {b}
+                <bdi>{b}</bdi>
               </li>
             ))}
           </ul>

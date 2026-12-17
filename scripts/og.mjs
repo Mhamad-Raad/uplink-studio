@@ -12,7 +12,11 @@ const server = spawn("node", ["scripts/serve.mjs"], {
 });
 await new Promise((r) => setTimeout(r, 1500));
 
-const tagline = { ckb: "سلێمانی · هەولێر", ar: "السليمانية · أربيل", en: "Slemani · Erbil" };
+const tagline = {
+  ckb: "سلێمانی · هەولێر · بەغدا",
+  ar: "السليمانية · أربيل · بغداد",
+  en: "Slemani · Erbil · Baghdad",
+};
 const browser = await chromium.launch();
 try {
   for (const locale of ["ckb", "ar", "en"]) {
@@ -41,7 +45,7 @@ try {
               <div style="font-family:var(--font-grotesk);font-size:56px;font-weight:700;letter-spacing:-.03em">Uplink <span style="color:#a78bfa">Studio</span></div>
             </div>
             <div style="font-size:64px;font-weight:700;line-height:1.25;max-width:1000px">${headline}</div>
-            <div style="font-family:var(--font-jetbrains),var(--font-vazirmatn);font-size:28px;color:#a9abb3">${place}</div>
+            <div style="font-family:var(--font-label);font-size:28px;color:#a9abb3">${place}</div>
           </div>`;
       },
       { headline, place: tagline[locale] },

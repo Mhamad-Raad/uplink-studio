@@ -1,21 +1,17 @@
 import type { CSSProperties } from "react";
 import { getTranslations } from "next-intl/server";
-import type { Locale } from "@/i18n/routing";
 import { toolGroups } from "@/content/tools";
 import { brandIcons, type BrandIcon } from "@/content/brand-icons";
 import type { ToolGroup } from "@/lib/schemas";
-import { pick } from "@/lib/l10n";
 
 /** The tiles of one group. Servers and AI become a compact one-column list on phones. */
 function Tiles({
   group,
-  locale,
   cols,
   stacked = false,
   dark = false,
 }: {
   group: ToolGroup;
-  locale: Locale;
   cols: string;
   /** Icon above the name at every width; otherwise only from 600 px (rows on phones). */
   stacked?: boolean;
@@ -43,13 +39,12 @@ function Tiles({
           </svg>
           <div className="min-w-0">
             <p
-              dir="ltr"
               className={`text-base leading-tight font-bold ${dark ? "text-[#f5f2ff]" : "tool-name text-text-2"}`}
             >
-              {tool.name}
+              <bdi lang="en">{tool.name}</bdi>
             </p>
             <p className={`mt-0.5 text-sm ${dark ? "text-[#e9e2ff]" : "text-text-3"}`}>
-              {pick(tool.use, locale)}
+              <bdi lang="en">{tool.use}</bdi>
             </p>
           </div>
         </li>
@@ -60,7 +55,7 @@ function Tiles({
 
 const group = (id: ToolGroup["id"]) => toolGroups.find((g) => g.id === id)!;
 
-export async function Tools({ locale }: { locale: Locale }) {
+export async function Tools() {
   const t = await getTranslations("Tools");
   const card =
     "spot flex flex-col gap-5 rounded-card border border-line bg-surface p-[clamp(20px,2.5vw,32px)]";
@@ -116,19 +111,14 @@ export async function Tools({ locale }: { locale: Locale }) {
 
           <section data-reveal="" style={{ "--i": 1 } as CSSProperties} className={`${card} nav:flex-1`}>
             <h3 className={h3}>{t("servers")}</h3>
-            <Tiles group={group("servers")} locale={locale} cols="grid-cols-1 phone:grid-cols-3" />
+            <Tiles group={group("servers")} cols="grid-cols-1 phone:grid-cols-3" />
           </section>
         </div>
 
         <div className="flex flex-col gap-4 nav:gap-6">
           <section data-reveal="" style={{ "--i": 2 } as CSSProperties} className={`${card} nav:flex-1`}>
             <h3 className={h3}>{t("software")}</h3>
-            <Tiles
-              group={group("software")}
-              locale={locale}
-              cols="grid-cols-2 min-[820px]:grid-cols-4"
-              stacked
-            />
+            <Tiles group={group("software")} cols="grid-cols-2 min-[820px]:grid-cols-4" stacked />
           </section>
 
           <section
@@ -142,7 +132,7 @@ export async function Tools({ locale }: { locale: Locale }) {
                 AI
               </span>
             </div>
-            <Tiles group={group("ai")} locale={locale} cols="grid-cols-1 phone:grid-cols-3" dark />
+            <Tiles group={group("ai")} cols="grid-cols-1 phone:grid-cols-3" dark />
           </section>
         </div>
       </div>

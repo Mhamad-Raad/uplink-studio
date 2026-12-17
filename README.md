@@ -1,6 +1,6 @@
 # Uplink Studio website
 
-Marketing site for Uplink Studio: tailored software, networks and cameras for businesses in Slemani and Erbil.
+Marketing site for Uplink Studio: tailored software, networks and cameras for businesses in Slemani, Erbil and Baghdad.
 
 Languages: Kurdish Sorani (`ckb`, default), Arabic (`ar`) and English (`en`). Static files on Cloudflare Pages.
 

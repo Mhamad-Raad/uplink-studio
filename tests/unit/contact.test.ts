@@ -151,4 +151,15 @@ describe("POST /api/contact", () => {
     expect(text).toContain("https://wa.me/9647501234567");
     expect(text).toContain("City: -");
   });
+
+  it("shows the city the visitor typed", async () => {
+    const res = await handleContact(post({ ...good, city: "other", cityOther: " Duhok " }), env);
+    expect(res.status).toBe(200);
+    const email = calls.find((c) => c.url.includes("resend"))!;
+    expect(JSON.parse(email.init!.body as string).text).toContain("City: Duhok");
+  });
+
+  it("accepts Baghdad", async () => {
+    expect((await handleContact(post({ ...good, city: "baghdad" }), env)).status).toBe(200);
+  });
 });

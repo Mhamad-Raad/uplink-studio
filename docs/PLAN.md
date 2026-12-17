@@ -221,7 +221,7 @@ The hero must be readable at first paint, with no JavaScript.
 | Phone / WhatsApp | Yes | `dir="ltr"`, `inputmode="tel"`; converts ٠–٩/۰–۹, spaces, dashes; accepts 07xx and +964 |
 | Business type | Yes | Same list as the picker |
 | What do you need? | Yes | Max 500 characters |
-| City | No | Slemani, Erbil, Other |
+| City | No | Slemani, Erbil, Baghdad, Another city (opens a text box) |
 
 - **Path:** browser → `/api/contact` → checks → Resend email **and** Telegram message → thank-you with a WhatsApp button.
 - **If sending fails:** show "Message us on WhatsApp instead", with their text already filled into the WhatsApp link.
@@ -268,7 +268,7 @@ The hero must be readable at first paint, with no JavaScript.
 **SEO:**
 - Unique title, description and share image per page and per language. Check the WhatsApp link preview in a real chat.
 - Sitemap, robots, canonical URLs and hreflang (`ku`, `ar`, `en`, `x-default`).
-- Structured data: `ProfessionalService` (Slemani and Erbil service area, phone, hours, services) and `CreativeWork` per case study.
+- Structured data: `ProfessionalService` (Slemani, Erbil and Baghdad service area, phone, hours, services) and `CreativeWork` per case study.
 - Search Console, Bing Webmaster and Google Business Profile all start in Iteration 0.
 - `*.pages.dev` and `www` redirect to the domain.
 

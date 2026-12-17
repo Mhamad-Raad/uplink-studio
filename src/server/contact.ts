@@ -33,7 +33,9 @@ const Lead = z.object({
     ),
   business: IndustryId,
   need: z.string().trim().min(1).max(500),
-  city: z.enum(["slemani", "erbil", "other", ""]).optional().default(""),
+  city: z.enum(["slemani", "erbil", "baghdad", "other", ""]).optional().default(""),
+  /** Typed by the visitor when they pick "Another city". */
+  cityOther: z.string().trim().max(60).optional().default(""),
   locale: z.enum(["ckb", "ar", "en"]),
   token: z.string().min(1).max(2048),
 });
@@ -96,7 +98,7 @@ export function leadText(lead: Lead): string {
     `Phone: ${lead.phone}`,
     `WhatsApp: https://wa.me/${lead.phone.slice(1)}`,
     `Business: ${businessLabel[lead.business]}`,
-    `City: ${lead.city || "-"}`,
+    `City: ${(lead.city === "other" && lead.cityOther) || lead.city || "-"}`,
     ``,
     lead.need,
   ].join("\n");
